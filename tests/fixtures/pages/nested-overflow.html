@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Nested Overflow</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f3f0f7;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .outer {
+        width: 320px;
+        overflow: hidden;
+        padding: 12px;
+        background: #e0d8f0;
+        border: 2px solid #6f56a8;
+      }
+
+      .inner {
+        width: 220px;
+        overflow-x: hidden;
+        overflow-y: visible;
+        padding: 16px 8px;
+        position: relative;
+        background: #ffffff;
+        border: 2px solid #9b87c9;
+      }
+
+      #cta {
+        position: absolute;
+        left: 170px;
+        top: 28px;
+        width: 110px;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="outer">
+      <div class="inner">
+        <button id="cta">Nested CTA</button>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Tab Order</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f3f1ea;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      section {
+        margin-bottom: 24px;
+        padding: 16px;
+        background: white;
+        border: 1px solid #c7c0b2;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      button,
+      a {
+        min-width: 88px;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="good-scope">
+      <h1>Good Tab Order</h1>
+      <div class="row">
+        <button id="good-first">First</button>
+        <button id="good-second">Second</button>
+        <a id="good-third" href="#done">Third</a>
+      </div>
+    </section>
+
+    <section id="bad-scope">
+      <h1>Bad Tab Order</h1>
+      <div class="row">
+        <button id="bad-first">First</button>
+        <button id="bad-second" tabindex="3">Second</button>
+        <button id="bad-third" tabindex="1">Third</button>
+      </div>
+    </section>
+  </body>
+</html>

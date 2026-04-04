@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Overflow Fixture</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f9f5ef;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .frame {
+        width: 220px;
+        height: 120px;
+        overflow: hidden;
+        position: relative;
+        padding: 16px;
+        background: linear-gradient(135deg, #f8ddc0, #f3cba0);
+        border: 2px solid #9f6f38;
+      }
+
+      #cta {
+        position: absolute;
+        left: 180px;
+        top: 28px;
+        width: 120px;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="frame" id="hero">
+      <h1>Hero</h1>
+      <button id="cta">Get Started</button>
+    </section>
+  </body>
+</html>

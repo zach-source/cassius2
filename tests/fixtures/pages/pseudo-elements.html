@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Pseudo Elements</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #eef4f7;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      #card {
+        display: inline-block;
+        padding: 16px 18px;
+        border: 2px solid #5e7787;
+        background: white;
+        position: relative;
+      }
+
+      #card::before {
+        content: "NEW";
+        display: inline-block;
+        margin-right: 10px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: #0f6c7b;
+        color: white;
+        font-size: 12px;
+      }
+
+      #card::after {
+        content: "ready";
+        margin-left: 10px;
+        color: #5e7787;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="card">Launch sequence</div>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+version: 2
+scenarios:
+  - id: blocker-focus
+    description: Narrow the board to one owner and blocker-only work.
+    steps:
+      - kind: click
+        query:
+          css: "#toggle-blockers"
+      - kind: select
+        query:
+          css: "#owner-filter"
+        value: Noah
+      - kind: wait-for
+        query:
+          css: '#board-shell[data-selected-task="growth-build-1"]'
+        state: visible
+        timeout_ms: 1000
+  - id: search-palette
+    description: Filter the board down to the palette task and confirm selection follows the results.
+    steps:
+      - kind: type
+        query:
+          css: "#search-work"
+        text: palette
+      - kind: wait-for
+        query:
+          css: '#board-shell[data-query="palette"][data-selected-task="ds-shape-1"]'
+        state: visible
+        timeout_ms: 1000
+  - id: reveal-late-column-card
+    description: Reach a later column card on smaller widths, then confirm the detail selection updates.
+    steps:
+      - kind: scroll-into-view
+        query:
+          css: "#task-card-ds-validate-1"
+      - kind: click
+        query:
+          css: "#task-card-ds-validate-1"
+      - kind: wait-for
+        query:
+          css: '#board-shell[data-selected-task="ds-validate-1"]'
+        state: visible
+        timeout_ms: 1000
+rules:
+  - id: toolbar-actions-visible
+    description: Top-level action buttons must remain visible and keyboard ordered.
+    query:
+      within:
+        scope:
+          css: "#toolbar-actions"
+        query:
+          css: "button"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+  - id: toolbar-actions-focus
+    description: Toolbar actions should follow the real browser tab sequence.
+    query:
+      within:
+        scope:
+          css: "#toolbar-actions"
+        query:
+          css: "button"
+    expect:
+      - kind: focus-sequence
+  - id: filter-controls-focus
+    description: Search and owner controls should follow the real browser tab sequence.
+    query:
+      any:
+        - css: "#search-work"
+        - css: "#owner-filter"
+    expect:
+      - kind: focus-sequence
+  - id: primary-cta-ready
+    description: The primary create button must not be clipped or occluded.
+    query:
+      css: "#new-work-item"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+      - kind: not-occluded
+  - id: board-shell-contained
+    description: The board shell should stay within the viewport at all tested widths.
+    query:
+      css: "#board-shell"
+    expect:
+      - kind: visible
+      - kind: no-overflow-x
+  - id: lead-lane-visible
+    description: The lead swimlane must remain visible when the board first loads.
+    query:
+      css: "#lane-design-title"
+    expect:
+      - kind: in-viewport
+  - id: search-field-visible
+    description: The search field must remain fully visible and usable.
+    query:
+      css: "#search-work"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+  - id: owner-filter-visible
+    description: The owner filter must remain fully visible and usable.
+    query:
+      css: "#owner-filter"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+  - id: board-status-visible
+    description: The board status summary should stay visible when the board first loads.
+    query:
+      css: "#board-status"
+    expect:
+      - kind: in-viewport
+  - id: blocker-status-visible
+    description: Blocker filtering should collapse the board to the blocked Noah task.
+    scenario: blocker-focus
+    query:
+      css: '#board-shell[data-owner-filter="Noah"][data-blockers-only="true"][data-selected-task="growth-build-1"][data-selected-owner="Noah"][data-selected-lane="growth"][data-selected-column="build"][data-selected-blocked="true"]'
+    expect:
+      - kind: visible
+  - id: blocker-status-counts
+    description: Blocker filtering should leave one visible blocked item in build.
+    scenario: blocker-focus
+    query:
+      css: '#board-shell[data-visible-count="1"][data-build-count="1"][data-blocked-count="1"][data-selected-task="growth-build-1"]'
+    expect:
+      - kind: visible
+  - id: search-palette-state
+    description: Search should narrow the board to the palette task and update selection.
+    scenario: search-palette
+    query:
+      css: '#board-shell[data-query="palette"][data-visible-count="1"][data-build-count="0"][data-blocked-count="0"][data-selected-task="ds-shape-1"][data-selected-owner="Mina"][data-selected-lane="design"][data-selected-column="shape"][data-selected-blocked="false"]'
+    expect:
+      - kind: visible
+  - id: late-column-selection-state
+    description: Selecting a later column card should update board state after scrolling it into view.
+    scenario: reveal-late-column-card
+    query:
+      css: '#board-shell[data-selected-task="ds-validate-1"][data-selected-owner="Noah"][data-selected-lane="design"][data-selected-column="validate"][data-selected-blocked="false"]'
+    expect:
+      - kind: visible

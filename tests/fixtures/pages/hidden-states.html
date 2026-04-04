@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Hidden States</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f6f2ee;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        min-width: 88px;
+        min-height: 44px;
+      }
+
+      #display-none {
+        display: none;
+      }
+
+      #visibility-hidden {
+        visibility: hidden;
+      }
+
+      #opacity-zero {
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <button id="visible-cta">Visible CTA</button>
+      <button id="display-none">Display None</button>
+      <button id="visibility-hidden">Visibility Hidden</button>
+      <button id="opacity-zero">Opacity Zero</button>
+    </div>
+  </body>
+</html>

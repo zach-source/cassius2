@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Async Filter</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f6f4ee;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      input {
+        width: min(320px, 100%);
+        min-height: 44px;
+        padding: 0 14px;
+        font: inherit;
+      }
+
+      ul {
+        display: grid;
+        gap: 12px;
+        padding: 0;
+        margin: 20px 0 0;
+        list-style: none;
+      }
+
+      li {
+        padding: 16px;
+        border: 1px solid #d2ccc0;
+        border-radius: 16px;
+        background: white;
+      }
+
+      li[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <label>
+      Search tickets
+      <input id="filter-query" type="search" placeholder="Type to filter tickets" />
+    </label>
+
+    <ul aria-live="polite">
+      <li id="result-urgent" data-keywords="urgent launch handoff">Urgent launch handoff</li>
+      <li id="result-referral" data-keywords="referral growth loop">Referral growth loop</li>
+      <li id="result-snooze" data-keywords="snooze digest cleanup">Snooze digest cleanup</li>
+    </ul>
+
+    <script>
+      const input = document.querySelector("#filter-query");
+      const items = Array.from(document.querySelectorAll("li"));
+      let timer = null;
+
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        const value = input.value.trim().toLowerCase();
+        timer = setTimeout(() => {
+          items.forEach((item) => {
+            const haystack = item.dataset.keywords;
+            item.hidden = value.length > 0 && !haystack.includes(value);
+          });
+        }, 180);
+      });
+    </script>
+  </body>
+</html>

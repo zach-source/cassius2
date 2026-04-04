@@ -1,0 +1,2 @@
+[console_scripts]
+cassius2 = cassius2.cli.main:main

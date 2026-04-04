@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Query Semantics</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #edf2f4;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      section {
+        margin-bottom: 16px;
+      }
+
+      button {
+        min-width: 88px;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="scope" data-scope="primary">
+      <h1>Mission Control</h1>
+      <p>Launch window is open.</p>
+      <button id="launch" class="cta primary" data-kind="primary">Launch Sequence</button>
+      <button id="cancel" class="cta secondary" data-kind="secondary">Cancel</button>
+    </section>
+    <section id="other-scope" data-scope="secondary">
+      <button id="outside" class="cta tertiary" data-kind="secondary">Outside Action</button>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+version: 1
+rules:
+  - id: cta-visible-and-contained
+    query:
+      css: "#cta"
+    expect:
+      - kind: visible
+        full: true
+      - kind: no-overflow-x

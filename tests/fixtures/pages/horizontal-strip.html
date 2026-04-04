@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Horizontal Strip</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f4f0e8;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .strip {
+        width: min(340px, 100%);
+        overflow-x: auto;
+        border: 1px solid #cabca8;
+        border-radius: 18px;
+        background: white;
+        padding: 16px;
+      }
+
+      .row {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 220px;
+        gap: 12px;
+      }
+
+      .card {
+        min-height: 140px;
+        padding: 16px;
+        border-radius: 16px;
+        border: 1px solid #d7d1c5;
+        background: linear-gradient(180deg, #fffdf9, #f5efe3);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Scrollable strip</h1>
+    <div class="strip" id="ticket-strip">
+      <div class="row">
+        <article class="card" id="card-1">Backlog grooming</article>
+        <article class="card" id="card-2">Roadmap brief</article>
+        <article class="card" id="card-3">QA checklist</article>
+        <article class="card" id="card-4">Final approval card</article>
+      </div>
+    </div>
+  </body>
+</html>

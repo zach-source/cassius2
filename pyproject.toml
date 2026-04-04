@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cassius2"
+version = "0.1.0"
+description = "Chromium-first successor architecture for Cassius-style layout verification"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "OpenAI" }]
+dependencies = [
+  "playwright>=1.54",
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+cassius2 = "cassius2.cli.main:main"
+
+[project.optional-dependencies]
+solver = ["z3-solver>=4.13"]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.6",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Form Controls</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #eef4f0;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+        width: 280px;
+      }
+
+      input,
+      select {
+        min-height: 36px;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <label>
+        Search
+        <input id="search" name="search" value="cassius" />
+      </label>
+      <label>
+        <input id="remember" name="remember" type="checkbox" checked />
+        Remember me
+      </label>
+      <label>
+        Plan
+        <select id="plan" name="plan">
+          <option value="basic">Basic</option>
+          <option value="pro" selected>Pro</option>
+        </select>
+      </label>
+    </form>
+  </body>
+</html>

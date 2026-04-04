@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Transform Heavy</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f4f1f8;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .stage {
+        position: relative;
+        width: 360px;
+        height: 220px;
+        overflow: hidden;
+        background: white;
+        border: 2px solid #6a5aa5;
+      }
+
+      #cta {
+        position: absolute;
+        left: 24px;
+        top: 32px;
+        width: 120px;
+        min-height: 44px;
+        transform: translate(96px, 14px) rotate(6deg);
+        transform-origin: top left;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="stage">
+      <button id="cta">Transformed CTA</button>
+    </section>
+  </body>
+</html>

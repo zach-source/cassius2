@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Stacking Context</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f2f0fb;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .stage {
+        position: relative;
+        width: 280px;
+        height: 180px;
+        border: 1px solid #6454a6;
+        background: white;
+      }
+
+      .box {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        color: white;
+        display: grid;
+        place-items: center;
+      }
+
+      #back {
+        left: 24px;
+        top: 28px;
+        background: rgba(59, 91, 219, 0.92);
+        z-index: 1;
+      }
+
+      #front {
+        left: 84px;
+        top: 44px;
+        background: rgba(228, 78, 78, 0.88);
+        z-index: 3;
+        transform: translateZ(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="box" id="back">Back</div>
+      <div class="box" id="front">Front</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,2187 @@
+{
+  "ok": true,
+  "report_version": 2,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "toolbar-actions-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "toolbar-actions-focus",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "filter-controls-focus",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "primary-cta-ready",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "board-shell-contained",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "lead-lane-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "search-field-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "owner-filter-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "board-status-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "blocker-status-visible",
+      "scenario_id": "blocker-focus"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "blocker-status-counts",
+      "scenario_id": "blocker-focus"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "search-palette-state",
+      "scenario_id": "search-palette"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "ok": true,
+      "rule_id": "late-column-selection-state",
+      "scenario_id": "reveal-late-column-card"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 390
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 540
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 690
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 840
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 990
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1140
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1290
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "description": null,
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111",
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#toolbar-actions"
+                  }
+                }
+              },
+              "rule_id": "toolbar-actions-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126",
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "any": [
+                  {
+                    "css": "#search-work"
+                  },
+                  {
+                    "css": "#owner-filter"
+                  }
+                ]
+              },
+              "rule_id": "filter-controls-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n114"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#new-work-item"
+              },
+              "rule_id": "primary-cta-ready",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell"
+              },
+              "rule_id": "board-shell-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n210"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#lane-design-title"
+              },
+              "rule_id": "lead-lane-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n126"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#search-work"
+              },
+              "rule_id": "search-field-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n134"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#owner-filter"
+              },
+              "rule_id": "owner-filter-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n150"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-status"
+              },
+              "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_id": "initial",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Narrow the board to one owner and blocker-only work.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-owner-filter=\"Noah\"][data-blockers-only=\"true\"][data-selected-task=\"growth-build-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"growth\"][data-selected-column=\"build\"][data-selected-blocked=\"true\"]"
+              },
+              "rule_id": "blocker-status-visible",
+              "scenario_id": "blocker-focus"
+            },
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-visible-count=\"1\"][data-build-count=\"1\"][data-blocked-count=\"1\"][data-selected-task=\"growth-build-1\"]"
+              },
+              "rule_id": "blocker-status-counts",
+              "scenario_id": "blocker-focus"
+            }
+          ],
+          "scenario_id": "blocker-focus",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Filter the board down to the palette task and confirm selection follows the results.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-query=\"palette\"][data-visible-count=\"1\"][data-build-count=\"0\"][data-blocked-count=\"0\"][data-selected-task=\"ds-shape-1\"][data-selected-owner=\"Mina\"][data-selected-lane=\"design\"][data-selected-column=\"shape\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "search-palette-state",
+              "scenario_id": "search-palette"
+            }
+          ],
+          "scenario_id": "search-palette",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        },
+        {
+          "description": "Reach a later column card on smaller widths, then confirm the detail selection updates.",
+          "live_screenshot": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_node_ids": [
+                "d0:n93"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#board-shell[data-selected-task=\"ds-validate-1\"][data-selected-owner=\"Noah\"][data-selected-lane=\"design\"][data-selected-column=\"validate\"][data-selected-blocked=\"false\"]"
+              },
+              "rule_id": "late-column-selection-state",
+              "scenario_id": "reveal-late-column-card"
+            }
+          ],
+          "scenario_id": "reveal-late-column-card",
+          "snapshot_screenshot": null,
+          "title": "Signal Board",
+          "url": "http://127.0.0.1:56675/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1440
+      }
+    }
+  ]
+}

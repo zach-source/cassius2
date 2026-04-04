@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Responsive Bands</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f3f4f8;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .hero {
+        position: relative;
+        width: 320px;
+        height: 140px;
+        overflow: hidden;
+        padding: 16px;
+        box-sizing: border-box;
+        background: linear-gradient(135deg, #f5ddcb, #ecc0a2);
+        border: 2px solid #a2673a;
+      }
+
+      #cta {
+        position: absolute;
+        top: 42px;
+        left: 24px;
+        width: 120px;
+        min-height: 44px;
+      }
+
+      @media (max-width: 420px) {
+        .hero {
+          width: 220px;
+        }
+
+        #cta {
+          left: 150px;
+        }
+      }
+
+      @media (min-width: 640px) and (max-width: 760px) {
+        .hero {
+          width: 240px;
+        }
+
+        #cta {
+          left: 160px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <h1>CTA bands</h1>
+      <button id="cta">Get Started</button>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+Metadata-Version: 2.4
+Name: cassius2
+Version: 0.1.0
+Summary: Chromium-first successor architecture for Cassius-style layout verification
+Author: OpenAI
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: playwright>=1.54
+Requires-Dist: PyYAML>=6.0
+Provides-Extra: solver
+Requires-Dist: z3-solver>=4.13; extra == "solver"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23; extra == "dev"
+Requires-Dist: ruff>=0.6; extra == "dev"
+
+# cassius2
+
+A Chromium-first rewrite plan and starter implementation for Cassius-style web layout verification.
+
+This scaffold includes:
+
+- a detailed build spec in `SPEC.md`
+- a Python package skeleton in `src/cassius2`
+- the first 5 implemented modules:
+  - `browser/chromium.py`
+  - `browser/emulation.py`
+  - `browser/snapshot.py`
+  - `ir/model.py`
+  - `ir/normalize.py`
+- placeholder modules for the next phases (`props`, `solver`, `debug`, `cli`)
+
+The current implementation now includes:
+
+- IR-native runtime rule evaluation
+- a canonical YAML ruleset format
+- CSS-subset, role/name, text, and `within` queries
+- runtime checks for visibility, horizontal overflow, visible overlap, and minimum size
+- a real `cassius2 check` CLI that can run single-width checks or width sweeps
+- JSON reports and screenshot artifact writing
+
+## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+playwright install chromium
+```
+
+## Intended usage shape
+
+```python
+import asyncio
+
+from cassius2.browser.chromium import ChromiumHarness
+from cassius2.browser.emulation import ViewportConfig
+from cassius2.browser.snapshot import capture_page
+from cassius2.ir.normalize import normalize_capture
+from cassius2.props import PropertyChecker, parse_ruleset
+
+
+async def main() -> None:
+    viewport = ViewportConfig(width=1280, height=900)
+    async with ChromiumHarness() as browser:
+        page = await browser.open_page("https://example.com", viewport=viewport)
+        session = await browser.new_cdp_session(page)
+        artifacts = await capture_page(page, session, viewport=viewport, include_screenshot=False)
+        snapshot = normalize_capture(artifacts)
+        ruleset = parse_ruleset(
+            {
+                "version": 1,
+                "rules": [
+                    {
+                        "id": "cta-visible",
+                        "query": {"role": "button", "name": "Get Started"},
+                        "expect": [{"kind": "visible", "full": True}, {"kind": "no-overflow-x"}],
+                    }
+                ],
+            }
+        )
+        result = PropertyChecker(snapshot).evaluate_ruleset(ruleset)
+        print(snapshot.metadata.title, result.ok)
+
+
+asyncio.run(main())
+```
+
+## Status
+
+This is still early, but it now has the first usable runtime-verifier path. The current code focuses on:
+
+- launching Chromium through Playwright
+- configuring emulation/viewports
+- capturing DOMSnapshot + accessibility data through CDP
+- normalizing that capture into a Python IR
+- evaluating normalized snapshots against portable layout rules
+- emitting JSON reports and screenshots for CI
+
+The next implementation phases are described in `SPEC.md`.
+
+## Ruleset Example
+
+```yaml
+version: 1
+rules:
+  - id: cta-visible
+    description: Primary CTA should stay visible and inside the viewport
+    query:
+      any:
+        - css: "#cta"
+        - role: button
+          name: Get Started
+    expect:
+      - kind: visible
+        full: true
+      - kind: no-overflow-x
+```
+
+## CLI Example
+
+```bash
+cassius2 check https://example.com --rules rules/homepage.yaml --report-dir out/checks
+cassius2 check https://example.com --rules rules/homepage.yaml --from-width 320 --to-width 1440 --step 32 --report-dir out/sweep
+```
