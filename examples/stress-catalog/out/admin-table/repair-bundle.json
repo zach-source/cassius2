@@ -1,0 +1,48 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/admin-table/artifacts/viewport-1100-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          4,
+          14,
+          16,
+          18,
+          30
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          30
+        ],
+        "sample_count": 264
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/admin-table/artifacts/viewport-1100-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 1100,
+          "to": 1100
+        }
+      ],
+      "viewport_widths": [
+        1100
+      ]
+    }
+  ],
+  "advisory_count": 1,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/admin-table",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/admin-table.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

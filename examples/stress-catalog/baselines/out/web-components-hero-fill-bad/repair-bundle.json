@@ -1,0 +1,168 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+      "kind": "headline-measure-too-narrow",
+      "observed_metrics": {
+        "band_width": 1052,
+        "container_bounds": {
+          "bottom": 299.34,
+          "height": 279.34,
+          "right": 1066,
+          "width": 1052,
+          "x": 14,
+          "y": 20
+        },
+        "heading_bounds": {
+          "bottom": 276.34,
+          "height": 207.34,
+          "right": 295.7,
+          "width": 256.7,
+          "x": 39,
+          "y": 69
+        },
+        "heading_line_bounds": {
+          "bottom": 284.88,
+          "height": 224.88,
+          "right": 291.41,
+          "width": 252.41,
+          "x": 39,
+          "y": 60
+        },
+        "line_count": 5,
+        "max_line_width": 252.41,
+        "max_line_width_ratio": 0.234,
+        "unused_regions": [
+          {
+            "bottom": 284.88,
+            "height": 224.88,
+            "right": 1066,
+            "width": 774.59,
+            "x": 291.41,
+            "y": 60
+          }
+        ],
+        "viewport_width": 1080
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "#wc-title",
+      "viewport_intervals": [
+        {
+          "from": 1080,
+          "to": 1080
+        }
+      ],
+      "viewport_widths": [
+        1080
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.81,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+      "kind": "hero-band-underfilled",
+      "observed_metrics": {
+        "band_bounds": {
+          "bottom": 299.34,
+          "height": 279.34,
+          "right": 1066,
+          "width": 1052,
+          "x": 14,
+          "y": 20
+        },
+        "band_width": 1052,
+        "content_bounds": {
+          "bottom": 284.88,
+          "height": 241.88,
+          "right": 291.41,
+          "width": 252.41,
+          "x": 39,
+          "y": 43
+        },
+        "content_node_count": 2,
+        "content_width": 252.41,
+        "content_width_ratio": 0.24,
+        "unused_regions": [
+          {
+            "bottom": 299.34,
+            "height": 279.34,
+            "right": 1066,
+            "width": 774.59,
+            "x": 291.41,
+            "y": 20
+          }
+        ],
+        "unused_right_ratio": 0.736
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "html > body > main > section:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 1080,
+          "to": 1080
+        }
+      ],
+      "viewport_widths": [
+        1080
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          12,
+          14,
+          18,
+          20,
+          22,
+          24,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 44
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 1080,
+          "to": 1080
+        }
+      ],
+      "viewport_widths": [
+        1080
+      ]
+    }
+  ],
+  "advisory_count": 3,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Queue Board</title>
+    <style>
+      :root { --paper: #f4efe7; --ink: #192126; --muted: #68737d; --line: rgba(25,33,38,0.1); --sea: #236c7d; --moss: #49644f; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f7f3ee 0%, #ece4da 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      .shell { width: min(1120px, calc(100vw - 28px)); margin: 0 auto; padding: 20px 0 32px; display: grid; gap: 16px; }
+      .panel { border: 1px solid var(--line); border-radius: 28px; background: rgba(255,255,255,0.84); box-shadow: 0 20px 48px rgba(25,33,38,0.08); backdrop-filter: blur(10px); }
+      .hero, .queue { padding: 20px; display: grid; gap: 12px; }
+      .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+      h1 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(2rem, 3.8vw, 3.3rem); line-height: 0.96; letter-spacing: -0.03em; }
+      .rows { display: grid; gap: 10px; }
+      .queue-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(239,232,221,0.98)); border: 1px solid rgba(25,33,38,0.08); }
+      .queue-row strong { display: block; font-family: "Iowan Old Style", Georgia, serif; font-size: 1.2rem; }
+      .queue-row p { margin: 4px 0 0; color: var(--muted); }
+      .chip { min-height: 36px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 0.84rem; font-weight: 700; }
+      .warming { background: rgba(201,111,68,0.18); color: #915136; }
+      .live { background: rgba(73,100,79,0.18); color: var(--moss); }
+    </style>
+  </head>
+  <body>
+    <main class="shell" id="queue-root" data-live-state="warming">
+      <section class="panel hero">
+        <p class="eyebrow">Realtime queue</p>
+        <h1 id="queue-title">Rows transition from warming to synchronized state.</h1>
+      </section>
+      <section class="panel queue">
+        <div class="rows">
+          <article class="queue-row" id="row-billing"><div><strong>Billing health</strong><p>Replay lag on customer invoice sync.</p></div><span class="chip warming">Warming</span></article>
+          <article class="queue-row" id="row-messaging"><div><strong>Messaging delivery</strong><p>Partner webhook sweep still stabilizing.</p></div><span class="chip warming">Warming</span></article>
+          <article class="queue-row" id="row-ops"><div><strong>Ops digest</strong><p>Runbook handoff complete.</p></div><span class="chip live">Live</span></article>
+        </div>
+      </section>
+    </main>
+    <script>
+      setTimeout(() => {
+        document.querySelector("#queue-root").dataset.liveState = "synchronized";
+        for (const row of [document.querySelector("#row-billing"), document.querySelector("#row-messaging")]) {
+          row.classList.add("is-live");
+          const chip = row.querySelector(".chip");
+          chip.className = "chip live";
+          chip.textContent = "Live";
+        }
+      }, 420);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dense Admin Table</title>
+    <style>
+      :root { --paper: #f5f3ef; --ink: #1f262b; --muted: #64727c; --line: rgba(31,38,43,0.12); --accent: #236c7d; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f7f5f2 0%, #ece7df 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      .shell { width: min(1320px, calc(100vw - 28px)); margin: 0 auto; padding: 18px 0 30px; display: grid; gap: 14px; }
+      .panel { border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,0.82); box-shadow: 0 20px 48px rgba(31,38,43,0.08); backdrop-filter: blur(10px); }
+      .toolbar { padding: 18px; display: grid; gap: 14px; }
+      .toolbar-top { display: flex; justify-content: space-between; gap: 16px; align-items: end; }
+      .eyebrow, .field-label, th { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: var(--muted); }
+      .eyebrow, .field-label { margin: 0; font-weight: 700; }
+      h1 { margin: 4px 0 0; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 0.98; letter-spacing: -0.03em; }
+      .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+      .field { display: grid; gap: 6px; min-width: 0; }
+      input, select, button { font: inherit; }
+      input, select { min-height: 44px; min-width: 220px; border-radius: 14px; border: 1px solid rgba(31,38,43,0.14); padding: 0 14px; background: rgba(255,255,255,0.92); }
+      button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: none; background: linear-gradient(135deg, var(--accent), #1d5968); color: white; }
+      .table-panel { padding: 16px; }
+      .table-shell { overflow: auto; border-radius: 18px; border: 1px solid rgba(31,38,43,0.08); background: rgba(255,255,255,0.74); }
+      table { width: 100%; min-width: 980px; border-collapse: collapse; }
+      th, td { padding: 14px 16px; border-bottom: 1px solid rgba(31,38,43,0.08); text-align: left; white-space: nowrap; }
+      th { position: sticky; top: 0; background: rgba(247,244,239,0.96); backdrop-filter: blur(8px); }
+      .tone-critical { color: #8d2e2b; font-weight: 700; }
+      .tone-watch { color: #a2602e; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel toolbar" id="ops-toolbar">
+        <div class="toolbar-top">
+          <div>
+            <p class="eyebrow">Operations console</p>
+            <h1 id="ops-title">Release incidents and mitigations</h1>
+          </div>
+          <button class="focus-item" id="export-report" type="button">Export report</button>
+        </div>
+        <div class="controls">
+          <label class="field"><span class="field-label">Search incidents</span><input class="focus-item" id="incident-search" type="search" value="billing" /></label>
+          <label class="field"><span class="field-label">Queue</span><select class="focus-item" id="queue-filter"><option>Billing</option><option>Core product</option></select></label>
+          <label class="field"><span class="field-label">Status</span><select class="focus-item" id="status-filter"><option>Open</option><option>Mitigated</option></select></label>
+        </div>
+      </section>
+      <section class="panel table-panel">
+        <div class="table-shell" id="incident-table-shell">
+          <table id="incident-table">
+            <thead>
+              <tr><th>Incident</th><th>Owner</th><th>Queue</th><th>Status</th><th>Exposure</th><th>Mitigation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Invoice retry duplicates</td><td>Rae</td><td>Billing</td><td class="tone-critical">Open</td><td>14% of retries</td><td>Disable stale retry policy</td></tr>
+              <tr><td>Seat provisioning lag</td><td>Mika</td><td>Core product</td><td class="tone-watch">Watch</td><td>Average +9m</td><td>Warm background queue</td></tr>
+              <tr><td>Webhook drift</td><td>Noah</td><td>Platform</td><td>Mitigated</td><td>2 partner orgs</td><td>Replay signed events</td></tr>
+              <tr><td>Launch banner cache</td><td>Lea</td><td>Growth</td><td>Mitigated</td><td>One region</td><td>Expire stale edge asset</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

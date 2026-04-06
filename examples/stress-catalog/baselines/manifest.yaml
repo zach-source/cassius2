@@ -1,0 +1,130 @@
+- id: chart-dashboard-spacing
+  title: Chart label and annotation spacing
+  source_page: pages/chart-dashboard.html
+  rules: rules/chart-dashboard.yaml
+  check:
+    width: 1180
+    height: 900
+  corrected: {}
+  bad:
+    replacements:
+      - old: '<text x="36" y="176" data-cassius-chart-label="bar">Design</text><text x="112" y="176" data-cassius-chart-label="bar">QA</text><text x="190" y="176" data-cassius-chart-label="bar">Docs</text>'
+        new: '<text x="36" y="156" data-cassius-chart-label="bar">Design</text><text x="112" y="156" data-cassius-chart-label="bar">QA</text><text x="190" y="156" data-cassius-chart-label="bar">Docs</text>'
+      - old: '<text x="238" y="10" data-cassius-chart-annotation="line">+18%</text>'
+        new: '<text x="238" y="34" data-cassius-chart-annotation="line">+18%</text>'
+  expect_score_drop: true
+  expected_signals:
+    - chart-label-gap-too-tight
+    - chart-annotation-on-mark
+  note: cassius2 now models explicit chart text-to-mark spacing, so the bad variant should lose score from label and annotation clearance advisories.
+
+- id: utility-kanban-density
+  title: Utility kanban heading fill and stack spacing
+  source_page: pages/utility-kanban.html
+  rules: rules/utility-kanban.yaml
+  check:
+    width: 1290
+    height: 900
+  corrected: {}
+  bad:
+    css_append: |
+      .hero { grid-template-columns: minmax(0, 0.76fr) minmax(320px, 1.24fr); }
+      h1 { max-width: 10ch; }
+      .toolbar-copy { display: grid; gap: 0px; align-content: start; }
+      .toolbar-copy h2 { margin-top: -2px; }
+    replacements: []
+  expect_score_drop: true
+  expected_signals:
+    - heading-block-underfilled
+    - hero-band-underfilled
+    - heading-stack-gap-too-tight
+  note: cassius2 now distinguishes the tighter eyebrow-to-heading stack in the bad variant from the corrected layout.
+
+- id: web-components-hero-fill
+  title: Shadow DOM lab hero fill
+  source_page: pages/web-components-lab.html
+  rules: rules/web-components-lab.yaml
+  check:
+    width: 1080
+    height: 900
+  corrected:
+    css_append: |
+      .hero-copy { display: grid; gap: 10px; max-width: 34ch; }
+      .hero-note { margin: 0; max-width: 56ch; line-height: 1.45; color: var(--muted); }
+      h1 { max-width: 18ch; }
+    replacements:
+      - old: |-
+          <section class="hero">
+                  <p class="eyebrow">Shadow DOM lab</p>
+                  <h1 id="wc-title">Slot-driven design-system hosts with shadow shells.</h1>
+                </section>
+        new: |-
+          <section class="hero">
+                  <div class="hero-copy">
+                    <p class="eyebrow">Shadow DOM lab</p>
+                    <h1 id="wc-title">Slot-driven design-system hosts with shadow shells.</h1>
+                    <p class="hero-note">The opening band should use enough horizontal space to explain why these hosts, slots, and shadow boundaries matter for UI verification.</p>
+                  </div>
+                </section>
+  bad:
+    css_append: |
+      h1 { max-width: 10ch; }
+  expect_score_drop: true
+  expected_signals:
+    - hero-band-underfilled
+    - headline-measure-too-narrow
+  note: This pair measures how much current first-band heuristics respond to a narrow hero in a shadow-DOM page.
+
+- id: editorial-hero-balance
+  title: Editorial hero balance and cover visibility
+  source_page: pages/editorial-story.html
+  rules: rules/editorial-story.yaml
+  check:
+    width: 1180
+    height: 900
+  corrected: {}
+  bad:
+    css_append: |
+      .hero { grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr); align-items: start; }
+      .hero > :not(figure) { grid-column: 1; }
+      figure { grid-column: 2; grid-row: 1 / span 4; align-content: start; margin-top: 500px; }
+      h1 { max-width: 9ch; }
+      .dek { max-width: 28ch; }
+      figure img { max-height: 460px; }
+  expect_score_drop: true
+  expected_signals:
+    - hero-split-balance
+    - media-cropped-in-opening-band
+  note: This intentionally creates the reported 30/70 hero split, and cassius2 should now surface both split imbalance and cropped opening media.
+
+- id: commerce-pdp-slack
+  title: Commerce PDP hero fill and buy-box slack
+  source_page: pages/commerce-pdp.html
+  rules: rules/commerce-pdp.yaml
+  check:
+    width: 1280
+    height: 900
+  corrected:
+    css_append: |
+      h1 { max-width: 18ch; }
+      .workspace { grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.78fr); gap: 14px; }
+      .buy-box { gap: 8px; padding: 14px; }
+      .buy-meta { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--muted); }
+      .buy-meta li { margin: 0; }
+    replacements:
+      - old: '<button id="buy-now" type="button">Add to cart</button>'
+        new: '<ul class="buy-meta"><li>Ships with brass foot and spare shell plate.</li><li>Assembly tool included.</li></ul><button id="buy-now" type="button">Add to cart</button>'
+  bad:
+    css_append: |
+      h1 { max-width: 10ch; }
+      .buy-box { gap: 28px; padding: 28px 20px 36px; }
+      .buy-spacer { height: 72px; }
+    replacements:
+      - old: '<p id="buy-status" data-variant-label="day-shell">Variant: Day shell</p>'
+        new: '<div class="buy-spacer" aria-hidden="true"></div><p id="buy-status" data-variant-label="day-shell">Variant: Day shell</p>'
+  expect_score_drop: true
+  expected_signals:
+    - hero-band-underfilled
+    - headline-measure-too-narrow
+    - panel-underfilled-vertical
+  note: The current tool should react to hero underfill, but buy-box slack is still mostly a blind spot.

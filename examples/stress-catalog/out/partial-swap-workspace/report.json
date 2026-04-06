@@ -1,0 +1,674 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.86,
+      "container_selector": "body > main > section:nth-of-type(1) > div > div:nth-of-type(1)",
+      "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 130.84,
+          "height": 91.84,
+          "right": 1007,
+          "width": 974,
+          "x": 33,
+          "y": 39
+        },
+        "eyebrow_bounds": {
+          "bottom": 55,
+          "height": 16,
+          "right": 1007,
+          "width": 974,
+          "x": 33,
+          "y": 39
+        },
+        "gap_px": 0,
+        "heading_bounds": {
+          "bottom": 130.84,
+          "height": 75.84,
+          "right": 1007,
+          "width": 974,
+          "x": 33,
+          "y": 55
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "#workspace-title",
+      "viewport_intervals": [
+        {
+          "from": 1040,
+          "to": 1040
+        }
+      ],
+      "viewport_widths": [
+        1040
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 11,
+        "line_width_ratio": 0.807,
+        "max_line_width": 839.06,
+        "viewport_width": 1040
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 1040,
+          "to": 1040
+        }
+      ],
+      "viewport_widths": [
+        1040
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          6,
+          14,
+          16,
+          18,
+          20,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          6,
+          14,
+          18
+        ],
+        "sample_count": 40
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#ticket-list > article:nth-of-type(1) > p",
+      "viewport_intervals": [
+        {
+          "from": 1040,
+          "to": 1040
+        }
+      ],
+      "viewport_widths": [
+        1040
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The partial-swap workspace title should stay visible on first load.",
+      "ok": true,
+      "rule_id": "workspace-title-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Clicking the risk filter should update the workspace state.",
+      "ok": true,
+      "rule_id": "risk-filter-state",
+      "scenario_id": "filter-risk"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Risk mode should leave two visible tickets.",
+      "ok": true,
+      "rule_id": "risk-filter-count",
+      "scenario_id": "filter-risk"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Typing a query should mirror the value on the workspace root.",
+      "ok": true,
+      "rule_id": "search-query-state",
+      "scenario_id": "search-login"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Searching login should leave one visible ticket.",
+      "ok": true,
+      "rule_id": "search-query-count",
+      "scenario_id": "search-login"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/partial-swap-workspace.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 11,
+                "line_width_ratio": 0.807,
+                "max_line_width": 839.06,
+                "viewport_width": 1040
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  6,
+                  14,
+                  16,
+                  18,
+                  20,
+                  32
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  6,
+                  14,
+                  18
+                ],
+                "sample_count": 40
+              },
+              "severity": "low",
+              "surface_selector": "#ticket-list > article:nth-of-type(1) > p"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/artifacts/viewport-1040-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "container_selector": "body > main > section:nth-of-type(1) > div > div:nth-of-type(1)",
+              "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+              "kind": "heading-stack-gap-too-tight",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 130.84,
+                  "height": 91.84,
+                  "right": 1007,
+                  "width": 974,
+                  "x": 33,
+                  "y": 39
+                },
+                "eyebrow_bounds": {
+                  "bottom": 55,
+                  "height": 16,
+                  "right": 1007,
+                  "width": 974,
+                  "x": 33,
+                  "y": 39
+                },
+                "gap_px": 0,
+                "heading_bounds": {
+                  "bottom": 130.84,
+                  "height": 75.84,
+                  "right": 1007,
+                  "width": 974,
+                  "x": 33,
+                  "y": 55
+                }
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#workspace-title"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The partial-swap workspace title should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n27"
+              ],
+              "matched_selectors": [
+                "#workspace-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#workspace-title"
+              },
+              "rule_id": "workspace-title-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Partial-Swap Workspace",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/partial-swap-workspace.html"
+        },
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Clicking the risk filter should update the workspace state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n18"
+              ],
+              "matched_selectors": [
+                "#workspace-root"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#workspace-root"
+              },
+              "rule_id": "risk-filter-state",
+              "scenario_id": "filter-risk"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Risk mode should leave two visible tickets.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n47",
+                "d0:n56"
+              ],
+              "matched_selectors": [
+                "#ticket-list > article:nth-of-type(1)",
+                "#ticket-list > article:nth-of-type(2)"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": ".ticket-card"
+                  },
+                  "scope": {
+                    "css": "#ticket-list"
+                  }
+                }
+              },
+              "rule_id": "risk-filter-count",
+              "scenario_id": "filter-risk"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "filter-risk",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "filter-risk",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#filter-risk"
+                ],
+                "matched_selectors_before": [
+                  "#filter-risk"
+                ],
+                "query": {
+                  "css": "#filter-risk"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#filter-risk",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 0,
+                "matched_count_before": 0,
+                "matched_selectors_after": [],
+                "matched_selectors_before": [],
+                "query": null,
+                "state": null,
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": null,
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 0,
+                "visible_count_before": 0
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "filter-risk",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#filter-risk"
+                  ],
+                  "matched_selectors_before": [
+                    "#filter-risk"
+                  ],
+                  "query": {
+                    "css": "#filter-risk"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#filter-risk",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 0,
+                  "matched_count_before": 0,
+                  "matched_selectors_after": [],
+                  "matched_selectors_before": [],
+                  "query": null,
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": null,
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 0,
+                  "visible_count_before": 0
+                }
+              ]
+            }
+          },
+          "title": "Partial-Swap Workspace",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/partial-swap-workspace.html"
+        },
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Typing a query should mirror the value on the workspace root.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n18"
+              ],
+              "matched_selectors": [
+                "#workspace-root"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#workspace-root"
+              },
+              "rule_id": "search-query-state",
+              "scenario_id": "search-login"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Searching login should leave one visible ticket.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n47"
+              ],
+              "matched_selectors": [
+                "#ticket-list > article"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": ".ticket-card"
+                  },
+                  "scope": {
+                    "css": "#ticket-list"
+                  }
+                }
+              },
+              "rule_id": "search-query-count",
+              "scenario_id": "search-login"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "search-login",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "search-login",
+            "steps": [
+              {
+                "clear": true,
+                "error": null,
+                "key": null,
+                "kind": "type",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#ticket-search"
+                ],
+                "matched_selectors_before": [
+                  "#ticket-search"
+                ],
+                "query": {
+                  "css": "#ticket-search"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#ticket-search",
+                "text_preview": "login",
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 0,
+                "matched_count_before": 0,
+                "matched_selectors_after": [],
+                "matched_selectors_before": [],
+                "query": null,
+                "state": null,
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": null,
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 0,
+                "visible_count_before": 0
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "search-login",
+              "steps": [
+                {
+                  "clear": true,
+                  "error": null,
+                  "key": null,
+                  "kind": "type",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#ticket-search"
+                  ],
+                  "matched_selectors_before": [
+                    "#ticket-search"
+                  ],
+                  "query": {
+                    "css": "#ticket-search"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#ticket-search",
+                  "text_preview": "login",
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 0,
+                  "matched_count_before": 0,
+                  "matched_selectors_after": [],
+                  "matched_selectors_before": [],
+                  "query": null,
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": null,
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 0,
+                  "visible_count_before": 0
+                }
+              ]
+            }
+          },
+          "title": "Partial-Swap Workspace",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/partial-swap-workspace.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 860,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1040
+      }
+    }
+  ]
+}

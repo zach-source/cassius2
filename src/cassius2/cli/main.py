@@ -10,9 +10,12 @@ from urllib.parse import urlparse
 
 from ..browser.chromium import ChromiumHarness
 from ..browser.emulation import SweepSpec, ViewportConfig
-from ..browser.scenario import run_scenario
+from ..browser.scenario import ScenarioExecutionError, run_scenario
+from ..debug.diagnostics import detect_visual_advisories
+from ..debug.live_visual import detect_live_visual_advisories
+from ..debug.repair import build_repair_bundle, build_repair_prompt, build_v4_report
 from ..browser.snapshot import capture_page
-from ..debug.report import write_json_report, write_png
+from ..debug.report import write_json_report, write_png, write_text_report
 from ..ir import inspect_snapshot, load_snapshot, normalize_capture, write_snapshot
 from ..props import PropertyChecker, PropertyFailure, Rule, RuleResult, Ruleset, load_ruleset, query_to_dict
 from ..props.live import evaluate_live_rule
@@ -54,12 +57,8 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--rules", required=True, help="path to a YAML ruleset")
     check.add_argument("--scenario", help="run only a single named scenario for debugging")
     check.add_argument(
-        "--report",
-        help="path for the JSON summary report; defaults to REPORT_DIR/report.json when report-dir is set",
-    )
-    check.add_argument(
-        "--report-dir",
-        help="directory for JSON reports and screenshots",
+        "--out-dir",
+        help="directory for report.json, repair-bundle.json, repair-prompt.md, and artifacts/",
     )
     check.add_argument(
         "--screenshot",
@@ -117,14 +116,15 @@ async def _handle_inspect(args: argparse.Namespace) -> int:
 async def _handle_check(args: argparse.Namespace) -> int:
     ruleset = load_ruleset(args.rules)
     selected_scenarios = _select_scenarios(ruleset, args.scenario)
-    report_dir = Path(args.report_dir) if args.report_dir else None
-    report_path = _resolve_report_path(args.report, report_dir)
-    artifact_dir = _resolve_artifact_dir(report_dir, report_path, save_screenshots=args.screenshot)
-    if artifact_dir is not None:
-        artifact_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = _resolve_out_dir(args.out_dir)
+    artifact_dir = out_dir / "artifacts"
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    report_path = out_dir / "report.json"
+    bundle_path = out_dir / "repair-bundle.json"
+    prompt_path = out_dir / "repair-prompt.md"
 
     viewport_configs = _build_viewports(args)
-    include_screenshot = args.screenshot or artifact_dir is not None
+    include_screenshot = True
     viewport_reports: list[dict[str, Any]] = []
 
     async with ChromiumHarness(headless=not args.headed) as browser:
@@ -142,6 +142,7 @@ async def _handle_check(args: argparse.Namespace) -> int:
                     rules=scenario_rules,
                     artifact_dir=artifact_dir,
                     include_screenshot=include_screenshot,
+                    save_even_on_success=args.screenshot,
                 )
                 scenario_runs.append(scenario_run)
             viewport_reports.append(
@@ -152,10 +153,15 @@ async def _handle_check(args: argparse.Namespace) -> int:
                 }
             )
 
-    summary = _build_summary(ruleset_path=args.rules, viewport_reports=viewport_reports)
-    if report_path is not None:
-        write_json_report(summary, report_path)
-        print(f"wrote report to {report_path}")
+    summary = build_v4_report(ruleset_path=args.rules, out_dir=out_dir, viewport_reports=viewport_reports)
+    bundle = build_repair_bundle(summary)
+    prompt = build_repair_prompt(bundle)
+    write_json_report(summary, report_path)
+    write_json_report(bundle, bundle_path)
+    write_text_report(prompt, prompt_path)
+    print(f"wrote report to {report_path}")
+    print(f"wrote repair bundle to {bundle_path}")
+    print(f"wrote repair prompt to {prompt_path}")
 
     _print_summary(summary)
     return 0 if summary["ok"] else 1
@@ -177,20 +183,27 @@ async def _run_check_scenario(
     viewport: ViewportConfig,
     scenario: Any,
     rules: list[Rule],
-    artifact_dir: Path | None,
+    artifact_dir: Path,
     include_screenshot: bool,
+    save_even_on_success: bool,
 ) -> dict[str, Any]:
     snapshot_rules = [rule for rule in rules if rule.evaluation_mode == "snapshot"]
     live_rules = [rule for rule in rules if rule.evaluation_mode == "live"]
 
     title = ""
     url = args.url
-    screenshot_paths: dict[str, str | None] = {"snapshot": None, "live": None}
     result_by_rule: dict[str, RuleResult] = {}
+    artifact_by_rule: dict[str, str] = {}
+    snapshot_png: bytes | None = None
+    live_png: bytes | None = None
+    advisory_snapshot: Any | None = None
+    advisories: list[dict[str, Any]] = []
+    scenario_traces: dict[str, dict[str, Any] | None] = {"snapshot": None, "live": None}
+    scenario_error: str | None = None
 
     if snapshot_rules:
         try:
-            snapshot, screenshot_png = await _capture_scenario_snapshot(
+            snapshot, snapshot_png, scenario_trace = await _capture_scenario_snapshot(
                 browser,
                 url=args.url,
                 viewport=viewport,
@@ -200,28 +213,31 @@ async def _run_check_scenario(
                 include_screenshot=include_screenshot,
                 full_page_screenshot=args.full_page_screenshot,
             )
+            scenario_traces["snapshot"] = _scenario_trace_dict(scenario_trace)
             checker = PropertyChecker(snapshot)
             for rule in snapshot_rules:
                 result_by_rule[rule.rule_id] = checker.evaluate_rule(rule)
             title = snapshot.metadata.title
             url = snapshot.metadata.url
-            screenshot_path = _maybe_write_screenshot(
-                screenshot_png,
-                artifact_dir=artifact_dir,
-                viewport_width=viewport.width,
-                scenario_id=scenario.scenario_id,
-                run_label="snapshot",
-                save_even_on_success=args.screenshot,
-                result_ok=all(result.ok for result in result_by_rule.values() if result.rule_id in {rule.rule_id for rule in snapshot_rules}),
-            )
-            screenshot_paths["snapshot"] = str(screenshot_path) if screenshot_path is not None else None
+            advisory_snapshot = snapshot
+        except ScenarioExecutionError as exc:
+            scenario_traces["snapshot"] = _scenario_trace_dict(exc.trace)
+            scenario_error = str(exc)
+            for result in _scenario_error_results(
+                snapshot_rules,
+                viewport.width,
+                f"{exc}",
+                scenario_trace=scenario_traces["snapshot"],
+            ):
+                result_by_rule[result.rule_id] = result
         except Exception as exc:
+            scenario_error = str(exc)
             for result in _scenario_error_results(snapshot_rules, viewport.width, f"{exc}"):
                 result_by_rule[result.rule_id] = result
 
     if live_rules:
         try:
-            snapshot, screenshot_png, live_results = await _run_live_scenario(
+            snapshot, live_png, live_results, scenario_trace = await _run_live_scenario(
                 browser,
                 url=args.url,
                 viewport=viewport,
@@ -232,33 +248,81 @@ async def _run_check_scenario(
                 include_screenshot=include_screenshot,
                 full_page_screenshot=args.full_page_screenshot,
             )
+            scenario_traces["live"] = _scenario_trace_dict(scenario_trace)
             for result in live_results:
                 result_by_rule[result.rule_id] = result
             if not title:
                 title = snapshot.metadata.title
                 url = snapshot.metadata.url
-            screenshot_path = _maybe_write_screenshot(
-                screenshot_png,
-                artifact_dir=artifact_dir,
-                viewport_width=viewport.width,
-                scenario_id=scenario.scenario_id,
-                run_label="live",
-                save_even_on_success=args.screenshot,
-                result_ok=all(result.ok for result in live_results),
-            )
-            screenshot_paths["live"] = str(screenshot_path) if screenshot_path is not None else None
+            if advisory_snapshot is None:
+                advisory_snapshot = snapshot
+        except ScenarioExecutionError as exc:
+            scenario_traces["live"] = _scenario_trace_dict(exc.trace)
+            scenario_error = str(exc)
+            for result in _scenario_error_results(
+                live_rules,
+                viewport.width,
+                f"{exc}",
+                scenario_trace=scenario_traces["live"],
+            ):
+                result_by_rule[result.rule_id] = result
         except Exception as exc:
+            scenario_error = str(exc)
             for result in _scenario_error_results(live_rules, viewport.width, f"{exc}"):
                 result_by_rule[result.rule_id] = result
 
     ordered_results = [result_by_rule[rule.rule_id] for rule in rules]
     run_ok = all(result.ok for result in ordered_results)
+    if scenario.scenario_id == "initial" and advisory_snapshot is not None:
+        advisories = detect_visual_advisories(advisory_snapshot)
+        advisories = _merge_advisories(
+            advisories,
+            await _capture_live_visual_advisories(
+                browser,
+                url=args.url,
+                viewport=viewport,
+                scenario=scenario,
+                wait_until=args.wait_until,
+                delay_ms=args.delay_ms,
+            ),
+        )
+        if advisories:
+            advisory_artifact = _write_advisory_artifact(
+                snapshot_png or live_png,
+                artifact_dir=artifact_dir,
+                viewport_width=viewport.width,
+                scenario_id=scenario.scenario_id,
+            )
+            artifact_path = str(advisory_artifact) if advisory_artifact is not None else None
+            for advisory in advisories:
+                if artifact_path is not None:
+                    advisory["artifact_path"] = artifact_path
     for result in ordered_results:
+        scenario_trace = scenario_traces.get(result.evaluation_mode) or _preferred_scenario_trace(scenario_traces)
+        failed_step = _first_failed_step(scenario_trace)
         for failure in result.failures:
-            if failure.expectation_kind == "focus-sequence" and screenshot_paths["live"] is not None:
-                failure.details.setdefault("screenshot_path", screenshot_paths["live"])
-            elif screenshot_paths["snapshot"] is not None:
-                failure.details.setdefault("screenshot_path", screenshot_paths["snapshot"])
+            if scenario_trace is not None:
+                failure.details.setdefault("scenario_trace", scenario_trace)
+            if failed_step is not None:
+                failure.details.setdefault("first_failed_step", failed_step)
+        artifact_data = live_png if result.evaluation_mode == "live" else snapshot_png
+        artifact_path = _maybe_write_rule_artifact(
+            artifact_data,
+            artifact_dir=artifact_dir,
+            viewport_width=viewport.width,
+            scenario_id=scenario.scenario_id,
+            rule_id=result.rule_id,
+            evaluation_mode=result.evaluation_mode,
+            save_even_on_success=save_even_on_success,
+            result_ok=result.ok,
+        )
+        if artifact_path is not None:
+            artifact_by_rule[result.rule_id] = str(artifact_path)
+        for failure in result.failures:
+            artifact_path_str = artifact_by_rule.get(result.rule_id)
+            if artifact_path_str is not None:
+                failure.details.setdefault("artifact_path", artifact_path_str)
+                failure.details.setdefault("screenshot_path", artifact_path_str)
 
     return {
         "scenario_id": scenario.scenario_id,
@@ -266,9 +330,18 @@ async def _run_check_scenario(
         "ok": run_ok,
         "url": url,
         "title": title,
-        "snapshot_screenshot": screenshot_paths["snapshot"],
-        "live_screenshot": screenshot_paths["live"],
-        "rule_results": [asdict(result) for result in ordered_results],
+        "scenario_traces": scenario_traces,
+        "scenario_trace": _preferred_scenario_trace(scenario_traces),
+        "first_failed_step": _first_failed_step(_preferred_scenario_trace(scenario_traces)),
+        "scenario_error": scenario_error,
+        "advisories": advisories,
+        "rule_results": [
+            {
+                **asdict(result),
+                "artifact_path": artifact_by_rule.get(result.rule_id),
+            }
+            for result in ordered_results
+        ],
     }
 
 
@@ -283,8 +356,8 @@ async def _run_live_scenario(
     delay_ms: int,
     include_screenshot: bool,
     full_page_screenshot: bool,
-) -> tuple[Any, bytes | None, list[RuleResult]]:
-    page = await _open_scenario_page(
+) -> tuple[Any, bytes | None, list[RuleResult], Any | None]:
+    page, scenario_trace = await _open_scenario_page(
         browser,
         url=url,
         viewport=viewport,
@@ -301,7 +374,7 @@ async def _run_live_scenario(
             full_page_screenshot=full_page_screenshot,
         )
         results = [await evaluate_live_rule(page, snapshot, rule) for rule in rules]
-        return snapshot, screenshot_png, results
+        return snapshot, screenshot_png, results, scenario_trace
     finally:
         await page.context.close()
 
@@ -316,8 +389,8 @@ async def _capture_scenario_snapshot(
     delay_ms: int,
     include_screenshot: bool,
     full_page_screenshot: bool,
-) -> tuple[Any, bytes | None]:
-    page = await _open_scenario_page(
+) -> tuple[Any, bytes | None, Any | None]:
+    page, scenario_trace = await _open_scenario_page(
         browser,
         url=url,
         viewport=viewport,
@@ -326,13 +399,14 @@ async def _capture_scenario_snapshot(
         delay_ms=delay_ms,
     )
     try:
-        return await _capture_snapshot_from_page(
+        snapshot, screenshot_png = await _capture_snapshot_from_page(
             browser,
             page=page,
             viewport=viewport,
             include_screenshot=include_screenshot,
             full_page_screenshot=full_page_screenshot,
         )
+        return snapshot, screenshot_png, scenario_trace
     finally:
         await page.context.close()
 
@@ -345,14 +419,18 @@ async def _open_scenario_page(
     scenario: Any,
     wait_until: str,
     delay_ms: int,
-) -> Any:
+) -> tuple[Any, Any | None]:
     page = await browser.open_page(url, viewport=viewport, wait_until=wait_until)
-    if delay_ms > 0:
-        await page.wait_for_timeout(delay_ms)
-    await run_scenario(page, scenario)
-    if delay_ms > 0:
-        await page.wait_for_timeout(delay_ms)
-    return page
+    try:
+        if delay_ms > 0:
+            await page.wait_for_timeout(delay_ms)
+        scenario_trace = await run_scenario(page, scenario, capture_trace=True)
+        if delay_ms > 0:
+            await page.wait_for_timeout(delay_ms)
+        return page, scenario_trace
+    except Exception:
+        await page.context.close()
+        raise
 
 
 async def _capture_snapshot_from_page(
@@ -375,10 +453,33 @@ async def _capture_snapshot_from_page(
     return normalize_capture(artifacts), artifacts.screenshot_png
 
 
-def _scenario_error_results(rules: list[Rule], viewport_width: int, message: str) -> list[RuleResult]:
+def _scenario_error_results(
+    rules: list[Rule],
+    viewport_width: int,
+    message: str,
+    *,
+    scenario_trace: dict[str, Any] | None = None,
+) -> list[RuleResult]:
     results: list[RuleResult] = []
+    first_failed_step = _first_failed_step(scenario_trace)
     for rule in rules:
         expectation_kind = rule.expectations[0].kind if rule.expectations else None
+        critique = "The scenario could not be executed to completion before the rule was evaluated."
+        observed_facts: dict[str, Any] = {"scenario_completed": False}
+        details: dict[str, Any] = {}
+        if scenario_trace is not None:
+            details["scenario_trace"] = scenario_trace
+            observed_facts["executed_step_count"] = len(scenario_trace.get("steps", []))
+        if first_failed_step is not None:
+            details["first_failed_step"] = first_failed_step
+            observed_facts["failed_step_index"] = first_failed_step["step_index"]
+            observed_facts["failed_step_kind"] = first_failed_step["kind"]
+            critique = (
+                f"The scenario diverged at step {first_failed_step['step_index']} "
+                f"(`{first_failed_step['kind']}`) before the rule was evaluated."
+            )
+        if message:
+            details["scenario_error"] = message
         failure = PropertyFailure(
             code="scenario-step-failed",
             message=message,
@@ -387,7 +488,11 @@ def _scenario_error_results(rules: list[Rule], viewport_width: int, message: str
             expectation_kind=expectation_kind,
             query=query_to_dict(rule.query),
             viewport_width=viewport_width,
-            critique="The scenario could not be executed to completion before the rule was evaluated.",
+            critique=critique,
+            debug_scope=("interaction-flow", "selection-state"),
+            observed_facts=observed_facts,
+            expected_facts={"scenario_completed": True},
+            details=details,
         )
         results.append(
             RuleResult(
@@ -395,118 +500,119 @@ def _scenario_error_results(rules: list[Rule], viewport_width: int, message: str
                 ok=False,
                 scenario_id=rule.scenario,
                 evaluation_mode=rule.evaluation_mode,
+                description=rule.description,
                 query=query_to_dict(rule.query),
                 matched_node_ids=(),
+                matched_selectors=(),
                 failures=(failure,),
             )
         )
     return results
 
 
-def _maybe_write_screenshot(
+def _scenario_trace_dict(trace: Any | None) -> dict[str, Any] | None:
+    if trace is None:
+        return None
+    return asdict(trace)
+
+
+def _preferred_scenario_trace(scenario_traces: dict[str, dict[str, Any] | None]) -> dict[str, Any] | None:
+    return scenario_traces.get("snapshot") or scenario_traces.get("live")
+
+
+def _first_failed_step(scenario_trace: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not isinstance(scenario_trace, dict):
+        return None
+    failed_step_index = scenario_trace.get("failed_step_index")
+    if not isinstance(failed_step_index, int):
+        return None
+    for step in scenario_trace.get("steps", []):
+        if step.get("step_index") == failed_step_index:
+            return step
+    return None
+
+
+def _maybe_write_rule_artifact(
     data: bytes | None,
     *,
-    artifact_dir: Path | None,
+    artifact_dir: Path,
     viewport_width: int,
     scenario_id: str,
-    run_label: str,
+    rule_id: str,
+    evaluation_mode: str,
     save_even_on_success: bool,
     result_ok: bool,
 ) -> Path | None:
-    if data is None or artifact_dir is None:
+    if data is None:
         return None
     if result_ok and not save_even_on_success:
         return None
     safe_scenario = scenario_id.replace("/", "-")
-    destination = artifact_dir / f"viewport-{viewport_width}-{safe_scenario}-{run_label}.png"
+    safe_rule = rule_id.replace("/", "-")
+    destination = artifact_dir / f"viewport-{viewport_width}-{safe_scenario}-{safe_rule}-{evaluation_mode}.png"
     return write_png(data, destination)
 
 
-def _build_summary(*, ruleset_path: str, viewport_reports: list[dict[str, Any]]) -> dict[str, Any]:
-    ok = all(report["ok"] for report in viewport_reports)
-    summaries: dict[tuple[str, str], dict[str, Any]] = {}
-
-    for report in viewport_reports:
-        width = int(report["viewport"]["width"])
-        for scenario_run in report["scenario_runs"]:
-            scenario_id = scenario_run["scenario_id"]
-            for rule in scenario_run["rule_results"]:
-                key = (scenario_id, rule["rule_id"])
-                summary = summaries.setdefault(
-                    key,
-                    {
-                        "scenario_id": scenario_id,
-                        "rule_id": rule["rule_id"],
-                        "evaluation_mode": rule.get("evaluation_mode", "snapshot"),
-                        "ok": True,
-                        "failure_count": 0,
-                        "failing_widths": [],
-                        "failing_intervals": [],
-                        "first_failure_width": None,
-                    },
-                )
-                if rule["ok"]:
-                    continue
-                summary["ok"] = False
-                summary["failure_count"] += len(rule["failures"])
-                summary["failing_widths"].append(width)
-
-    for summary in summaries.values():
-        widths = summary["failing_widths"]
-        summary["failing_intervals"] = _compress_widths(widths)
-        summary["first_failure_width"] = widths[0] if widths else None
-
-    return {
-        "report_version": 2,
-        "ok": ok,
-        "ruleset_path": str(Path(ruleset_path)),
-        "viewport_runs": viewport_reports,
-        "rules": list(summaries.values()),
-    }
+def _resolve_out_dir(out_dir: str | None) -> Path:
+    if out_dir is not None:
+        return Path(out_dir)
+    return Path.cwd() / "cassius2-out"
 
 
-def _compress_widths(widths: list[int]) -> list[dict[str, int]]:
-    if not widths:
-        return []
-    sorted_widths = sorted(widths)
-    ranges: list[dict[str, int]] = []
-    start = sorted_widths[0]
-    previous = start
-    step = None
-    for current in sorted_widths[1:]:
-        current_step = current - previous
-        if step is None:
-            step = current_step
-        if current_step != step:
-            ranges.append({"from": start, "to": previous})
-            start = current
-            step = None
-        previous = current
-    ranges.append({"from": start, "to": previous})
-    return ranges
-
-
-def _resolve_report_path(report: str | None, report_dir: Path | None) -> Path | None:
-    if report is not None:
-        return Path(report)
-    if report_dir is not None:
-        return report_dir / "report.json"
-    return None
-
-
-def _resolve_artifact_dir(
-    report_dir: Path | None,
-    report_path: Path | None,
+async def _capture_live_visual_advisories(
+    browser: ChromiumHarness,
     *,
-    save_screenshots: bool,
-) -> Path | None:
-    if report_dir is not None:
-        return report_dir
-    if save_screenshots and report_path is not None:
-        return report_path.parent
-    if save_screenshots:
-        return Path.cwd() / "cassius2-artifacts"
-    return None
+    url: str,
+    viewport: ViewportConfig,
+    scenario: Any,
+    wait_until: str,
+    delay_ms: int,
+) -> list[dict[str, Any]]:
+    page, _scenario_trace = await _open_scenario_page(
+        browser,
+        url=url,
+        viewport=viewport,
+        scenario=scenario,
+        wait_until=wait_until,
+        delay_ms=delay_ms,
+    )
+    try:
+        return await detect_live_visual_advisories(page)
+    finally:
+        await page.context.close()
+
+
+def _merge_advisories(*groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    merged: dict[tuple[str, str | None], dict[str, Any]] = {}
+    for group in groups:
+        for advisory in group:
+            key = (str(advisory.get("kind")), advisory.get("surface_selector"))
+            current = merged.get(key)
+            if current is None or _prefer_advisory(advisory, current):
+                merged[key] = advisory
+    return list(merged.values())
+
+
+def _prefer_advisory(candidate: dict[str, Any], current: dict[str, Any]) -> bool:
+    candidate_source = str(candidate.get("source") or "")
+    current_source = str(current.get("source") or "")
+    if candidate_source == "live" and current_source != "live":
+        return True
+    candidate_unused = len((candidate.get("observed_metrics") or {}).get("unused_regions") or [])
+    current_unused = len((current.get("observed_metrics") or {}).get("unused_regions") or [])
+    if candidate_unused != current_unused:
+        return candidate_unused > current_unused
+    candidate_metric_count = len(candidate.get("observed_metrics") or {})
+    current_metric_count = len(current.get("observed_metrics") or {})
+    return candidate_metric_count > current_metric_count
+
+
+def _build_summary(*, ruleset_path: str, viewport_reports: list[dict[str, Any]]) -> dict[str, Any]:
+    return build_v4_report(
+        ruleset_path=ruleset_path,
+        out_dir=Path.cwd() / "cassius2-out",
+        viewport_reports=viewport_reports,
+    )
 
 
 def _select_scenarios(ruleset: Ruleset, selected: str | None) -> list[Any]:
@@ -588,6 +694,25 @@ def _print_summary(summary: dict[str, Any]) -> None:
             )
         else:
             print(f"FAIL {prefix} ({rule['failure_count']} failures)")
+    advisory_counts: dict[str, int] = {}
+    for advisory in summary.get("advisories", []):
+        advisory_counts[advisory["kind"]] = advisory_counts.get(advisory["kind"], 0) + 1
+    for kind in sorted(advisory_counts):
+        print(f"ADVISORY {kind} ({advisory_counts[kind]} findings)")
+
+
+def _write_advisory_artifact(
+    data: bytes | None,
+    *,
+    artifact_dir: Path,
+    viewport_width: int,
+    scenario_id: str,
+) -> Path | None:
+    if data is None:
+        return None
+    safe_scenario = scenario_id.replace("/", "-")
+    destination = artifact_dir / f"viewport-{viewport_width}-{safe_scenario}-advisory-snapshot.png"
+    return write_png(data, destination)
 
 
 def _looks_like_snapshot_path(source: str) -> bool:

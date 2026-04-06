@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commerce PDP</title>
+    <style>
+      :root { --paper: #f5efe7; --ink: #1c1b19; --muted: #6a6258; --line: rgba(28,27,25,0.1); --sea: #1f6f78; --amber: #b96a3f; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f8f3ec 0%, #ede5da 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      .shell { width: min(1260px, calc(100vw - 28px)); margin: 0 auto; padding: 20px 0 36px; display: grid; gap: 16px; }
+      .hero, .workspace, .gallery, .buy-box { border: 1px solid var(--line); background: rgba(255,255,255,0.84); box-shadow: 0 20px 48px rgba(28,27,25,0.08); backdrop-filter: blur(12px); }
+      .hero { border-radius: 30px; padding: 22px 24px; display: grid; gap: 10px; }
+      .workspace { border-radius: 30px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.6fr); gap: 18px; align-items: start; }
+      .gallery, .buy-box { border-radius: 24px; padding: 16px; display: grid; gap: 12px; }
+      .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+      h1, h2 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; line-height: 0.97; letter-spacing: -0.03em; }
+      h1 { font-size: clamp(2rem, 4vw, 3.6rem); max-width: 14ch; }
+      .lede { margin: 0; max-width: 58ch; line-height: 1.5; color: var(--muted); }
+      img { width: 100%; display: block; border-radius: 18px; }
+      .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .thumb { padding: 8px; border-radius: 14px; background: rgba(255,255,255,0.74); border: 1px solid rgba(28,27,25,0.08); }
+      select, button { font: inherit; min-height: 44px; }
+      select { border-radius: 14px; border: 1px solid rgba(28,27,25,0.14); padding: 0 14px; background: rgba(255,255,255,0.94); }
+      button { border: none; border-radius: 999px; padding: 0 16px; background: linear-gradient(135deg, var(--sea), #205867); color: white; }
+      .price { font-family: "Iowan Old Style", Georgia, serif; font-size: 2rem; }
+      .buy-box { position: sticky; top: 16px; }
+      @media (max-width: 920px) { .workspace { grid-template-columns: 1fr; } .buy-box { position: static; } }
+    
+h1 { max-width: 18ch; }
+.workspace { grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.78fr); gap: 14px; }
+.buy-box { gap: 8px; padding: 14px; }
+.buy-meta { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--muted); }
+.buy-meta li { margin: 0; }
+</style>
+  </head>
+  <body>
+    <main class="shell" id="pdp-root" data-variant="day">
+      <section class="hero">
+        <p class="eyebrow">Commerce PDP</p>
+        <h1 id="pdp-title">Signal Lamp with swappable gallery imagery and a sticky buy box.</h1>
+        <p class="lede">This product page stresses real image loading, variant state changes, and buy-box placement across narrow and wide screens.</p>
+      </section>
+      <section class="workspace">
+        <section class="gallery" aria-label="Product gallery">
+          <img
+            id="product-image"
+            alt="Signal lamp day variant"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='520' viewBox='0 0 720 520'%3E%3Crect width='720' height='520' rx='30' fill='%23f2ebe0'/%3E%3Crect x='86' y='70' width='548' height='370' rx='28' fill='%23ffffff'/%3E%3Ccircle cx='360' cy='210' r='116' fill='%231f6f78' opacity='0.18'/%3E%3Crect x='304' y='140' width='112' height='214' rx='54' fill='%231f6f78'/%3E%3Crect x='328' y='340' width='64' height='74' rx='24' fill='%23b96a3f'/%3E%3C/svg%3E"
+          />
+          <div class="thumbs">
+            <div class="thumb">Day shell</div>
+            <div class="thumb">Night shell</div>
+            <div class="thumb">Detail glass</div>
+          </div>
+        </section>
+        <aside class="buy-box" id="buy-box">
+          <p class="eyebrow">Buy box</p>
+          <h2>Signal Lamp</h2>
+          <p class="price">$148</p>
+          <label class="eyebrow" for="variant-select">Variant</label>
+          <select id="variant-select">
+            <option value="day">Day</option>
+            <option value="night">Night</option>
+          </select>
+          <p id="buy-status" data-variant-label="day-shell">Variant: Day shell</p>
+          <ul class="buy-meta"><li>Ships with brass foot and spare shell plate.</li><li>Assembly tool included.</li></ul><button id="buy-now" type="button">Add to cart</button>
+        </aside>
+      </section>
+    </main>
+    <script>
+      const images = {
+        day: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='520' viewBox='0 0 720 520'%3E%3Crect width='720' height='520' rx='30' fill='%23f2ebe0'/%3E%3Crect x='86' y='70' width='548' height='370' rx='28' fill='%23ffffff'/%3E%3Ccircle cx='360' cy='210' r='116' fill='%231f6f78' opacity='0.18'/%3E%3Crect x='304' y='140' width='112' height='214' rx='54' fill='%231f6f78'/%3E%3Crect x='328' y='340' width='64' height='74' rx='24' fill='%23b96a3f'/%3E%3C/svg%3E",
+        night: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='520' viewBox='0 0 720 520'%3E%3Crect width='720' height='520' rx='30' fill='%231f2530'/%3E%3Crect x='86' y='70' width='548' height='370' rx='28' fill='%23242d3b'/%3E%3Ccircle cx='360' cy='210' r='116' fill='%23f7c35b' opacity='0.24'/%3E%3Crect x='304' y='140' width='112' height='214' rx='54' fill='%23f7c35b'/%3E%3Crect x='328' y='340' width='64' height='74' rx='24' fill='%23f4efe7'/%3E%3C/svg%3E"
+      };
+      const select = document.querySelector("#variant-select");
+      const image = document.querySelector("#product-image");
+      const root = document.querySelector("#pdp-root");
+      const status = document.querySelector("#buy-status");
+      select.addEventListener("change", (event) => {
+        const variant = event.currentTarget.value;
+        root.dataset.variant = variant;
+        image.src = images[variant];
+        image.alt = `Signal lamp ${variant} variant`;
+        status.dataset.variantLabel = variant === "night" ? "night-shell" : "day-shell";
+        status.textContent = `Variant: ${variant === "night" ? "Night shell" : "Day shell"}`;
+      });
+    </script>
+  </body>
+</html>

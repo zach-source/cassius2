@@ -1,0 +1,275 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/live-queue/artifacts/viewport-1040-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 11,
+        "line_width_ratio": 0.913,
+        "max_line_width": 949.34,
+        "viewport_width": 1040
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/live-queue/artifacts/viewport-1040-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 1040,
+          "to": 1040
+        }
+      ],
+      "viewport_widths": [
+        1040
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/live-queue",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The live queue title should stay visible on first load.",
+      "ok": true,
+      "rule_id": "queue-title-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "After the live wait the queue root should report a synchronized state.",
+      "ok": true,
+      "rule_id": "queue-sync-state",
+      "scenario_id": "wait-sync"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "After synchronization at least two rows should be marked live.",
+      "ok": true,
+      "rule_id": "queue-live-count",
+      "scenario_id": "wait-sync"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/live-queue.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/live-queue/artifacts/viewport-1040-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 11,
+                "line_width_ratio": 0.913,
+                "max_line_width": 949.34,
+                "viewport_width": 1040
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The live queue title should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n25"
+              ],
+              "matched_selectors": [
+                "#queue-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#queue-title"
+              },
+              "rule_id": "queue-title-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Live Queue Board",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/live-queue.html"
+        },
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "After the live wait the queue root should report a synchronized state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n18"
+              ],
+              "matched_selectors": [
+                "#queue-root"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#queue-root"
+              },
+              "rule_id": "queue-sync-state",
+              "scenario_id": "wait-sync"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "After synchronization at least two rows should be marked live.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n33",
+                "d0:n42"
+              ],
+              "matched_selectors": [
+                "#row-billing",
+                "#row-messaging"
+              ],
+              "ok": true,
+              "query": {
+                "css": ".queue-row.is-live"
+              },
+              "rule_id": "queue-live-count",
+              "scenario_id": "wait-sync"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "wait-sync",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "wait-sync",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 0,
+                "matched_count_before": 0,
+                "matched_selectors_after": [],
+                "matched_selectors_before": [],
+                "query": null,
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": null,
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 0,
+                "visible_count_before": 0
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "wait-sync",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 0,
+                  "matched_count_before": 0,
+                  "matched_selectors_after": [],
+                  "matched_selectors_before": [],
+                  "query": null,
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": null,
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 0,
+                  "visible_count_before": 0
+                }
+              ]
+            }
+          },
+          "title": "Live Queue Board",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/live-queue.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 860,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1040
+      }
+    }
+  ]
+}

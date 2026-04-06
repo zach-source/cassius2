@@ -1,0 +1,23 @@
+version: 3
+rules:
+  - id: hero-title-visible
+    description: The campaign headline should stay in the opening viewport.
+    query:
+      css: "#hero-title"
+    expect:
+      - kind: in-viewport
+  - id: hero-cta-visible
+    description: The primary launch action should stay visible in the opening band.
+    query:
+      css: "#hero-cta"
+    expect:
+      - kind: visible
+      - kind: no-overflow-x
+  - id: hero-image-loaded
+    description: The art-directed hero image should load without excessive scaling.
+    query:
+      css: "#hero-image"
+    expect:
+      - kind: image-loaded
+      - kind: image-scale-at-most
+        threshold: 1.6

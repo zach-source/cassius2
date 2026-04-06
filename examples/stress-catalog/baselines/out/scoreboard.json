@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "bad": {
+        "advisory_count": 3,
+        "advisory_counts": {
+          "chart-annotation-on-mark": 1,
+          "chart-label-gap-too-tight": 1,
+          "reading-measure-too-wide": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-bad.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad/report.json",
+        "score": 61.73
+      },
+      "corrected": {
+        "advisory_count": 1,
+        "advisory_counts": {
+          "reading-measure-too-wide": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-corrected.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-corrected/report.json",
+        "score": 91.73
+      },
+      "coverage_gap": false,
+      "expected_signals": [
+        "chart-label-gap-too-tight",
+        "chart-annotation-on-mark"
+      ],
+      "id": "chart-dashboard-spacing",
+      "note": "Current cassius2 does not model chart text-to-mark spacing yet, so a flat score delta is an expected blind spot.",
+      "score_delta": 30.0,
+      "title": "Chart label and annotation spacing"
+    },
+    {
+      "bad": {
+        "advisory_count": 3,
+        "advisory_counts": {
+          "heading-stack-gap-too-tight": 2,
+          "spacing-scale-fragmented": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/utility-kanban-density-bad.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-bad/report.json",
+        "score": 68.0
+      },
+      "corrected": {
+        "advisory_count": 2,
+        "advisory_counts": {
+          "heading-stack-gap-too-tight": 1,
+          "spacing-scale-fragmented": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/utility-kanban-density-corrected.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-corrected/report.json",
+        "score": 84.0
+      },
+      "coverage_gap": false,
+      "expected_signals": [
+        "heading-block-underfilled",
+        "hero-band-underfilled",
+        "heading-stack-gap-too-tight"
+      ],
+      "id": "utility-kanban-density",
+      "note": "The current tool should catch the heading underfill but not the eyebrow-to-heading gap complaint yet.",
+      "score_delta": 16.0,
+      "title": "Utility kanban heading fill and stack spacing"
+    },
+    {
+      "bad": {
+        "advisory_count": 3,
+        "advisory_counts": {
+          "headline-measure-too-narrow": 1,
+          "hero-band-underfilled": 1,
+          "spacing-scale-fragmented": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-bad.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/report.json",
+        "score": 52.74
+      },
+      "corrected": {
+        "advisory_count": 3,
+        "advisory_counts": {
+          "headline-measure-too-narrow": 1,
+          "hero-band-underfilled": 1,
+          "spacing-scale-fragmented": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-corrected.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/report.json",
+        "score": 55.72
+      },
+      "coverage_gap": false,
+      "expected_signals": [
+        "hero-band-underfilled",
+        "headline-measure-too-narrow"
+      ],
+      "id": "web-components-hero-fill",
+      "note": "This pair measures how much current first-band heuristics respond to a narrow hero in a shadow-DOM page.",
+      "score_delta": 2.98,
+      "title": "Shadow DOM lab hero fill"
+    },
+    {
+      "bad": {
+        "advisory_count": 3,
+        "advisory_counts": {
+          "heading-stack-gap-too-tight": 1,
+          "hero-split-balance": 1,
+          "media-cropped-in-opening-band": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/editorial-hero-balance-bad.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad/report.json",
+        "score": 66.56
+      },
+      "corrected": {
+        "advisory_count": 1,
+        "advisory_counts": {
+          "spacing-scale-fragmented": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/editorial-hero-balance-corrected.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-corrected/report.json",
+        "score": 97.0
+      },
+      "coverage_gap": false,
+      "expected_signals": [
+        "hero-split-balance",
+        "media-cropped-in-opening-band"
+      ],
+      "id": "editorial-hero-balance",
+      "note": "This intentionally creates the reported 30/70 hero split. Current cassius2 is expected to miss part or all of this.",
+      "score_delta": 30.44,
+      "title": "Editorial hero balance and cover visibility"
+    },
+    {
+      "bad": {
+        "advisory_count": 4,
+        "advisory_counts": {
+          "heading-stack-gap-too-tight": 1,
+          "headline-measure-too-narrow": 1,
+          "hero-band-underfilled": 1,
+          "spacing-scale-fragmented": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/commerce-pdp-slack-bad.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/report.json",
+        "score": 52.02
+      },
+      "corrected": {
+        "advisory_count": 3,
+        "advisory_counts": {
+          "headline-measure-too-narrow": 1,
+          "hero-band-underfilled": 1,
+          "spacing-scale-fragmented": 1
+        },
+        "failed_rule_count": 0,
+        "ok": true,
+        "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/commerce-pdp-slack-corrected.html",
+        "repair_target_count": 0,
+        "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/report.json",
+        "score": 63.08
+      },
+      "coverage_gap": false,
+      "expected_signals": [
+        "hero-band-underfilled",
+        "headline-measure-too-narrow",
+        "panel-underfilled-vertical"
+      ],
+      "id": "commerce-pdp-slack",
+      "note": "The current tool should react to hero underfill, but buy-box slack is still mostly a blind spot.",
+      "score_delta": 11.06,
+      "title": "Commerce PDP hero fill and buy-box slack"
+    }
+  ],
+  "summary": {
+    "case_count": 5,
+    "coverage_gap_count": 0
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.86,
+      "container_selector": "#buy-box",
+      "critique": "The eyebrow label sits too far from its heading, which weakens the title stack rhythm.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 1171.86,
+          "height": 639.27,
+          "right": 1246.98,
+          "width": 398.66,
+          "x": 848.33,
+          "y": 532.59
+        },
+        "eyebrow_bounds": {
+          "bottom": 577.59,
+          "height": 16,
+          "right": 1225.98,
+          "width": 356.66,
+          "x": 869.33,
+          "y": 561.59
+        },
+        "gap_px": 28,
+        "heading_bounds": {
+          "bottom": 628.86,
+          "height": 23.27,
+          "right": 1225.98,
+          "width": 356.66,
+          "x": 869.33,
+          "y": 605.59
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "source": "live",
+      "surface_selector": "body > main > section:nth-of-type(2) > aside > h2",
+      "viewport_intervals": [
+        {
+          "from": 1280,
+          "to": 1280
+        }
+      ],
+      "viewport_widths": [
+        1280
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+      "kind": "headline-measure-too-narrow",
+      "observed_metrics": {
+        "band_width": 1252,
+        "container_bounds": {
+          "bottom": 497.59,
+          "height": 477.59,
+          "right": 1266,
+          "width": 1252,
+          "x": 14,
+          "y": 20
+        },
+        "heading_bounds": {
+          "bottom": 416.59,
+          "height": 347.59,
+          "right": 343.25,
+          "width": 304.25,
+          "x": 39,
+          "y": 69
+        },
+        "heading_line_bounds": {
+          "bottom": 425.94,
+          "height": 367.94,
+          "right": 324.64,
+          "width": 285.64,
+          "x": 39,
+          "y": 58
+        },
+        "line_count": 7,
+        "max_line_width": 285.64,
+        "max_line_width_ratio": 0.223,
+        "unused_regions": [
+          {
+            "bottom": 425.94,
+            "height": 367.94,
+            "right": 1266,
+            "width": 941.36,
+            "x": 324.64,
+            "y": 58
+          }
+        ],
+        "viewport_width": 1280
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "#pdp-title",
+      "viewport_intervals": [
+        {
+          "from": 1280,
+          "to": 1280
+        }
+      ],
+      "viewport_widths": [
+        1280
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.81,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+      "kind": "hero-band-underfilled",
+      "observed_metrics": {
+        "band_bounds": {
+          "bottom": 497.59,
+          "height": 477.59,
+          "right": 1266,
+          "width": 1252,
+          "x": 14,
+          "y": 20
+        },
+        "band_width": 1252,
+        "content_bounds": {
+          "bottom": 473.59,
+          "height": 430.59,
+          "right": 571.2,
+          "width": 532.2,
+          "x": 39,
+          "y": 43
+        },
+        "content_node_count": 3,
+        "content_width": 532.2,
+        "content_width_ratio": 0.425,
+        "unused_regions": [
+          {
+            "bottom": 497.59,
+            "height": 477.59,
+            "right": 1266,
+            "width": 694.8,
+            "x": 571.2,
+            "y": 20
+          }
+        ],
+        "unused_right_ratio": 0.555
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "html > body > main > section:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 1280,
+          "to": 1280
+        }
+      ],
+      "viewport_widths": [
+        1280
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          28,
+          32,
+          36
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 24
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#pdp-root",
+      "viewport_intervals": [
+        {
+          "from": 1280,
+          "to": 1280
+        }
+      ],
+      "viewport_widths": [
+        1280
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The PDP title should stay visible in the opening viewport.",
+      "ok": true,
+      "rule_id": "pdp-title-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The hero product image should load and stay within a reasonable scale cap.",
+      "ok": true,
+      "rule_id": "pdp-image-loaded",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The buy box should remain visible without clipping on first load.",
+      "ok": true,
+      "rule_id": "buy-box-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Selecting the night variant should update the PDP state.",
+      "ok": true,
+      "rule_id": "night-variant-state",
+      "scenario_id": "select-night"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Selecting the night variant should update the buy-box summary text.",
+      "ok": true,
+      "rule_id": "night-variant-value",
+      "scenario_id": "select-night"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/commerce-pdp.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  14,
+                  16,
+                  18,
+                  20,
+                  22,
+                  24,
+                  28,
+                  32,
+                  36
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 24
+              },
+              "severity": "low",
+              "surface_selector": "#pdp-root"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+              "confidence": 0.81,
+              "container_selector": "html > body > main > section:nth-of-type(1)",
+              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+              "kind": "hero-band-underfilled",
+              "observed_metrics": {
+                "band_bounds": {
+                  "bottom": 497.59,
+                  "height": 477.59,
+                  "right": 1266,
+                  "width": 1252,
+                  "x": 14,
+                  "y": 20
+                },
+                "band_width": 1252,
+                "content_bounds": {
+                  "bottom": 473.59,
+                  "height": 430.59,
+                  "right": 571.2,
+                  "width": 532.2,
+                  "x": 39,
+                  "y": 43
+                },
+                "content_node_count": 3,
+                "content_width": 532.2,
+                "content_width_ratio": 0.425,
+                "unused_regions": [
+                  {
+                    "bottom": 497.59,
+                    "height": 477.59,
+                    "right": 1266,
+                    "width": 694.8,
+                    "x": 571.2,
+                    "y": 20
+                  }
+                ],
+                "unused_right_ratio": 0.555
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "html > body > main > section:nth-of-type(1)"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "container_selector": "html > body > main > section:nth-of-type(1)",
+              "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+              "kind": "headline-measure-too-narrow",
+              "observed_metrics": {
+                "band_width": 1252,
+                "container_bounds": {
+                  "bottom": 497.59,
+                  "height": 477.59,
+                  "right": 1266,
+                  "width": 1252,
+                  "x": 14,
+                  "y": 20
+                },
+                "heading_bounds": {
+                  "bottom": 416.59,
+                  "height": 347.59,
+                  "right": 343.25,
+                  "width": 304.25,
+                  "x": 39,
+                  "y": 69
+                },
+                "heading_line_bounds": {
+                  "bottom": 425.94,
+                  "height": 367.94,
+                  "right": 324.64,
+                  "width": 285.64,
+                  "x": 39,
+                  "y": 58
+                },
+                "line_count": 7,
+                "max_line_width": 285.64,
+                "max_line_width_ratio": 0.223,
+                "unused_regions": [
+                  {
+                    "bottom": 425.94,
+                    "height": 367.94,
+                    "right": 1266,
+                    "width": 941.36,
+                    "x": 324.64,
+                    "y": 58
+                  }
+                ],
+                "viewport_width": 1280
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#pdp-title"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "container_selector": "#buy-box",
+              "critique": "The eyebrow label sits too far from its heading, which weakens the title stack rhythm.",
+              "kind": "heading-stack-gap-too-tight",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 1171.86,
+                  "height": 639.27,
+                  "right": 1246.98,
+                  "width": 398.66,
+                  "x": 848.33,
+                  "y": 532.59
+                },
+                "eyebrow_bounds": {
+                  "bottom": 577.59,
+                  "height": 16,
+                  "right": 1225.98,
+                  "width": 356.66,
+                  "x": 869.33,
+                  "y": 561.59
+                },
+                "gap_px": 28,
+                "heading_bounds": {
+                  "bottom": 628.86,
+                  "height": 23.27,
+                  "right": 1225.98,
+                  "width": 356.66,
+                  "x": 869.33,
+                  "y": 605.59
+                }
+              },
+              "severity": "medium",
+              "source": "live",
+              "surface_selector": "body > main > section:nth-of-type(2) > aside > h2"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The PDP title should stay visible in the opening viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n25"
+              ],
+              "matched_selectors": [
+                "#pdp-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#pdp-title"
+              },
+              "rule_id": "pdp-title-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The hero product image should load and stay within a reasonable scale cap.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n36"
+              ],
+              "matched_selectors": [
+                "#product-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#product-image"
+              },
+              "rule_id": "pdp-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The buy box should remain visible without clipping on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n51"
+              ],
+              "matched_selectors": [
+                "#buy-box"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#buy-box"
+              },
+              "rule_id": "buy-box-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Commerce PDP",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/commerce-pdp-slack-bad.html"
+        },
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Selecting the night variant should update the PDP state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n18"
+              ],
+              "matched_selectors": [
+                "#pdp-root"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#pdp-root"
+              },
+              "rule_id": "night-variant-state",
+              "scenario_id": "select-night"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Selecting the night variant should update the buy-box summary text.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n75"
+              ],
+              "matched_selectors": [
+                "#buy-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#buy-status"
+              },
+              "rule_id": "night-variant-value",
+              "scenario_id": "select-night"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "select-night",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "select-night",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "select",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#variant-select"
+                ],
+                "matched_selectors_before": [
+                  "#variant-select"
+                ],
+                "query": {
+                  "css": "#variant-select"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#variant-select",
+                "text_preview": null,
+                "value": "night",
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 0,
+                "matched_count_before": 0,
+                "matched_selectors_after": [],
+                "matched_selectors_before": [],
+                "query": null,
+                "state": null,
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": null,
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 0,
+                "visible_count_before": 0
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "select-night",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "select",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#variant-select"
+                  ],
+                  "matched_selectors_before": [
+                    "#variant-select"
+                  ],
+                  "query": {
+                    "css": "#variant-select"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#variant-select",
+                  "text_preview": null,
+                  "value": "night",
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 0,
+                  "matched_count_before": 0,
+                  "matched_selectors_after": [],
+                  "matched_selectors_before": [],
+                  "query": null,
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": null,
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 0,
+                  "visible_count_before": 0
+                }
+              ]
+            }
+          },
+          "title": "Commerce PDP",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/commerce-pdp-slack-bad.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1280
+      }
+    }
+  ]
+}

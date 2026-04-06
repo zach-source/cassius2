@@ -1,0 +1,38 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/chart-dashboard/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 26,
+        "line_width_ratio": 0.828,
+        "max_line_width": 976.55,
+        "viewport_width": 1180
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/chart-dashboard/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    }
+  ],
+  "advisory_count": 1,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/chart-dashboard",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

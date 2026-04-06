@@ -1,0 +1,107 @@
+version: 1
+revision: 1
+summary: >
+  Scoring changes must be explicit. Protected scoring files are hash-locked, the
+  current topology cannot be silently softened, and the baseline bad-vs-corrected
+  comparisons must continue to produce meaningful score deltas.
+protected_files:
+  - path: examples/stress-catalog/scripts/score_ui_suite.py
+    sha256: 49bc9dd42d004727b286de1ad04f63b4f9c15b32651582ccdcd04d4ba39472d1
+  - path: examples/stress-catalog/scripts/score_baselines.py
+    sha256: fa97cca57e8d5e05cf7a8ad4f75e9fa8b6693aa82f8d40824727a13cd410fd93
+  - path: examples/stress-catalog/scoring/saaspo-topology.yaml
+    sha256: 3d3a6fb29c5544b6b0996657c03f92a1cc145d99a614239ca07e2d608667dcd3
+  - path: examples/stress-catalog/scoring/suite.yaml
+    sha256: bbbb905b5c5223a89cfd3c99e03c1d074d77910a5e667e08895a1f7175429966
+  - path: examples/stress-catalog/baselines/manifest.yaml
+    sha256: eb538f704d801beceecf251210fb020a537de8640e0d724c8a7b1741e92dfc1d
+required_suite_example_ids:
+  - kanban-spa
+  - launch-room-spa
+  - chart-lab-spa
+  - marketing-hero
+  - admin-table
+  - chart-dashboard
+  - modal-stack
+  - utility-kanban
+  - web-components-lab
+  - editorial-story
+  - partial-swap-workspace
+  - live-queue
+  - commerce-pdp
+required_baseline_case_ids:
+  - chart-dashboard-spacing
+  - utility-kanban-density
+  - web-components-hero-fill
+  - editorial-hero-balance
+  - commerce-pdp-slack
+minimum_baseline_score_deltas:
+  chart-dashboard-spacing: 20.0
+  utility-kanban-density: 10.0
+  web-components-hero-fill: 2.5
+  editorial-hero-balance: 20.0
+  commerce-pdp-slack: 8.0
+minimum_scoreboard_coverage_score: 95.0
+topology_invariants:
+  exact_bands:
+    excellent: 85
+    solid: 75
+    watch: 60
+    weak: 0
+  coverage:
+    min_baseline_weight: 0.25
+    max_ui_weight: 0.75
+    min_delta_target: 5.0
+  min_advisory_penalties:
+    chrome-overweight:
+      working_surface: 20
+    working-surface-below-fold:
+      working_surface: 24
+    hero-band-underfilled:
+      hero_utilization: 18
+      visual_balance: 10
+    headline-measure-too-narrow:
+      hero_utilization: 16
+      visual_balance: 8
+    heading-block-underfilled:
+      hero_utilization: 14
+      visual_balance: 6
+    heading-stack-gap-too-tight:
+      spacing_rhythm: 12
+      visual_balance: 4
+    reading-measure-too-wide:
+      reading_comfort: 14
+    spacing-scale-fragmented:
+      spacing_rhythm: 10
+    typography-ramp-fragmented:
+      spacing_rhythm: 8
+      visual_balance: 4
+    heading-scale-too-flat:
+      visual_balance: 12
+      spacing_rhythm: 4
+    control-cluster-overcrowded:
+      working_surface: 10
+      spacing_rhythm: 6
+    chart-label-gap-too-tight:
+      data_legibility: 20
+    chart-annotation-on-mark:
+      data_legibility: 20
+    hero-split-balance:
+      hero_utilization: 18
+      visual_balance: 12
+    media-cropped-in-opening-band:
+      media_legibility: 18
+    panel-underfilled-vertical:
+      visual_balance: 10
+      commerce_density: 18
+  min_blocking_penalties:
+    generic: 28
+    hero_utilization: 26
+    working_surface: 30
+    reading_comfort: 24
+    spacing_rhythm: 18
+    visual_balance: 24
+    interaction_readiness: 32
+    media_legibility: 30
+    data_legibility: 30
+    commerce_density: 24

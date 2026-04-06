@@ -19,6 +19,7 @@ Pages:
 - `modal-dialog.html`: dialog revealed through a click-driven scenario
 - `async-filter.html`: debounced filter UI for `type` + `wait-for` scenario steps
 - `horizontal-strip.html`: horizontally scrollable strip for `scroll-into-view` scenarios
+- `media-layout.html`: mixed fixture for text wrapping, image scaling, and chart readability checks
 
 Runtime-generated integration fixtures:
 - cross-origin iframe coverage is created on the fly in `tests/test_fixture_capture.py` using local HTTP servers on different ports

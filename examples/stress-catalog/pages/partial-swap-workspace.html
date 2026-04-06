@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Partial-Swap Workspace</title>
+    <style>
+      :root { --paper: #f4efe8; --ink: #1a2126; --muted: #68747d; --line: rgba(26,33,38,0.1); --sea: #236c7d; --sun: #c96f44; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f7f3ee 0%, #ece4da 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      .shell { width: min(1160px, calc(100vw - 28px)); margin: 0 auto; padding: 20px 0 32px; display: grid; gap: 16px; }
+      .panel { border: 1px solid var(--line); border-radius: 28px; background: rgba(255,255,255,0.84); box-shadow: 0 20px 48px rgba(26,33,38,0.08); backdrop-filter: blur(10px); }
+      .toolbar, .list-panel { padding: 18px; display: grid; gap: 12px; }
+      .toolbar-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; flex-wrap: wrap; }
+      .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+      h1 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(2rem, 3.8vw, 3.4rem); line-height: 0.96; letter-spacing: -0.03em; }
+      .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+      button, input { font: inherit; min-height: 44px; }
+      input { min-width: 240px; border-radius: 14px; border: 1px solid rgba(26,33,38,0.14); padding: 0 14px; background: rgba(255,255,255,0.94); }
+      button { border-radius: 999px; border: none; padding: 0 16px; }
+      .primary { background: linear-gradient(135deg, var(--sea), #205a69); color: white; }
+      .ghost { background: rgba(255,255,255,0.74); color: var(--ink); border: 1px solid rgba(26,33,38,0.1); }
+      .cards { display: grid; gap: 12px; }
+      .ticket-card { padding: 16px; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(240,232,221,0.98)); border: 1px solid rgba(26,33,38,0.08); }
+      .ticket-card strong { display: block; font-family: "Iowan Old Style", Georgia, serif; font-size: 1.25rem; }
+      .ticket-card p { margin: 6px 0 0; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main class="shell" id="workspace-root" data-active-filter="all" data-query="">
+      <section class="panel toolbar">
+        <div class="toolbar-head">
+          <div><p class="eyebrow">Partial-swap workspace</p><h1 id="workspace-title">Server-style list refreshes after filter and search changes.</h1></div>
+          <div class="controls">
+            <input id="ticket-search" type="search" value="" />
+            <button class="ghost" id="filter-all" type="button">All work</button>
+            <button class="primary" id="filter-risk" type="button">Risk only</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel list-panel">
+        <div class="cards" id="ticket-list"></div>
+      </section>
+    </main>
+    <script>
+      const root = document.querySelector("#workspace-root");
+      const list = document.querySelector("#ticket-list");
+      const search = document.querySelector("#ticket-search");
+      const tickets = [
+        { id: "ticket-auth", title: "Login redirect cleanup", risk: false, summary: "Reconcile stale redirect state after SSO." },
+        { id: "ticket-risk", title: "Rollback contract review", risk: true, summary: "Confirm legal language before release." },
+        { id: "ticket-risk-2", title: "Incident fallback drill", risk: true, summary: "Pressure test the rollback window." }
+      ];
+      let filter = "all";
+      let query = "";
+      const render = () => {
+        root.dataset.activeFilter = filter;
+        root.dataset.query = query;
+        const visible = tickets.filter((ticket) => {
+          if (filter === "risk" && !ticket.risk) return false;
+          if (!query) return true;
+          return `${ticket.title} ${ticket.summary}`.toLowerCase().includes(query.toLowerCase());
+        });
+        list.innerHTML = visible.map((ticket) => `
+          <article class="ticket-card" data-ticket-id="${ticket.id}">
+            <strong>${ticket.title}</strong>
+            <p>${ticket.summary}</p>
+          </article>
+        `).join("");
+      };
+      document.querySelector("#filter-all").addEventListener("click", () => { filter = "all"; render(); });
+      document.querySelector("#filter-risk").addEventListener("click", () => { filter = "risk"; render(); });
+      search.addEventListener("input", (event) => { query = event.currentTarget.value.trim(); render(); });
+      render();
+    </script>
+  </body>
+</html>

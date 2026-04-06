@@ -22,6 +22,13 @@ def write_png(data: bytes, path: str | Path) -> Path:
     return destination
 
 
+def write_text_report(text: str, path: str | Path) -> Path:
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(text)
+    return destination
+
+
 def _to_jsonable(payload: Any) -> Any:
     if is_dataclass(payload):
         return _to_jsonable(asdict(payload))

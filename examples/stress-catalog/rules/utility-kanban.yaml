@@ -1,0 +1,23 @@
+version: 3
+rules:
+  - id: utility-toolbar-visible
+    description: The utility-board toolbar should stay visible on first load.
+    query:
+      css: "#utility-toolbar"
+    expect:
+      - kind: in-viewport
+  - id: utility-search-visible
+    description: The search control should stay visible in the utility board.
+    query:
+      css: "#utility-search"
+    expect:
+      - kind: visible
+  - id: utility-lane-card-count
+    description: Every lane should keep at least two task cards available inside the component root.
+    component:
+      css: ".u-lane"
+    query:
+      css: ".u-card"
+    expect:
+      - kind: count
+        at_least: 2

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Command Palette And Modal Stack</title>
+    <style>
+      :root { --paper: #f4efe7; --ink: #172126; --muted: #687680; --line: rgba(23,33,38,0.1); --sea: #236c7d; --sun: #c96f44; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f7f3ee 0%, #ece5dc 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      .shell { width: min(1120px, calc(100vw - 28px)); margin: 0 auto; padding: 20px 0 32px; display: grid; gap: 16px; }
+      .hero, .surface, .overlay-card { border: 1px solid var(--line); background: rgba(255,255,255,0.84); box-shadow: 0 24px 60px rgba(23,33,38,0.1); backdrop-filter: blur(16px); }
+      .hero { border-radius: 30px; padding: 22px 24px; display: grid; gap: 10px; }
+      .surface { border-radius: 28px; padding: 18px; display: grid; gap: 12px; }
+      .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+      h1, h2 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; letter-spacing: -0.03em; line-height: 0.98; }
+      h1 { font-size: clamp(2rem, 4vw, 3.4rem); }
+      h2 { font-size: 1.6rem; }
+      .actions, .panel-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      button, input { font: inherit; }
+      button, input { min-height: 44px; }
+      button { border: none; border-radius: 999px; padding: 0 16px; }
+      .primary { background: linear-gradient(135deg, var(--sea), #1f5a68); color: white; }
+      .ghost { background: rgba(255,255,255,0.72); color: var(--ink); border: 1px solid rgba(23,33,38,0.12); }
+      .overlay-root[data-active="none"] .overlay { display: none; }
+      .overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(16,22,26,0.24); padding: 18px; }
+      .overlay-card { width: min(680px, calc(100vw - 32px)); border-radius: 28px; padding: 18px; display: grid; gap: 12px; }
+      .palette-list { display: grid; gap: 10px; }
+      .command { justify-content: space-between; text-align: left; background: rgba(255,255,255,0.76); color: var(--ink); border: 1px solid rgba(23,33,38,0.1); }
+      .field { display: grid; gap: 6px; }
+      input { border-radius: 14px; border: 1px solid rgba(23,33,38,0.14); padding: 0 14px; background: rgba(255,255,255,0.94); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Overlay stack</p>
+        <h1 id="overlay-title">Palette and inspector overlays with browser-level focus expectations.</h1>
+      </section>
+      <section class="surface">
+        <h2>Workspace shell</h2>
+        <p>This page models a command palette and a deeper inspector modal so `cassius2` can verify focus order and reachability across overlay states.</p>
+        <div class="actions">
+          <button class="primary" id="open-palette" type="button">Open palette</button>
+          <button class="ghost" id="open-inspector" type="button">Open inspector</button>
+        </div>
+      </section>
+    </main>
+    <div class="overlay-root" id="modal-root" data-active="none">
+      <div class="overlay" id="palette-overlay" hidden>
+        <section class="overlay-card" id="palette-panel">
+          <p class="eyebrow">Command palette</p>
+          <div class="palette-list">
+            <button class="command" type="button">Sync launch notes <span>⌘K</span></button>
+            <button class="command" type="button">Review blocker log <span>⌘B</span></button>
+            <button class="command" type="button">Open owner map <span>⌘O</span></button>
+          </div>
+        </section>
+      </div>
+      <div class="overlay" id="inspector-overlay" hidden>
+        <section class="overlay-card" id="inspector-modal">
+          <p class="eyebrow">Inspector</p>
+          <h2>Approve launch changes</h2>
+          <label class="field"><span class="eyebrow">Decision note</span><input class="focus-item" id="decision-note" value="Ship after legal sign-off." /></label>
+          <div class="panel-actions">
+            <button class="ghost focus-item" id="dismiss-inspector" type="button">Cancel</button>
+            <button class="primary focus-item" id="apply-changes" type="button">Apply changes</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script>
+      const root = document.querySelector("#modal-root");
+      const paletteOverlay = document.querySelector("#palette-overlay");
+      const inspectorOverlay = document.querySelector("#inspector-overlay");
+      const setActive = (name) => {
+        root.dataset.active = name;
+        paletteOverlay.hidden = name !== "palette";
+        inspectorOverlay.hidden = name !== "inspector";
+      };
+      document.querySelector("#open-palette").addEventListener("click", () => setActive("palette"));
+      document.querySelector("#open-inspector").addEventListener("click", () => setActive("inspector"));
+      document.querySelector("#dismiss-inspector").addEventListener("click", () => setActive("none"));
+    </script>
+  </body>
+</html>

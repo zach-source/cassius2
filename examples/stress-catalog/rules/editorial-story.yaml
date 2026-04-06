@@ -1,0 +1,28 @@
+version: 3
+rules:
+  - id: story-title-visible
+    description: The editorial story title should stay in the opening viewport.
+    query:
+      css: "#story-title"
+    expect:
+      - kind: in-viewport
+  - id: story-image-loaded
+    description: The cover collage should load and stay at a reasonable scale.
+    query:
+      css: "#story-image"
+    expect:
+      - kind: image-loaded
+      - kind: image-scale-at-most
+        threshold: 1.7
+  - id: story-quote-visible
+    description: The pull quote should remain visible alongside the story body.
+    query:
+      css: "#story-quote"
+    expect:
+      - kind: visible
+  - id: story-dek-wraps
+    description: The story deck should wrap as multi-line copy without truncation.
+    query:
+      css: "#story-dek"
+    expect:
+      - kind: text-wraps

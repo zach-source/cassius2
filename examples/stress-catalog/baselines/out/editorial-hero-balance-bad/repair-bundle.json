@@ -1,0 +1,165 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.86,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The eyebrow label sits too far from its heading, which weakens the title stack rhythm.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 993.67,
+          "height": 971.67,
+          "right": 1166,
+          "width": 1152,
+          "x": 14,
+          "y": 22
+        },
+        "eyebrow_bounds": {
+          "bottom": 63,
+          "height": 16,
+          "right": 409.59,
+          "width": 370.59,
+          "x": 39,
+          "y": 47
+        },
+        "gap_px": 98.25,
+        "heading_bounds": {
+          "bottom": 435.94,
+          "height": 274.69,
+          "right": 291.42,
+          "width": 252.42,
+          "x": 39,
+          "y": 161.25
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "source": "live",
+      "surface_selector": "#story-title",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.85,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The opening hero splits copy and media into an imbalanced column ratio, leaving one side too narrow for the available width.",
+      "kind": "hero-split-balance",
+      "observed_metrics": {
+        "band_bounds": {
+          "bottom": 993.67,
+          "height": 971.67,
+          "right": 1166,
+          "width": 1152,
+          "x": 14,
+          "y": 22
+        },
+        "copy_bounds": {
+          "bottom": 867.69,
+          "height": 820.69,
+          "right": 342.17,
+          "width": 303.17,
+          "x": 39,
+          "y": 47
+        },
+        "copy_width_ratio": 0.263,
+        "gutter_px": 79.42,
+        "media_bounds": {
+          "bottom": 936.67,
+          "height": 389.67,
+          "right": 1141,
+          "width": 719.41,
+          "x": 421.59,
+          "y": 547
+        },
+        "media_width_ratio": 0.624,
+        "unused_regions": [
+          {
+            "bottom": 867.69,
+            "height": 320.69,
+            "right": 421.59,
+            "width": 79.42,
+            "x": 342.17,
+            "y": 547
+          }
+        ]
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "source": "live",
+      "surface_selector": "html > body > main > section:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.88,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The opening-band media is partially cropped by the first viewport, so the hero visual is not fully visible on load.",
+      "kind": "media-cropped-in-opening-band",
+      "observed_metrics": {
+        "media_bounds": {
+          "bottom": 936.67,
+          "height": 389.67,
+          "right": 1141,
+          "width": 719.41,
+          "x": 421.59,
+          "y": 547
+        },
+        "viewport_height": 900,
+        "viewport_width": 1180,
+        "visible_area_ratio": 0.906,
+        "visible_media_bounds": {
+          "bottom": 900,
+          "height": 353,
+          "right": 1141,
+          "width": 719.41,
+          "x": 421.59,
+          "y": 547
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "source": "live",
+      "surface_selector": "#story-image",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    }
+  ],
+  "advisory_count": 3,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-bad",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

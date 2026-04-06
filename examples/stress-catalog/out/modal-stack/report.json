@@ -1,0 +1,508 @@
+{
+  "advisories": [],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/modal-stack",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Opening the palette should reveal three command buttons.",
+      "ok": true,
+      "rule_id": "palette-command-count",
+      "scenario_id": "open-palette"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Opening the inspector should update the overlay root state.",
+      "ok": true,
+      "rule_id": "inspector-active-state",
+      "scenario_id": "open-inspector"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The apply action should be reachable inside the inspector modal.",
+      "ok": true,
+      "rule_id": "inspector-apply-reachable",
+      "scenario_id": "open-inspector"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The inspector note and actions should follow browser tab order.",
+      "ok": true,
+      "rule_id": "inspector-focus-sequence",
+      "scenario_id": "open-inspector"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Opening the palette should reveal three command buttons.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n59",
+                "d0:n64",
+                "d0:n69"
+              ],
+              "matched_selectors": [
+                "#palette-panel > div > button:nth-of-type(1)",
+                "#palette-panel > div > button:nth-of-type(2)",
+                "#palette-panel > div > button:nth-of-type(3)"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#palette-panel"
+                  }
+                }
+              },
+              "rule_id": "palette-command-count",
+              "scenario_id": "open-palette"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "open-palette",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "open-palette",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#open-palette"
+                ],
+                "matched_selectors_before": [
+                  "#open-palette"
+                ],
+                "query": {
+                  "css": "#open-palette"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#open-palette",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#palette-panel"
+                ],
+                "matched_selectors_before": [
+                  "#palette-panel"
+                ],
+                "query": {
+                  "css": "#palette-panel"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#palette-panel",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "open-palette",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#open-palette"
+                  ],
+                  "matched_selectors_before": [
+                    "#open-palette"
+                  ],
+                  "query": {
+                    "css": "#open-palette"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#open-palette",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#palette-panel"
+                  ],
+                  "matched_selectors_before": [
+                    "#palette-panel"
+                  ],
+                  "query": {
+                    "css": "#palette-panel"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#palette-panel",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Command Palette And Modal Stack",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
+        },
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Opening the inspector should update the overlay root state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n48"
+              ],
+              "matched_selectors": [
+                "#modal-root"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#modal-root"
+              },
+              "rule_id": "inspector-active-state",
+              "scenario_id": "open-inspector"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The apply action should be reachable inside the inspector modal.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n97"
+              ],
+              "matched_selectors": [
+                "#apply-changes"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#apply-changes"
+              },
+              "rule_id": "inspector-apply-reachable",
+              "scenario_id": "open-inspector"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The inspector note and actions should follow browser tab order.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n90",
+                "d0:n94",
+                "d0:n97"
+              ],
+              "matched_selectors": [
+                "#decision-note",
+                "#dismiss-inspector",
+                "#apply-changes"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": ".focus-item"
+                  },
+                  "scope": {
+                    "css": "#inspector-modal"
+                  }
+                }
+              },
+              "rule_id": "inspector-focus-sequence",
+              "scenario_id": "open-inspector"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "open-inspector",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "open-inspector",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#open-inspector"
+                ],
+                "matched_selectors_before": [
+                  "#open-inspector"
+                ],
+                "query": {
+                  "css": "#open-inspector"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#open-inspector",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#inspector-modal"
+                ],
+                "matched_selectors_before": [
+                  "#inspector-modal"
+                ],
+                "query": {
+                  "css": "#inspector-modal"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#inspector-modal",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "open-inspector",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#open-inspector"
+                  ],
+                  "matched_selectors_before": [
+                    "#open-inspector"
+                  ],
+                  "query": {
+                    "css": "#open-inspector"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#open-inspector",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#inspector-modal"
+                  ],
+                  "matched_selectors_before": [
+                    "#inspector-modal"
+                  ],
+                  "query": {
+                    "css": "#inspector-modal"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#inspector-modal",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "open-inspector",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#open-inspector"
+                  ],
+                  "matched_selectors_before": [
+                    "#open-inspector"
+                  ],
+                  "query": {
+                    "css": "#open-inspector"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#open-inspector",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#inspector-modal"
+                  ],
+                  "matched_selectors_before": [
+                    "#inspector-modal"
+                  ],
+                  "query": {
+                    "css": "#inspector-modal"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#inspector-modal",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Command Palette And Modal Stack",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 820,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1024
+      }
+    }
+  ]
+}

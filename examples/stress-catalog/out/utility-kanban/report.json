@@ -1,0 +1,961 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.86,
+      "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+      "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 266,
+          "height": 223,
+          "right": 353,
+          "width": 316,
+          "x": 37,
+          "y": 43
+        },
+        "eyebrow_bounds": {
+          "bottom": 59,
+          "height": 16,
+          "right": 353,
+          "width": 316,
+          "x": 37,
+          "y": 43
+        },
+        "gap_px": 0,
+        "heading_bounds": {
+          "bottom": 184.44,
+          "height": 125.44,
+          "right": 353,
+          "width": 316,
+          "x": 37,
+          "y": 59
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "#utility-title",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690,
+        990,
+        1290
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 50,
+        "line_width_ratio": 0.798,
+        "max_line_width": 311.28,
+        "viewport_width": 390
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 690
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 52
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#utility-root",
+      "viewport_intervals": [
+        {
+          "from": 690,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        690,
+        990,
+        1290
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The utility-board toolbar should stay visible on first load.",
+      "ok": true,
+      "rule_id": "utility-toolbar-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The search control should stay visible in the utility board.",
+      "ok": true,
+      "rule_id": "utility-search-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Every lane should keep at least two task cards available inside the component root.",
+      "ok": true,
+      "rule_id": "utility-lane-card-count",
+      "scenario_id": "initial"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 50,
+                "line_width_ratio": 0.798,
+                "max_line_width": 311.28,
+                "viewport_width": 390
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+              "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+              "kind": "heading-stack-gap-too-tight",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 266,
+                  "height": 223,
+                  "right": 353,
+                  "width": 316,
+                  "x": 37,
+                  "y": 43
+                },
+                "eyebrow_bounds": {
+                  "bottom": 59,
+                  "height": 16,
+                  "right": 353,
+                  "width": 316,
+                  "x": 37,
+                  "y": 43
+                },
+                "gap_px": 0,
+                "heading_bounds": {
+                  "bottom": 184.44,
+                  "height": 125.44,
+                  "right": 353,
+                  "width": 316,
+                  "x": 37,
+                  "y": 59
+                }
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#utility-title"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The utility-board toolbar should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n72"
+              ],
+              "matched_selectors": [
+                "#utility-toolbar"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-toolbar"
+              },
+              "rule_id": "utility-toolbar-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The search control should stay visible in the utility board.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n88"
+              ],
+              "matched_selectors": [
+                "#utility-search"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-search"
+              },
+              "rule_id": "utility-search-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": {
+                "css": ".u-lane"
+              },
+              "description": "Every lane should keep at least two task cards available inside the component root.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [
+                "d0:n94",
+                "d0:n108",
+                "d0:n122"
+              ],
+              "matched_component_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3)"
+              ],
+              "matched_node_ids": [
+                "d0:n97",
+                "d0:n102",
+                "d0:n111",
+                "d0:n116",
+                "d0:n125",
+                "d0:n130"
+              ],
+              "matched_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(2)"
+              ],
+              "ok": true,
+              "query": {
+                "css": ".u-card"
+              },
+              "rule_id": "utility-lane-card-count",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Utility-Class Kanban",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/utility-kanban.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 390
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 38,
+                "line_width_ratio": 0.734,
+                "max_line_width": 506.64,
+                "viewport_width": 690
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  12,
+                  14,
+                  16,
+                  18,
+                  20,
+                  22,
+                  32
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 52
+              },
+              "severity": "low",
+              "surface_selector": "#utility-root"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+              "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+              "kind": "heading-stack-gap-too-tight",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 211.45,
+                  "height": 168.45,
+                  "right": 653,
+                  "width": 616,
+                  "x": 37,
+                  "y": 43
+                },
+                "eyebrow_bounds": {
+                  "bottom": 59,
+                  "height": 16,
+                  "right": 653,
+                  "width": 616,
+                  "x": 37,
+                  "y": 43
+                },
+                "gap_px": 0,
+                "heading_bounds": {
+                  "bottom": 153.08,
+                  "height": 94.08,
+                  "right": 398.3,
+                  "width": 361.3,
+                  "x": 37,
+                  "y": 59
+                }
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#utility-title"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The utility-board toolbar should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n72"
+              ],
+              "matched_selectors": [
+                "#utility-toolbar"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-toolbar"
+              },
+              "rule_id": "utility-toolbar-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The search control should stay visible in the utility board.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n88"
+              ],
+              "matched_selectors": [
+                "#utility-search"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-search"
+              },
+              "rule_id": "utility-search-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": {
+                "css": ".u-lane"
+              },
+              "description": "Every lane should keep at least two task cards available inside the component root.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [
+                "d0:n94",
+                "d0:n108",
+                "d0:n122"
+              ],
+              "matched_component_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3)"
+              ],
+              "matched_node_ids": [
+                "d0:n97",
+                "d0:n102",
+                "d0:n111",
+                "d0:n116",
+                "d0:n125",
+                "d0:n130"
+              ],
+              "matched_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(2)"
+              ],
+              "ok": true,
+              "query": {
+                "css": ".u-card"
+              },
+              "rule_id": "utility-lane-card-count",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Utility-Class Kanban",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/utility-kanban.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 690
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-990-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  12,
+                  14,
+                  16,
+                  18,
+                  20,
+                  22,
+                  32
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 92
+              },
+              "severity": "low",
+              "surface_selector": "#utility-root"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-990-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+              "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+              "kind": "heading-stack-gap-too-tight",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 233.77,
+                  "height": 190.77,
+                  "right": 631,
+                  "width": 594,
+                  "x": 37,
+                  "y": 43
+                },
+                "eyebrow_bounds": {
+                  "bottom": 59,
+                  "height": 16,
+                  "right": 631,
+                  "width": 594,
+                  "x": 37,
+                  "y": 43
+                },
+                "gap_px": 0,
+                "heading_bounds": {
+                  "bottom": 175.39,
+                  "height": 116.39,
+                  "right": 483.98,
+                  "width": 446.98,
+                  "x": 37,
+                  "y": 59
+                }
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#utility-title"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The utility-board toolbar should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n72"
+              ],
+              "matched_selectors": [
+                "#utility-toolbar"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-toolbar"
+              },
+              "rule_id": "utility-toolbar-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The search control should stay visible in the utility board.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n88"
+              ],
+              "matched_selectors": [
+                "#utility-search"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-search"
+              },
+              "rule_id": "utility-search-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": {
+                "css": ".u-lane"
+              },
+              "description": "Every lane should keep at least two task cards available inside the component root.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [
+                "d0:n94",
+                "d0:n108",
+                "d0:n122"
+              ],
+              "matched_component_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3)"
+              ],
+              "matched_node_ids": [
+                "d0:n97",
+                "d0:n102",
+                "d0:n111",
+                "d0:n116",
+                "d0:n125",
+                "d0:n130"
+              ],
+              "matched_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(2)"
+              ],
+              "ok": true,
+              "query": {
+                "css": ".u-card"
+              },
+              "rule_id": "utility-lane-card-count",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Utility-Class Kanban",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/utility-kanban.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 990
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-1290-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  12,
+                  14,
+                  16,
+                  18,
+                  20,
+                  22,
+                  32
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 104
+              },
+              "severity": "low",
+              "surface_selector": "#utility-root"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-1290-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+              "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+              "kind": "heading-stack-gap-too-tight",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 269.02,
+                  "height": 226.02,
+                  "right": 829,
+                  "width": 792,
+                  "x": 37,
+                  "y": 43
+                },
+                "eyebrow_bounds": {
+                  "bottom": 59,
+                  "height": 16,
+                  "right": 829,
+                  "width": 792,
+                  "x": 37,
+                  "y": 43
+                },
+                "gap_px": 0,
+                "heading_bounds": {
+                  "bottom": 210.64,
+                  "height": 151.64,
+                  "right": 619.58,
+                  "width": 582.58,
+                  "x": 37,
+                  "y": 59
+                }
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#utility-title"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The utility-board toolbar should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n72"
+              ],
+              "matched_selectors": [
+                "#utility-toolbar"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-toolbar"
+              },
+              "rule_id": "utility-toolbar-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The search control should stay visible in the utility board.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n88"
+              ],
+              "matched_selectors": [
+                "#utility-search"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#utility-search"
+              },
+              "rule_id": "utility-search-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": {
+                "css": ".u-lane"
+              },
+              "description": "Every lane should keep at least two task cards available inside the component root.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [
+                "d0:n94",
+                "d0:n108",
+                "d0:n122"
+              ],
+              "matched_component_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3)"
+              ],
+              "matched_node_ids": [
+                "d0:n97",
+                "d0:n102",
+                "d0:n111",
+                "d0:n116",
+                "d0:n125",
+                "d0:n130"
+              ],
+              "matched_selectors": [
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(2)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(1)",
+                "#utility-root > section:nth-of-type(2) > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(2)"
+              ],
+              "ok": true,
+              "query": {
+                "css": ".u-card"
+              },
+              "rule_id": "utility-lane-card-count",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Utility-Class Kanban",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/utility-kanban.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1290
+      }
+    }
+  ]
+}

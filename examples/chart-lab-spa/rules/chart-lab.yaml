@@ -1,0 +1,131 @@
+version: 3
+scenarios:
+  - id: switch-emea
+    description: Switch the atlas into EMEA mode.
+    steps:
+      - kind: click
+        query:
+          css: "#region-emea"
+      - kind: wait-for
+        query:
+          css: '#signal-atlas-shell[data-region="emea"]'
+        state: visible
+        timeout_ms: 1000
+rules:
+  - id: atlas-contained
+    description: The chart atlas shell should stay clipped within the viewport.
+    query:
+      css: "#signal-atlas-shell"
+    expect:
+      - kind: visible
+      - kind: no-overflow-x
+  - id: region-tabs-visible
+    description: Region controls must stay visible and finger-sized.
+    query:
+      within:
+        scope:
+          css: "#region-tabs"
+        query:
+          css: "button"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+  - id: region-tabs-focus
+    description: Region controls should follow the real browser tab sequence.
+    query:
+      within:
+        scope:
+          css: "#region-tabs"
+        query:
+          css: "button"
+    expect:
+      - kind: focus-sequence
+  - id: export-brief-visible
+    description: The export action should remain visible and usable.
+    query:
+      css: "#export-brief"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+  - id: chart-grid-visible
+    description: The working chart surface should appear in the first viewport.
+    query:
+      css: "#chart-grid"
+    expect:
+      - kind: in-viewport
+  - id: atlas-status-visible
+    description: The atlas status summary should stay visible on first load.
+    query:
+      css: "#atlas-status"
+    expect:
+      - kind: in-viewport
+  - id: analysis-copy-wraps
+    description: The analysis narrative should wrap cleanly within its summary card.
+    query:
+      css: "#analysis-copy"
+    expect:
+      - kind: text-wraps
+  - id: trend-chart-readable
+    description: The retention slope chart should remain readable.
+    query:
+      css: "#trend-card"
+    expect:
+      - kind: chart-readable
+        width: 280
+        height: 86
+  - id: mix-chart-readable
+    description: The channel mix chart should remain readable.
+    query:
+      css: "#mix-card"
+    expect:
+      - kind: chart-readable
+        width: 280
+        height: 120
+  - id: cohort-chart-readable
+    description: The backlog heatmap should remain readable.
+    query:
+      css: "#cohort-card"
+    expect:
+      - kind: chart-readable
+        width: 280
+        height: 180
+  - id: hero-image-loaded
+    description: The lead illustration should finish loading.
+    query:
+      css: "#hero-illustration"
+    expect:
+      - kind: image-loaded
+  - id: hero-image-scale
+    description: The lead illustration should stay below its intrinsic scale.
+    query:
+      css: "#hero-illustration"
+    expect:
+      - kind: image-scale-at-most
+        threshold: 1.0
+  - id: report-image-loaded
+    description: The supporting image should finish loading.
+    query:
+      css: "#report-image"
+    expect:
+      - kind: image-loaded
+  - id: switch-emea-state
+    description: Switching to EMEA should update the mirrored atlas state.
+    scenario: switch-emea
+    query:
+      css: "#signal-atlas-shell"
+    expect:
+      - kind: attr-equals
+        name: data-region
+        value: emea
+  - id: switch-emea-title
+    description: Switching to EMEA should update the summary title.
+    scenario: switch-emea
+    query:
+      css: "#summary-title"
+    expect:
+      - kind: text-contains
+        value: Fulfillment slack

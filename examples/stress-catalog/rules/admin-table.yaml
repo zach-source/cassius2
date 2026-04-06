@@ -1,0 +1,36 @@
+version: 3
+rules:
+  - id: admin-search-visible
+    description: The primary incident search field should stay visible in the toolbar.
+    query:
+      css: "#incident-search"
+    expect:
+      - kind: visible
+  - id: admin-toolbar-focus
+    description: Toolbar controls should follow the browser tab order.
+    query:
+      within:
+        scope:
+          css: "#ops-toolbar"
+        query:
+          css: ".focus-item"
+    expect:
+      - kind: focus-sequence
+  - id: incident-table-visible
+    description: The incident table shell should remain visible without page overflow.
+    query:
+      css: "#incident-table-shell"
+    expect:
+      - kind: in-viewport
+      - kind: no-overflow-x
+  - id: incident-column-count
+    description: The admin table should expose six visible columns.
+    query:
+      within:
+        scope:
+          css: "#incident-table"
+        query:
+          css: "th"
+    expect:
+      - kind: count
+        equals: 6

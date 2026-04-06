@@ -1,0 +1,4701 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.86,
+      "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+      "kind": "chrome-overweight",
+      "observed_metrics": {
+        "chrome_height": 535.45,
+        "surface_height": 1481.08,
+        "surface_top": 535.45,
+        "surface_top_ratio": 0.595,
+        "threshold": 405.0,
+        "viewport_height": 900
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "surface_selector": "#chart-grid",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 990
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540,
+        690,
+        840,
+        990
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 51,
+        "line_width_ratio": 0.911,
+        "max_line_width": 355.31,
+        "viewport_width": 390
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 840
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540,
+        690,
+        840
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.73,
+      "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
+      "kind": "typography-ramp-fragmented",
+      "observed_metrics": {
+        "micro_step_count": 3,
+        "sample_count": 34,
+        "unique_font_sizes": [
+          13,
+          14,
+          15,
+          16,
+          22,
+          37
+        ]
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#chart-grid > article:nth-of-type(1) > div > span:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 540
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The chart atlas shell should stay clipped within the viewport.",
+      "ok": true,
+      "rule_id": "atlas-contained",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Region controls must stay visible and finger-sized.",
+      "ok": true,
+      "rule_id": "region-tabs-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Region controls should follow the real browser tab sequence.",
+      "ok": true,
+      "rule_id": "region-tabs-focus",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The export action should remain visible and usable.",
+      "ok": true,
+      "rule_id": "export-brief-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The working chart surface should appear in the first viewport.",
+      "ok": true,
+      "rule_id": "chart-grid-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The atlas status summary should stay visible on first load.",
+      "ok": true,
+      "rule_id": "atlas-status-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The analysis narrative should wrap cleanly within its summary card.",
+      "ok": true,
+      "rule_id": "analysis-copy-wraps",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The retention slope chart should remain readable.",
+      "ok": true,
+      "rule_id": "trend-chart-readable",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The channel mix chart should remain readable.",
+      "ok": true,
+      "rule_id": "mix-chart-readable",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The backlog heatmap should remain readable.",
+      "ok": true,
+      "rule_id": "cohort-chart-readable",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The lead illustration should finish loading.",
+      "ok": true,
+      "rule_id": "hero-image-loaded",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The lead illustration should stay below its intrinsic scale.",
+      "ok": true,
+      "rule_id": "hero-image-scale",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The supporting image should finish loading.",
+      "ok": true,
+      "rule_id": "report-image-loaded",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Switching to EMEA should update the mirrored atlas state.",
+      "ok": true,
+      "rule_id": "switch-emea-state",
+      "scenario_id": "switch-emea"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Switching to EMEA should update the summary title.",
+      "ok": true,
+      "rule_id": "switch-emea-title",
+      "scenario_id": "switch-emea"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+              "kind": "chrome-overweight",
+              "observed_metrics": {
+                "chrome_height": 535.45,
+                "surface_height": 1481.08,
+                "surface_top": 535.45,
+                "surface_top_ratio": 0.595,
+                "threshold": 405.0,
+                "viewport_height": 900
+              },
+              "severity": "medium",
+              "surface_selector": "#chart-grid"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 51,
+                "line_width_ratio": 0.911,
+                "max_line_width": 355.31,
+                "viewport_width": 390
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+              "confidence": 0.73,
+              "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
+              "kind": "typography-ramp-fragmented",
+              "observed_metrics": {
+                "micro_step_count": 3,
+                "sample_count": 34,
+                "unique_font_sizes": [
+                  13,
+                  14,
+                  15,
+                  16,
+                  22,
+                  37
+                ]
+              },
+              "severity": "low",
+              "surface_selector": "#chart-grid > article:nth-of-type(1) > div > span:nth-of-type(1)"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 390
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+              "confidence": 0.82,
+              "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+              "kind": "chrome-overweight",
+              "observed_metrics": {
+                "chrome_height": 490.89,
+                "surface_height": 1361.75,
+                "surface_top": 490.89,
+                "surface_top_ratio": 0.545,
+                "threshold": 405.0,
+                "viewport_height": 900
+              },
+              "severity": "medium",
+              "surface_selector": "#chart-grid"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 44,
+                "line_width_ratio": 0.906,
+                "max_line_width": 489.31,
+                "viewport_width": 540
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+              "confidence": 0.73,
+              "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
+              "kind": "typography-ramp-fragmented",
+              "observed_metrics": {
+                "micro_step_count": 3,
+                "sample_count": 34,
+                "unique_font_sizes": [
+                  13,
+                  14,
+                  15,
+                  16,
+                  22,
+                  37
+                ]
+              },
+              "severity": "low",
+              "surface_selector": "#chart-grid > article:nth-of-type(1) > div > span:nth-of-type(1)"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 540
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+              "confidence": 0.83,
+              "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+              "kind": "chrome-overweight",
+              "observed_metrics": {
+                "chrome_height": 505.36,
+                "surface_height": 1361.2,
+                "surface_top": 505.36,
+                "surface_top_ratio": 0.562,
+                "threshold": 405.0,
+                "viewport_height": 900
+              },
+              "severity": "medium",
+              "surface_selector": "#chart-grid"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 40,
+                "line_width_ratio": 0.903,
+                "max_line_width": 622.75,
+                "viewport_width": 690
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 690
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+              "confidence": 0.77,
+              "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+              "kind": "chrome-overweight",
+              "observed_metrics": {
+                "chrome_height": 448.7,
+                "surface_height": 1035.2,
+                "surface_top": 448.7,
+                "surface_top_ratio": 0.499,
+                "threshold": 405.0,
+                "viewport_height": 900
+              },
+              "severity": "medium",
+              "surface_selector": "#chart-grid"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 39,
+                "line_width_ratio": 0.755,
+                "max_line_width": 634.61,
+                "viewport_width": 840
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 840
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+              "kind": "chrome-overweight",
+              "observed_metrics": {
+                "chrome_height": 468.39,
+                "surface_height": 1052.7,
+                "surface_top": 468.39,
+                "surface_top_ratio": 0.52,
+                "threshold": 405.0,
+                "viewport_height": 900
+              },
+              "severity": "medium",
+              "surface_selector": "#chart-grid"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 990
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1140
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1290
+      }
+    },
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The chart atlas shell should stay clipped within the viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "atlas-contained",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls must stay visible and finger-sized.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Region controls should follow the real browser tab sequence.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n43",
+                "d0:n46",
+                "d0:n49"
+              ],
+              "matched_selectors": [
+                "#region-na",
+                "#region-emea",
+                "#region-apac"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "button"
+                  },
+                  "scope": {
+                    "css": "#region-tabs"
+                  }
+                }
+              },
+              "rule_id": "region-tabs-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The export action should remain visible and usable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n53"
+              ],
+              "matched_selectors": [
+                "#export-brief"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#export-brief"
+              },
+              "rule_id": "export-brief-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The working chart surface should appear in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n63"
+              ],
+              "matched_selectors": [
+                "#chart-grid"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#chart-grid"
+              },
+              "rule_id": "chart-grid-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The atlas status summary should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n58"
+              ],
+              "matched_selectors": [
+                "#atlas-status"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#atlas-status"
+              },
+              "rule_id": "atlas-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The analysis narrative should wrap cleanly within its summary card.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n80"
+              ],
+              "matched_selectors": [
+                "#analysis-copy"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#analysis-copy"
+              },
+              "rule_id": "analysis-copy-wraps",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The retention slope chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n94"
+              ],
+              "matched_selectors": [
+                "#trend-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#trend-card"
+              },
+              "rule_id": "trend-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The channel mix chart should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n154"
+              ],
+              "matched_selectors": [
+                "#mix-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#mix-card"
+              },
+              "rule_id": "mix-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The backlog heatmap should remain readable.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n214"
+              ],
+              "matched_selectors": [
+                "#cohort-card"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#cohort-card"
+              },
+              "rule_id": "cohort-chart-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The lead illustration should stay below its intrinsic scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n272"
+              ],
+              "matched_selectors": [
+                "#hero-illustration"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#hero-illustration"
+              },
+              "rule_id": "hero-image-scale",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The supporting image should finish loading.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n283"
+              ],
+              "matched_selectors": [
+                "#report-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#report-image"
+              },
+              "rule_id": "report-image-loaded",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        },
+        {
+          "advisories": [],
+          "description": "Switch the atlas into EMEA mode.",
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the mirrored atlas state.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n23"
+              ],
+              "matched_selectors": [
+                "#signal-atlas-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#signal-atlas-shell"
+              },
+              "rule_id": "switch-emea-state",
+              "scenario_id": "switch-emea"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Switching to EMEA should update the summary title.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n77"
+              ],
+              "matched_selectors": [
+                "#summary-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#summary-title"
+              },
+              "rule_id": "switch-emea-title",
+              "scenario_id": "switch-emea"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "switch-emea",
+          "scenario_trace": {
+            "completed": true,
+            "description": "Switch the atlas into EMEA mode.",
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "switch-emea",
+            "steps": [
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "click",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#region-emea"
+                ],
+                "matched_selectors_before": [
+                  "#region-emea"
+                ],
+                "query": {
+                  "css": "#region-emea"
+                },
+                "state": null,
+                "status": "ok",
+                "step_index": 1,
+                "target_selector": "#region-emea",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              },
+              {
+                "clear": null,
+                "error": null,
+                "key": null,
+                "kind": "wait-for",
+                "matched_count_after": 1,
+                "matched_count_before": 1,
+                "matched_selectors_after": [
+                  "#signal-atlas-shell"
+                ],
+                "matched_selectors_before": [
+                  "#signal-atlas-shell"
+                ],
+                "query": {
+                  "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                },
+                "state": "visible",
+                "status": "ok",
+                "step_index": 2,
+                "target_selector": "#signal-atlas-shell",
+                "text_preview": null,
+                "value": null,
+                "visible_count_after": 1,
+                "visible_count_before": 1
+              }
+            ]
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": "Switch the atlas into EMEA mode.",
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "switch-emea",
+              "steps": [
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "click",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#region-emea"
+                  ],
+                  "matched_selectors_before": [
+                    "#region-emea"
+                  ],
+                  "query": {
+                    "css": "#region-emea"
+                  },
+                  "state": null,
+                  "status": "ok",
+                  "step_index": 1,
+                  "target_selector": "#region-emea",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                },
+                {
+                  "clear": null,
+                  "error": null,
+                  "key": null,
+                  "kind": "wait-for",
+                  "matched_count_after": 1,
+                  "matched_count_before": 1,
+                  "matched_selectors_after": [
+                    "#signal-atlas-shell"
+                  ],
+                  "matched_selectors_before": [
+                    "#signal-atlas-shell"
+                  ],
+                  "query": {
+                    "css": "#signal-atlas-shell[data-region=\"emea\"]"
+                  },
+                  "state": "visible",
+                  "status": "ok",
+                  "step_index": 2,
+                  "target_selector": "#signal-atlas-shell",
+                  "text_preview": null,
+                  "value": null,
+                  "visible_count_after": 1,
+                  "visible_count_before": 1
+                }
+              ]
+            }
+          },
+          "title": "Signal Atlas",
+          "url": "http://127.0.0.1:52527/"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1440
+      }
+    }
+  ]
+}

@@ -119,3 +119,166 @@ def test_property_checker_rejects_live_rules() -> None:
 
     with pytest.raises(ValueError, match="snapshot rules"):
         checker.evaluate_ruleset(ruleset)
+
+
+def test_v3_rulesets_require_descriptions_and_parse_new_expectations() -> None:
+    ruleset = parse_ruleset(
+        {
+            "version": 3,
+            "scenarios": [
+                {
+                    "id": "select-card",
+                    "steps": [{"kind": "click", "query": {"css": "#card-1"}}],
+                }
+            ],
+            "rules": [
+                {
+                    "id": "selected-state",
+                    "description": "Selecting a card should update board state.",
+                    "scenario": "select-card",
+                    "query": {"css": "#board-shell"},
+                    "expect": [
+                        {"kind": "attr-equals", "name": "data-selected-task", "value": "card-1"},
+                        {"kind": "text-contains", "value": "Selected"},
+                    ],
+                },
+                {
+                    "id": "filtered-count",
+                    "description": "Only one filtered result should remain.",
+                    "query": {"css": ".result"},
+                    "expect": [{"kind": "count", "equals": 1}],
+                },
+                {
+                    "id": "card-reachable",
+                    "description": "The selected card should be reachable after the scenario.",
+                    "scenario": "select-card",
+                    "query": {"css": "#card-1"},
+                    "expect": [{"kind": "reachable"}],
+                },
+            ],
+        }
+    )
+
+    assert [rule.evaluation_mode for rule in ruleset.rules] == ["snapshot", "snapshot", "live"]
+
+
+def test_v3_missing_description_fails() -> None:
+    with pytest.raises(ValueError, match="description"):
+        parse_ruleset(
+            {
+                "version": 3,
+                "rules": [
+                    {
+                        "id": "missing-description",
+                        "query": {"css": "#cta"},
+                        "expect": [{"kind": "visible"}],
+                    }
+                ],
+            }
+        )
+
+
+def test_invalid_count_expectations_fail() -> None:
+    with pytest.raises(ValueError, match="cannot combine `equals`"):
+        parse_ruleset(
+            {
+                "version": 3,
+                "rules": [
+                    {
+                        "id": "bad-count",
+                        "description": "Count should be exact.",
+                        "query": {"css": ".item"},
+                        "expect": [{"kind": "count", "equals": 2, "at_least": 1}],
+                    }
+                ],
+            }
+        )
+
+
+def test_reachable_cannot_mix_with_snapshot_expectations() -> None:
+    with pytest.raises(ValueError, match="mixes live and snapshot expectations"):
+        parse_ruleset(
+            {
+                "version": 3,
+                "rules": [
+                    {
+                        "id": "bad-mix-v3",
+                        "description": "Mixed rule should fail.",
+                        "query": {"css": "#cta"},
+                        "expect": [{"kind": "reachable"}, {"kind": "visible"}],
+                    }
+                ],
+            }
+        )
+
+
+def test_media_expectations_parse_with_snapshot_and_live_modes() -> None:
+    ruleset = parse_ruleset(
+        {
+            "version": 3,
+            "rules": [
+                {
+                    "id": "wrapped-copy",
+                    "description": "Wrapped copy should stay inside its card.",
+                    "query": {"css": "#wrapped-copy"},
+                    "expect": [{"kind": "text-wraps"}],
+                },
+                {
+                    "id": "sales-chart",
+                    "description": "The sales chart should remain readable.",
+                    "query": {"css": "#sales-chart"},
+                    "expect": [{"kind": "chart-readable", "width": 260, "height": 160}],
+                },
+                {
+                    "id": "hero-image-loaded",
+                    "description": "The hero image should finish loading.",
+                    "query": {"css": "#hero-image"},
+                    "expect": [{"kind": "image-loaded"}],
+                },
+                {
+                    "id": "hero-image-scale",
+                    "description": "The hero image should not be upscaled too far.",
+                    "query": {"css": "#hero-image"},
+                    "expect": [{"kind": "image-scale-at-most", "threshold": 1.2}],
+                },
+            ],
+        }
+    )
+
+    assert [rule.evaluation_mode for rule in ruleset.rules] == ["snapshot", "snapshot", "live", "live"]
+
+
+def test_v3_component_scoped_rules_parse() -> None:
+    ruleset = parse_ruleset(
+        {
+            "version": 3,
+            "rules": [
+                {
+                    "id": "card-title",
+                    "description": "Every card instance should expose a title.",
+                    "component": {"css": ".card"},
+                    "query": {"css": ".card-title"},
+                    "expect": [{"kind": "visible"}],
+                }
+            ],
+        }
+    )
+
+    assert ruleset.rules[0].component is not None
+
+
+def test_image_scale_requires_threshold() -> None:
+    with pytest.raises(ValueError, match="requires numeric `threshold`"):
+        parse_ruleset(
+            {
+                "version": 3,
+                "rules": [
+                    {
+                        "id": "bad-image-scale",
+                        "description": "Image scale rule should define a threshold.",
+                        "query": {"css": "#hero-image"},
+                        "expect": [{"kind": "image-scale-at-most"}],
+                    }
+                ],
+            }
+        )

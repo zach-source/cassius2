@@ -62,6 +62,12 @@ class Expectation:
     full: bool = False
     width: float | None = None
     height: float | None = None
+    threshold: float | None = None
+    name: str | None = None
+    value: str | None = None
+    equals: int | None = None
+    at_least: int | None = None
+    at_most: int | None = None
 
 
 @dataclass(slots=True, frozen=True)
@@ -89,6 +95,7 @@ class Rule:
     query: Query
     expectations: tuple[Expectation, ...]
     description: str | None = None
+    component: Query | None = None
     optional: bool = False
     scenario: str = "initial"
     evaluation_mode: str = "snapshot"
@@ -100,7 +107,7 @@ class Ruleset:
     rules: tuple[Rule, ...]
     scenarios: tuple[Scenario, ...] = ()
 
-LIVE_EXPECTATION_KINDS = {"focus-sequence"}
+LIVE_EXPECTATION_KINDS = {"focus-sequence", "reachable", "image-loaded", "image-scale-at-most"}
 LEGACY_EXPECTATION_ALIASES = {
     "fully-visible": "visible",
     "no-overflow": "no-overflow-x",
@@ -120,6 +127,15 @@ SUPPORTED_EXPECTATION_KINDS = {
     "paint-order",
     "tab-order",
     "focus-sequence",
+    "count",
+    "attr-equals",
+    "text-contains",
+    "value-equals",
+    "reachable",
+    "text-wraps",
+    "chart-readable",
+    "image-loaded",
+    "image-scale-at-most",
 }
 SCENARIO_STEP_KINDS = {
     "click",
@@ -167,7 +183,14 @@ def parse_ruleset(payload: dict[str, Any]) -> Ruleset:
 
     return Ruleset(
         version=version,
-        rules=tuple(parse_rule(raw_rule, available_scenarios=available_scenarios) for raw_rule in raw_rules),
+        rules=tuple(
+            parse_rule(
+                raw_rule,
+                available_scenarios=available_scenarios,
+                ruleset_version=version,
+            )
+            for raw_rule in raw_rules
+        ),
         scenarios=tuple(scenarios),
     )
 
@@ -190,7 +213,12 @@ def parse_scenario(payload: dict[str, Any]) -> Scenario:
     )
 
 
-def parse_rule(payload: dict[str, Any], *, available_scenarios: set[str] | None = None) -> Rule:
+def parse_rule(
+    payload: dict[str, Any],
+    *,
+    available_scenarios: set[str] | None = None,
+    ruleset_version: int = 1,
+) -> Rule:
     if not isinstance(payload, dict):
         raise ValueError("each rule must be a mapping")
     rule_id = payload.get("id")
@@ -208,6 +236,10 @@ def parse_rule(payload: dict[str, Any], *, available_scenarios: set[str] | None 
     if available_scenarios is not None and scenario not in available_scenarios:
         raise ValueError(f"rule `{rule_id}` references unknown scenario `{scenario}`")
 
+    description = payload.get("description")
+    if ruleset_version >= 3 and (not isinstance(description, str) or not description.strip()):
+        raise ValueError(f"rule `{rule_id}` must define a non-empty string `description` in version 3 rulesets")
+
     expectations = tuple(parse_expectation(item) for item in raw_expect)
     evaluation_modes = {
         "live" if expectation.kind in LIVE_EXPECTATION_KINDS else "snapshot"
@@ -223,7 +255,8 @@ def parse_rule(payload: dict[str, Any], *, available_scenarios: set[str] | None 
         rule_id=rule_id,
         query=parse_query(raw_query),
         expectations=expectations,
-        description=payload.get("description"),
+        description=description,
+        component=parse_query(payload["component"]) if "component" in payload else None,
         optional=bool(payload.get("optional", False)),
         scenario=scenario,
         evaluation_mode=evaluation_mode,
@@ -375,14 +408,41 @@ def _parse_expectation_mapping(payload: dict[str, Any]) -> Expectation:
     against = parse_query(payload["against"]) if "against" in payload else None
     width = float(payload["width"]) if "width" in payload else None
     height = float(payload["height"]) if "height" in payload else None
+    threshold = float(payload["threshold"]) if "threshold" in payload else None
+    name = payload.get("name")
+    value = payload.get("value")
+    equals = int(payload["equals"]) if "equals" in payload else None
+    at_least = int(payload["at_least"]) if "at_least" in payload else None
+    at_most = int(payload["at_most"]) if "at_most" in payload else None
     if normalized == "min-size" and (width is None or height is None):
         raise ValueError("`min-size` expectation requires both `width` and `height`")
+    if normalized == "attr-equals":
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("`attr-equals` expectation requires string `name`")
+        if not isinstance(value, str):
+            raise ValueError("`attr-equals` expectation requires string `value`")
+    if normalized in {"text-contains", "value-equals"} and not isinstance(value, str):
+        raise ValueError(f"`{normalized}` expectation requires string `value`")
+    if normalized == "count":
+        provided = [item is not None for item in (equals, at_least, at_most)]
+        if not any(provided):
+            raise ValueError("`count` expectation requires at least one of `equals`, `at_least`, or `at_most`")
+        if equals is not None and (at_least is not None or at_most is not None):
+            raise ValueError("`count` expectation cannot combine `equals` with `at_least` or `at_most`")
+    if normalized == "image-scale-at-most" and threshold is None:
+        raise ValueError("`image-scale-at-most` expectation requires numeric `threshold`")
     return Expectation(
         kind=normalized,
         against=against,
         full=bool(payload.get("full", False)),
         width=width,
         height=height,
+        threshold=threshold,
+        name=name,
+        value=value,
+        equals=equals,
+        at_least=at_least,
+        at_most=at_most,
     )
 
 
@@ -430,4 +490,16 @@ def expectation_to_dict(expectation: Expectation) -> dict[str, Any]:
         payload["width"] = expectation.width
     if expectation.height is not None:
         payload["height"] = expectation.height
+    if expectation.threshold is not None:
+        payload["threshold"] = expectation.threshold
+    if expectation.name is not None:
+        payload["name"] = expectation.name
+    if expectation.value is not None:
+        payload["value"] = expectation.value
+    if expectation.equals is not None:
+        payload["equals"] = expectation.equals
+    if expectation.at_least is not None:
+        payload["at_least"] = expectation.at_least
+    if expectation.at_most is not None:
+        payload["at_most"] = expectation.at_most
     return payload

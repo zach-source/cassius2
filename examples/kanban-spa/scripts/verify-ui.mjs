@@ -7,7 +7,7 @@ import process from "node:process";
 const appRoot = process.cwd();
 const distRoot = path.join(appRoot, "dist");
 const repoRoot = path.resolve(appRoot, "..", "..");
-const reportDir = path.join(appRoot, "out", "cassius2");
+const outDir = path.join(appRoot, "out", "cassius2");
 const cassius2Bin =
   process.env.CASSIUS2_BIN ?? path.join(repoRoot, ".venv", "bin", "cassius2");
 
@@ -47,8 +47,8 @@ server.listen(0, "127.0.0.1", () => {
     "150",
     "--wait-until",
     "load",
-    "--report-dir",
-    reportDir
+    "--out-dir",
+    outDir
   ];
 
   const child = spawn(cassius2Bin, args, {

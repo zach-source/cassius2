@@ -1,0 +1,77 @@
+- id: kanban-spa
+  title: Kanban SPA
+  group: showcase
+  profile: product_workboard
+  report: examples/kanban-spa/out/cassius2/report.json
+
+- id: launch-room-spa
+  title: Launch Room SPA
+  group: showcase
+  profile: product_workboard
+  report: examples/launch-room-spa/out/cassius2/report.json
+
+- id: chart-lab-spa
+  title: Chart Lab SPA
+  group: showcase
+  profile: analytics_dashboard
+  report: examples/chart-lab-spa/out/cassius2/report.json
+
+- id: marketing-hero
+  title: Marketing Hero Stress Test
+  group: stress
+  profile: landing
+  report: examples/stress-catalog/out/marketing-hero/report.json
+
+- id: admin-table
+  title: Dense Admin Table
+  group: stress
+  profile: product_workboard
+  report: examples/stress-catalog/out/admin-table/report.json
+
+- id: chart-dashboard
+  title: Dashboard With Chart Mix
+  group: stress
+  profile: analytics_dashboard
+  report: examples/stress-catalog/out/chart-dashboard/report.json
+
+- id: modal-stack
+  title: Command Palette And Modal Stack
+  group: stress
+  profile: overlay_flow
+  report: examples/stress-catalog/out/modal-stack/report.json
+
+- id: utility-kanban
+  title: Utility-Class Kanban
+  group: stress
+  profile: product_workboard
+  report: examples/stress-catalog/out/utility-kanban/report.json
+
+- id: web-components-lab
+  title: Web Components Design System Lab
+  group: stress
+  profile: landing
+  report: examples/stress-catalog/out/web-components-lab/report.json
+
+- id: editorial-story
+  title: Editorial Story Page
+  group: stress
+  profile: editorial_story
+  report: examples/stress-catalog/out/editorial-story/report.json
+
+- id: partial-swap-workspace
+  title: Partial-Swap Workspace
+  group: stress
+  profile: product_workboard
+  report: examples/stress-catalog/out/partial-swap-workspace/report.json
+
+- id: live-queue
+  title: Live Queue Board
+  group: stress
+  profile: product_workboard
+  report: examples/stress-catalog/out/live-queue/report.json
+
+- id: commerce-pdp
+  title: Commerce PDP
+  group: stress
+  profile: commerce_pdp
+  report: examples/stress-catalog/out/commerce-pdp/report.json

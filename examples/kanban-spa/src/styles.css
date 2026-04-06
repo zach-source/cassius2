@@ -50,15 +50,15 @@ select {
 .app-shell {
   width: min(1500px, calc(100vw - 32px));
   margin: 0 auto;
-  padding: 22px 0 32px;
+  padding: 18px 0 28px;
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.9fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(360px, 0.92fr);
+  gap: 18px;
   align-items: stretch;
 }
 
@@ -75,6 +75,8 @@ select {
 .masthead-copy {
   border-radius: 28px;
   padding: 22px 24px;
+  display: grid;
+  align-content: start;
 }
 
 .summary-grid {
@@ -134,27 +136,34 @@ select {
   letter-spacing: -0.03em;
 }
 
+.lane-title,
+.detail-header h2 {
+  text-wrap: balance;
+}
+
 .headline {
   font-size: clamp(2.15rem, 4.2vw, 4rem);
-  max-width: 12ch;
+  max-width: none;
+  text-wrap: balance;
 }
 
 .section-title {
   font-size: clamp(1.8rem, 2.4vw, 2.6rem);
-  max-width: 12ch;
+  max-width: none;
+  text-wrap: balance;
 }
 
 .lede {
-  max-width: 58ch;
-  font-size: 0.98rem;
-  line-height: 1.45;
-  margin: 14px 0 0;
+  max-width: 48ch;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin: 12px 0 0;
 }
 
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.74fr);
-  gap: 18px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -171,15 +180,27 @@ select {
 
 .board-frame {
   border-radius: 30px;
-  padding: 18px;
+  padding: 16px;
 }
 
 .board-toolbar {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   align-items: end;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+}
+
+.board-toolbar-copy {
+  display: grid;
+  gap: 4px;
+  flex: none;
+  min-width: 0;
+  max-width: 22rem;
+}
+
+.board-toolbar-copy .eyebrow {
+  margin-bottom: 4px;
 }
 
 .toolbar-actions,
@@ -197,7 +218,7 @@ select {
 .filter-strip,
 .column-bar {
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .toolbar-actions {
@@ -242,12 +263,12 @@ select {
 
 .filter-strip {
   align-items: end;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .field {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
 .field input,
@@ -266,11 +287,12 @@ select {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  padding: 10px 16px;
+  padding: 7px 12px;
   border-radius: 999px;
   background: rgba(31, 111, 120, 0.08);
   border: 1px solid rgba(31, 111, 120, 0.14);
-  line-height: 1.35;
+  font-size: 0.92rem;
+  line-height: 1.2;
 }
 
 .column-bar {
@@ -323,7 +345,7 @@ select {
   border-radius: 24px;
   border: 1px solid rgba(31, 24, 20, 0.08);
   background: rgba(255, 255, 255, 0.52);
-  padding: 12px;
+  padding: 10px;
 }
 
 .lane[data-accent="copper"] {
@@ -343,11 +365,11 @@ select {
   justify-content: space-between;
   gap: 12px;
   align-items: start;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .lane-title {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
 }
 
 .lane-objective {
@@ -358,7 +380,7 @@ select {
 }
 
 .lane-count {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .lane-grid {
@@ -447,7 +469,7 @@ select {
 
 .card-meta,
 .card-score {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .card-score strong {
@@ -467,7 +489,7 @@ select {
 
 .detail-rail {
   border-radius: 30px;
-  padding: 20px;
+  padding: 18px;
   position: sticky;
   top: 18px;
 }
@@ -546,25 +568,31 @@ select:focus-visible {
   .app-shell {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-  }
-
-  .workspace {
-    order: 1;
+    gap: 14px;
   }
 
   .masthead {
-    order: 2;
+    gap: 14px;
   }
 
-  .masthead {
-    grid-template-columns: 1fr;
+  .summary-grid {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .summary-card {
+    padding: 12px;
   }
 }
 
 @media (max-width: 960px) {
   .workspace {
     grid-template-columns: 1fr;
+    order: 1;
+  }
+
+  .masthead {
+    order: 2;
   }
 
   .detail-rail {
@@ -594,10 +622,10 @@ select:focus-visible {
 @media (max-width: 720px) {
   .app-shell {
     width: min(100vw - 20px, 100%);
-    padding-top: 14px;
+    padding-top: 10px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .masthead-copy,
@@ -605,26 +633,19 @@ select:focus-visible {
   .board-frame,
   .detail-rail {
     border-radius: 24px;
+    padding: 12px;
   }
 
   .summary-grid {
     grid-template-columns: 1fr 1fr;
   }
 
-  .workspace {
-    order: 1;
-  }
-
-  .masthead {
-    order: 2;
-  }
-
   .headline {
-    font-size: 2.1rem;
+    font-size: 1.95rem;
   }
 
   .section-title {
-    font-size: 1.7rem;
+    font-size: 1.5rem;
   }
 
   .board-toolbar,
@@ -633,21 +654,54 @@ select:focus-visible {
     align-items: stretch;
   }
 
+  .board-toolbar {
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .board-toolbar-copy {
+    max-width: none;
+    gap: 4px;
+  }
+
   .toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: stretch;
+    gap: 8px;
   }
 
   .toolbar-actions > * {
-    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .toolbar-actions > .primary-button {
+    grid-column: 1 / -1;
   }
 
   .filter-strip {
     flex-direction: column;
     align-items: stretch;
+    gap: 6px;
+  }
+
+  .field-label {
+    display: none;
   }
 
   .status-pill {
     margin-left: 0;
+    min-height: 0;
+    padding: 7px 12px;
+    font-size: 0.9rem;
+  }
+
+  #board-title {
+    display: none;
   }
 
   .field input,
@@ -656,7 +710,12 @@ select:focus-visible {
     width: 100%;
   }
 
+  .lane-objective {
+    display: none;
+  }
+
   .detail-grid {
     grid-template-columns: 1fr;
   }
+
 }

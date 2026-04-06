@@ -1,0 +1,182 @@
+version: 1
+name: saaspo-inspired-ui-loop-score
+reference:
+  site: https://saaspo.com
+  rationale:
+    - Landing, pricing, and product are the dominant curated page types.
+    - Popular styles include boxed, bento, gradients, colorful, and copy-focused layouts.
+    - Common asset patterns include feature abstracts, animated surfaces, images, and UI-driven heroes.
+  notes:
+    - The numeric thresholds below are an inference from these archetypes plus the repo's current examples and baseline complaints.
+bands:
+  excellent: 85
+  solid: 75
+  watch: 60
+  weak: 0
+dimensions:
+  hero_utilization:
+    description: Opening-band width usage, headline fill, and split balance.
+  working_surface:
+    description: How quickly the primary useful surface arrives in the first viewport.
+  reading_comfort:
+    description: Copy measure and text block scanability.
+  spacing_rhythm:
+    description: Spacing consistency, vertical rhythm, and type ramp coherence.
+  visual_balance:
+    description: Use of available space and proportional composition in the first view.
+  interaction_readiness:
+    description: Controls, focus flow, and scenario reachability.
+  media_legibility:
+    description: Images and other media staying visible, loaded, and reasonably scaled.
+  data_legibility:
+    description: Charts, labels, legends, and other data presentation.
+  commerce_density:
+    description: PDP and buy-box density without hollow panels or oversized slack.
+profiles:
+  landing:
+    description: SaaS landing, marketing hero, and design-system showcase pages.
+    weights:
+      hero_utilization: 0.26
+      working_surface: 0.08
+      reading_comfort: 0.16
+      spacing_rhythm: 0.14
+      visual_balance: 0.18
+      interaction_readiness: 0.08
+      media_legibility: 0.06
+      data_legibility: 0.04
+  product_workboard:
+    description: Product-led app shells, kanban boards, and operational workspaces.
+    weights:
+      hero_utilization: 0.10
+      working_surface: 0.24
+      reading_comfort: 0.08
+      spacing_rhythm: 0.12
+      visual_balance: 0.10
+      interaction_readiness: 0.24
+      media_legibility: 0.04
+      data_legibility: 0.08
+  analytics_dashboard:
+    description: Reporting pages and analytics-heavy surfaces with chart emphasis.
+    weights:
+      hero_utilization: 0.08
+      working_surface: 0.18
+      reading_comfort: 0.08
+      spacing_rhythm: 0.10
+      visual_balance: 0.08
+      interaction_readiness: 0.14
+      media_legibility: 0.08
+      data_legibility: 0.26
+  overlay_flow:
+    description: Overlay- and modal-driven flows where interaction correctness dominates.
+    weights:
+      hero_utilization: 0.04
+      working_surface: 0.18
+      reading_comfort: 0.06
+      spacing_rhythm: 0.10
+      visual_balance: 0.08
+      interaction_readiness: 0.44
+      media_legibility: 0.04
+      data_legibility: 0.06
+  editorial_story:
+    description: Long-form editorial and prose-led surfaces.
+    weights:
+      hero_utilization: 0.14
+      working_surface: 0.06
+      reading_comfort: 0.28
+      spacing_rhythm: 0.14
+      visual_balance: 0.16
+      interaction_readiness: 0.04
+      media_legibility: 0.18
+  commerce_pdp:
+    description: Product detail pages balancing hero, media, and buy-box density.
+    weights:
+      hero_utilization: 0.14
+      working_surface: 0.16
+      reading_comfort: 0.08
+      spacing_rhythm: 0.10
+      visual_balance: 0.12
+      interaction_readiness: 0.12
+      media_legibility: 0.14
+      commerce_density: 0.14
+advisory_penalties:
+  chrome-overweight:
+    working_surface: 20
+  working-surface-below-fold:
+    working_surface: 24
+  hero-band-underfilled:
+    hero_utilization: 18
+    visual_balance: 10
+  headline-measure-too-narrow:
+    hero_utilization: 16
+    visual_balance: 8
+  heading-block-underfilled:
+    hero_utilization: 14
+    visual_balance: 6
+  heading-stack-gap-too-tight:
+    spacing_rhythm: 12
+    visual_balance: 4
+  reading-measure-too-wide:
+    reading_comfort: 14
+  spacing-scale-fragmented:
+    spacing_rhythm: 10
+  typography-ramp-fragmented:
+    spacing_rhythm: 8
+    visual_balance: 4
+  heading-scale-too-flat:
+    visual_balance: 12
+    spacing_rhythm: 4
+  control-cluster-overcrowded:
+    working_surface: 10
+    spacing_rhythm: 6
+  chart-label-gap-too-tight:
+    data_legibility: 20
+  chart-annotation-on-mark:
+    data_legibility: 20
+  hero-split-balance:
+    hero_utilization: 18
+    visual_balance: 12
+  media-cropped-in-opening-band:
+    media_legibility: 18
+  panel-underfilled-vertical:
+    visual_balance: 10
+    commerce_density: 18
+blocking_penalties:
+  generic: 28
+  hero_utilization: 26
+  working_surface: 30
+  reading_comfort: 24
+  spacing_rhythm: 18
+  visual_balance: 24
+  interaction_readiness: 32
+  media_legibility: 30
+  data_legibility: 30
+  commerce_density: 24
+blocking_scope_map:
+  layout:
+    - working_surface
+    - visual_balance
+  overflow:
+    - working_surface
+    - visual_balance
+  clipping:
+    - working_surface
+    - media_legibility
+  focus:
+    - interaction_readiness
+  selection-state:
+    - interaction_readiness
+  filtering-state:
+    - interaction_readiness
+  scroll-reachability:
+    - interaction_readiness
+    - working_surface
+  chart:
+    - data_legibility
+  image:
+    - media_legibility
+  text-wrap:
+    - reading_comfort
+coverage:
+  ui_weight: 0.75
+  baseline_weight: 0.25
+  delta_target: 5.0

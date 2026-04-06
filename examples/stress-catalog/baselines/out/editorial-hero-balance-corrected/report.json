@@ -1,0 +1,260 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-corrected/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          14,
+          18,
+          22,
+          24,
+          40
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 16
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-corrected/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-corrected",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The editorial story title should stay in the opening viewport.",
+      "ok": true,
+      "rule_id": "story-title-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The cover collage should load and stay at a reasonable scale.",
+      "ok": true,
+      "rule_id": "story-image-loaded",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The pull quote should remain visible alongside the story body.",
+      "ok": true,
+      "rule_id": "story-quote-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The story deck should wrap as multi-line copy without truncation.",
+      "ok": true,
+      "rule_id": "story-dek-wraps",
+      "scenario_id": "initial"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/editorial-hero-balance-corrected/artifacts/viewport-1180-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  14,
+                  18,
+                  22,
+                  24,
+                  40
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 16
+              },
+              "severity": "low",
+              "surface_selector": "#document > html:nth-of-type(2) > body > main"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The editorial story title should stay in the opening viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n25"
+              ],
+              "matched_selectors": [
+                "#story-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#story-title"
+              },
+              "rule_id": "story-title-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The cover collage should load and stay at a reasonable scale.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n36"
+              ],
+              "matched_selectors": [
+                "#story-image"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#story-image"
+              },
+              "rule_id": "story-image-loaded",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The pull quote should remain visible alongside the story body.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n31"
+              ],
+              "matched_selectors": [
+                "#story-quote"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#story-quote"
+              },
+              "rule_id": "story-quote-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The story deck should wrap as multi-line copy without truncation.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n28"
+              ],
+              "matched_selectors": [
+                "#story-dek"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#story-dek"
+              },
+              "rule_id": "story-dek-wraps",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Editorial Story Page",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/editorial-hero-balance-corrected.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1180
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chart Spacing Live</title>
+    <style>
+      body { margin: 0; background: #f7f3ee; font-family: Avenir Next, Segoe UI, sans-serif; color: #182126; }
+      main { width: min(980px, calc(100vw - 24px)); margin: 0 auto; padding: 24px 0; display: grid; gap: 18px; }
+      article { border: 1px solid rgba(24,33,38,0.1); border-radius: 24px; background: rgba(255,255,255,0.84); padding: 16px; display: grid; gap: 12px; }
+      h1, h2 { margin: 0; font-family: Iowan Old Style, Georgia, serif; }
+      svg { width: 100%; height: auto; display: block; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article data-cassius-chart="pipeline">
+        <h1>Pipeline coverage</h1>
+        <svg viewBox="0 0 320 180" aria-label="Pipeline coverage chart">
+          <rect x="28" y="42" width="54" height="112" rx="10" fill="#24697a" data-cassius-chart-mark="bar" />
+          <rect x="104" y="66" width="54" height="88" rx="10" fill="#cb7a33" data-cassius-chart-mark="bar" />
+          <rect x="180" y="32" width="54" height="122" rx="10" fill="#4d6452" data-cassius-chart-mark="bar" />
+          <text x="36" y="156" data-cassius-chart-label="bar">Design</text>
+          <text x="112" y="156" data-cassius-chart-label="bar">QA</text>
+          <text x="190" y="156" data-cassius-chart-label="bar">Docs</text>
+        </svg>
+      </article>
+      <article data-cassius-chart="throughput">
+        <h2>Throughput slope</h2>
+        <svg viewBox="0 0 320 180" aria-label="Throughput slope chart">
+          <path d="M26 136 C72 82, 120 90, 166 54 S258 48, 296 30" fill="none" stroke="#24697a" stroke-width="10" stroke-linecap="round" data-cassius-chart-mark="line" />
+          <text x="24" y="154">Week 1</text>
+          <text x="118" y="154">Week 2</text>
+          <text x="220" y="154">Week 3</text>
+          <text x="238" y="34" data-cassius-chart-annotation="line">+18%</text>
+        </svg>
+      </article>
+    </main>
+  </body>
+</html>

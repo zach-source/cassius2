@@ -1,0 +1,62 @@
+version: 3
+scenarios:
+  - id: open-palette
+    steps:
+      - kind: click
+        query:
+          css: "#open-palette"
+      - kind: wait-for
+        query:
+          css: "#palette-panel"
+        state: visible
+        timeout_ms: 1000
+  - id: open-inspector
+    steps:
+      - kind: click
+        query:
+          css: "#open-inspector"
+      - kind: wait-for
+        query:
+          css: "#inspector-modal"
+        state: visible
+        timeout_ms: 1000
+rules:
+  - id: palette-command-count
+    description: Opening the palette should reveal three command buttons.
+    scenario: open-palette
+    query:
+      within:
+        scope:
+          css: "#palette-panel"
+        query:
+          css: "button"
+    expect:
+      - kind: count
+        equals: 3
+  - id: inspector-active-state
+    description: Opening the inspector should update the overlay root state.
+    scenario: open-inspector
+    query:
+      css: "#modal-root"
+    expect:
+      - kind: attr-equals
+        name: data-active
+        value: inspector
+  - id: inspector-apply-reachable
+    description: The apply action should be reachable inside the inspector modal.
+    scenario: open-inspector
+    query:
+      css: "#apply-changes"
+    expect:
+      - kind: reachable
+  - id: inspector-focus-sequence
+    description: The inspector note and actions should follow browser tab order.
+    scenario: open-inspector
+    query:
+      within:
+        scope:
+          css: "#inspector-modal"
+        query:
+          css: ".focus-item"
+    expect:
+      - kind: focus-sequence

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Components Design System Lab</title>
+    <style>
+      :root { --paper: #f5f1e9; --ink: #1b2327; --muted: #68737a; --line: rgba(27,35,39,0.1); --sea: #236c7d; --sun: #c97844; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f7f3ee 0%, #ebe4da 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      .shell { width: min(1180px, calc(100vw - 28px)); margin: 0 auto; padding: 20px 0 32px; display: grid; gap: 16px; }
+      .hero, .grid { border: 1px solid var(--line); background: rgba(255,255,255,0.82); box-shadow: 0 20px 48px rgba(27,35,39,0.08); backdrop-filter: blur(10px); }
+      .hero { border-radius: 28px; padding: 22px 24px; display: grid; gap: 10px; }
+      .grid { border-radius: 30px; padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+      h1 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 0.96; letter-spacing: -0.03em; max-width: 14ch; }
+      metric-card, pipeline-lane { display: block; min-width: 0; }
+      .host-copy { display: none; }
+      .slot-title, .slot-task { display: inline-block; }
+      @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    
+.hero-copy { display: grid; gap: 10px; max-width: 34ch; }
+.hero-note { margin: 0; max-width: 56ch; line-height: 1.45; color: var(--muted); }
+h1 { max-width: 18ch; }
+</style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Shadow DOM lab</p>
+          <h1 id="wc-title">Slot-driven design-system hosts with shadow shells.</h1>
+          <p class="hero-note">The opening band should use enough horizontal space to explain why these hosts, slots, and shadow boundaries matter for UI verification.</p>
+        </div>
+      </section>
+      <section class="grid">
+        <metric-card id="metric-health">
+          <span slot="eyebrow" class="slot-title">Reliability</span>
+          <span slot="value">98.4%</span>
+          <span slot="title" class="slot-title">Automation health</span>
+          <span slot="detail">Release automations stayed within their timing window.</span>
+        </metric-card>
+        <metric-card id="metric-coverage">
+          <span slot="eyebrow" class="slot-title">Coverage</span>
+          <span slot="value">14</span>
+          <span slot="title" class="slot-title">Scenario suite</span>
+          <span slot="detail">Shadow DOM hosts still mirror useful state into light DOM slots.</span>
+        </metric-card>
+        <pipeline-lane id="lane-proof">
+          <span slot="title" class="slot-title">Proof lane</span>
+          <span slot="task" class="slot-task">Verify responsive chart tiles</span>
+          <span slot="task" class="slot-task">Review underfill advisories</span>
+        </pipeline-lane>
+        <pipeline-lane id="lane-release">
+          <span slot="title" class="slot-title">Release lane</span>
+          <span slot="task" class="slot-task">Finalize fix pack</span>
+          <span slot="task" class="slot-task">Ship docs update</span>
+        </pipeline-lane>
+      </section>
+    </main>
+    <script>
+      class MetricCard extends HTMLElement {
+        connectedCallback() {
+          if (this.shadowRoot) return;
+          const root = this.attachShadow({ mode: "open" });
+          root.innerHTML = `
+            <style>
+              :host { display: block; }
+              article { border: 1px solid rgba(27,35,39,0.1); border-radius: 24px; background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(239,232,222,0.98)); padding: 18px; display: grid; gap: 8px; min-height: 168px; }
+              .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: #68737a; font-weight: 700; }
+              strong { font-family: "Iowan Old Style", Georgia, serif; font-size: 2.2rem; line-height: 0.98; }
+              h2 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: 1.4rem; line-height: 1; }
+              p { margin: 0; color: #68737a; line-height: 1.45; }
+            </style>
+            <article>
+              <span class="eyebrow"><slot name="eyebrow"></slot></span>
+              <strong><slot name="value"></slot></strong>
+              <h2><slot name="title"></slot></h2>
+              <p><slot name="detail"></slot></p>
+            </article>
+          `;
+        }
+      }
+      class PipelineLane extends HTMLElement {
+        connectedCallback() {
+          if (this.shadowRoot) return;
+          const root = this.attachShadow({ mode: "open" });
+          root.innerHTML = `
+            <style>
+              section { border: 1px solid rgba(27,35,39,0.1); border-radius: 24px; background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(239,232,222,0.98)); padding: 18px; display: grid; gap: 10px; }
+              h2 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: 1.5rem; line-height: 1; }
+              .tasks { display: grid; gap: 8px; }
+              .task { padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.72); border: 1px solid rgba(27,35,39,0.08); }
+            </style>
+            <section>
+              <h2><slot name="title"></slot></h2>
+              <div class="tasks">
+                <div class="task"><slot name="task"></slot></div>
+                <div class="task"><slot name="task"></slot></div>
+              </div>
+            </section>
+          `;
+        }
+      }
+      customElements.define("metric-card", MetricCard);
+      customElements.define("pipeline-lane", PipelineLane);
+    </script>
+  </body>
+</html>

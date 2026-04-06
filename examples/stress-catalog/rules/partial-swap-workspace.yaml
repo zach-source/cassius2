@@ -1,0 +1,66 @@
+version: 3
+scenarios:
+  - id: filter-risk
+    steps:
+      - kind: click
+        query:
+          css: "#filter-risk"
+      - kind: wait-for
+        timeout_ms: 120
+  - id: search-login
+    steps:
+      - kind: type
+        query:
+          css: "#ticket-search"
+        text: login
+      - kind: wait-for
+        timeout_ms: 120
+rules:
+  - id: workspace-title-visible
+    description: The partial-swap workspace title should stay visible on first load.
+    query:
+      css: "#workspace-title"
+    expect:
+      - kind: in-viewport
+  - id: risk-filter-state
+    description: Clicking the risk filter should update the workspace state.
+    scenario: filter-risk
+    query:
+      css: "#workspace-root"
+    expect:
+      - kind: attr-equals
+        name: data-active-filter
+        value: risk
+  - id: risk-filter-count
+    description: Risk mode should leave two visible tickets.
+    scenario: filter-risk
+    query:
+      within:
+        scope:
+          css: "#ticket-list"
+        query:
+          css: ".ticket-card"
+    expect:
+      - kind: count
+        equals: 2
+  - id: search-query-state
+    description: Typing a query should mirror the value on the workspace root.
+    scenario: search-login
+    query:
+      css: "#workspace-root"
+    expect:
+      - kind: attr-equals
+        name: data-query
+        value: login
+  - id: search-query-count
+    description: Searching login should leave one visible ticket.
+    scenario: search-login
+    query:
+      within:
+        scope:
+          css: "#ticket-list"
+        query:
+          css: ".ticket-card"
+    expect:
+      - kind: count
+        equals: 1

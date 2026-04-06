@@ -1,0 +1,226 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          12,
+          14,
+          16,
+          18,
+          22,
+          24
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 49
+      },
+      "representative_artifact_path": "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 1080,
+          "to": 1080
+        }
+      ],
+      "viewport_widths": [
+        1080
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "examples/stress-catalog/out/web-components-lab",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The design-system lab title should stay visible on first load.",
+      "ok": true,
+      "rule_id": "wc-title-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The page should render two metric-card hosts for shadow rendering.",
+      "ok": true,
+      "rule_id": "metric-host-count",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The page should render two pipeline-lane hosts for slotted task rendering.",
+      "ok": true,
+      "rule_id": "pipeline-host-count",
+      "scenario_id": "initial"
+    }
+  ],
+  "ruleset_path": "examples/stress-catalog/rules/web-components-lab.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  12,
+                  14,
+                  16,
+                  18,
+                  22,
+                  24
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 49
+              },
+              "severity": "low",
+              "surface_selector": "#document > html:nth-of-type(2) > body > main"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The design-system lab title should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n29"
+              ],
+              "matched_selectors": [
+                "#wc-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#wc-title"
+              },
+              "rule_id": "wc-title-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The page should render two metric-card hosts for shadow rendering.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n60",
+                "d0:n89"
+              ],
+              "matched_selectors": [
+                "#metric-health",
+                "#metric-coverage"
+              ],
+              "ok": true,
+              "query": {
+                "css": "metric-card"
+              },
+              "rule_id": "metric-host-count",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The page should render two pipeline-lane hosts for slotted task rendering.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n118",
+                "d0:n145"
+              ],
+              "matched_selectors": [
+                "#lane-proof",
+                "#lane-release"
+              ],
+              "ok": true,
+              "query": {
+                "css": "pipeline-lane"
+              },
+              "rule_id": "pipeline-host-count",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Web Components Design System Lab",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/web-components-lab.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1080
+      }
+    }
+  ]
+}

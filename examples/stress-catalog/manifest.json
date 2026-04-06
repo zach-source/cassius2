@@ -1,0 +1,92 @@
+[
+  {
+    "id": "marketing-hero",
+    "title": "Marketing Hero Stress Test",
+    "backend_flavor": "Static HTML + progressive enhancement",
+    "css_profile": "Editorial grid, asymmetrical hero, art-directed media",
+    "page": "pages/marketing-hero.html",
+    "rules": "rules/marketing-hero.yaml",
+    "check": {"from_width": 390, "to_width": 1290, "step": 300, "height": 900}
+  },
+  {
+    "id": "admin-table",
+    "title": "Dense Admin Table",
+    "backend_flavor": "Admin console / server JSON feed",
+    "css_profile": "Sticky toolbar, sticky table chrome, nested overflow",
+    "page": "pages/admin-table.html",
+    "rules": "rules/admin-table.yaml",
+    "check": {"width": 1100, "height": 860}
+  },
+  {
+    "id": "chart-dashboard",
+    "title": "Dashboard With Chart Mix",
+    "backend_flavor": "Vue-like analytics dashboard",
+    "css_profile": "Card grid, SVG charts, mixed metric chrome",
+    "page": "pages/chart-dashboard.html",
+    "rules": "rules/chart-dashboard.yaml",
+    "check": {"width": 1180, "height": 900}
+  },
+  {
+    "id": "modal-stack",
+    "title": "Command Palette And Modal Stack",
+    "backend_flavor": "Next-style SPA shell with overlays",
+    "css_profile": "Backdrop blur, portals, stacked overlays",
+    "page": "pages/modal-stack.html",
+    "rules": "rules/modal-stack.yaml",
+    "check": {"width": 1024, "height": 820}
+  },
+  {
+    "id": "utility-kanban",
+    "title": "Utility-Class Kanban",
+    "backend_flavor": "Tailwind-like board",
+    "css_profile": "Utility classes, responsive strip board",
+    "page": "pages/utility-kanban.html",
+    "rules": "rules/utility-kanban.yaml",
+    "check": {"from_width": 390, "to_width": 1290, "step": 300, "height": 900}
+  },
+  {
+    "id": "web-components-lab",
+    "title": "Web Components Design System Lab",
+    "backend_flavor": "Custom elements + shadow DOM",
+    "css_profile": "Shadow DOM shells, slotted labels, token-driven hosts",
+    "page": "pages/web-components-lab.html",
+    "rules": "rules/web-components-lab.yaml",
+    "check": {"width": 1080, "height": 860}
+  },
+  {
+    "id": "editorial-story",
+    "title": "Editorial Story Page",
+    "backend_flavor": "SSR story page / Astro-style document",
+    "css_profile": "Long-form layout, pull quote rail, figure captions",
+    "page": "pages/editorial-story.html",
+    "rules": "rules/editorial-story.yaml",
+    "check": {"width": 1180, "height": 920}
+  },
+  {
+    "id": "partial-swap-workspace",
+    "title": "Partial-Swap Workspace",
+    "backend_flavor": "Django + HTMX style workspace",
+    "css_profile": "Server-like swaps, inline filters, card list refreshes",
+    "page": "pages/partial-swap-workspace.html",
+    "rules": "rules/partial-swap-workspace.yaml",
+    "check": {"width": 1040, "height": 860}
+  },
+  {
+    "id": "live-queue",
+    "title": "Live Queue Board",
+    "backend_flavor": "Phoenix LiveView style queue",
+    "css_profile": "Realtime rows, status chips, live state transitions",
+    "page": "pages/live-queue.html",
+    "rules": "rules/live-queue.yaml",
+    "check": {"width": 1040, "height": 860}
+  },
+  {
+    "id": "commerce-pdp",
+    "title": "Commerce PDP",
+    "backend_flavor": "SvelteKit-style product detail page",
+    "css_profile": "Sticky buy box, gallery rail, variant selector",
+    "page": "pages/commerce-pdp.html",
+    "rules": "rules/commerce-pdp.yaml",
+    "check": {"from_width": 390, "to_width": 1290, "step": 300, "height": 900}
+  }
+]

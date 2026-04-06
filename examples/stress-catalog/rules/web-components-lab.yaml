@@ -1,0 +1,22 @@
+version: 3
+rules:
+  - id: wc-title-visible
+    description: The design-system lab title should stay visible on first load.
+    query:
+      css: "#wc-title"
+    expect:
+      - kind: in-viewport
+  - id: metric-host-count
+    description: The page should render two metric-card hosts for shadow rendering.
+    query:
+      css: "metric-card"
+    expect:
+      - kind: count
+        equals: 2
+  - id: pipeline-host-count
+    description: The page should render two pipeline-lane hosts for slotted task rendering.
+    query:
+      css: "pipeline-lane"
+    expect:
+      - kind: count
+        equals: 2

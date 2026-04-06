@@ -1,0 +1,11 @@
+{
+  "advisories": [],
+  "advisory_count": 0,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/modal-stack",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

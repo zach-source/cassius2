@@ -1,0 +1,137 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.86,
+      "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+      "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 266,
+          "height": 223,
+          "right": 353,
+          "width": 316,
+          "x": 37,
+          "y": 43
+        },
+        "eyebrow_bounds": {
+          "bottom": 59,
+          "height": 16,
+          "right": 353,
+          "width": 316,
+          "x": 37,
+          "y": 43
+        },
+        "gap_px": 0,
+        "heading_bounds": {
+          "bottom": 184.44,
+          "height": 125.44,
+          "right": 353,
+          "width": 316,
+          "x": 37,
+          "y": 59
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "#utility-title",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690,
+        990,
+        1290
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 50,
+        "line_width_ratio": 0.798,
+        "max_line_width": 311.28,
+        "viewport_width": 390
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 690
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 52
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#utility-root",
+      "viewport_intervals": [
+        {
+          "from": 690,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        690,
+        990,
+        1290
+      ]
+    }
+  ],
+  "advisory_count": 3,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

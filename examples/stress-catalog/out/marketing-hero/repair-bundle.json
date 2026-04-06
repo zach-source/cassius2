@@ -1,0 +1,187 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-690-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 28,
+        "line_width_ratio": 0.779,
+        "max_line_width": 303.97,
+        "viewport_width": 390
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 690
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-990-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          12,
+          14,
+          18,
+          22,
+          26,
+          28,
+          36
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22,
+          26
+        ],
+        "sample_count": 28
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#hero-root",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 990
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690,
+        990
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.8,
+      "container_selector": "html > body > main > section:nth-of-type(1) > section:nth-of-type(1)",
+      "critique": "This heading wraps into a narrower measure than its own container requires, leaving usable horizontal space inside the heading block.",
+      "kind": "heading-block-underfilled",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 436.06,
+          "height": 414.06,
+          "right": 548.33,
+          "width": 534.33,
+          "x": 14,
+          "y": 22
+        },
+        "container_width": 534.33,
+        "heading_bounds": {
+          "bottom": 265.06,
+          "height": 188.06,
+          "right": 366.56,
+          "width": 323.56,
+          "x": 43,
+          "y": 77
+        },
+        "heading_line_bounds": {
+          "bottom": 275.05,
+          "height": 208.05,
+          "right": 342.98,
+          "width": 299.98,
+          "x": 43,
+          "y": 67
+        },
+        "line_count": 4,
+        "max_line_width": 299.98,
+        "max_line_width_ratio": 0.561,
+        "unused_regions": [
+          {
+            "bottom": 275.05,
+            "height": 208.05,
+            "right": 548.33,
+            "width": 205.34,
+            "x": 342.98,
+            "y": 67
+          }
+        ]
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-990-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "#hero-title",
+      "viewport_intervals": [
+        {
+          "from": 990,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        990,
+        1290
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          12,
+          16,
+          18,
+          22,
+          25,
+          26,
+          28,
+          36
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          18,
+          22,
+          25,
+          26
+        ],
+        "sample_count": 48
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-1290-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#hero-cta",
+      "viewport_intervals": [
+        {
+          "from": 1290,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        1290
+      ]
+    }
+  ],
+  "advisory_count": 4,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

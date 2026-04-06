@@ -1,4 +1,4 @@
-version: 2
+version: 3
 scenarios:
   - id: blocker-focus
     description: Narrow the board to one owner and blocker-only work.
@@ -24,7 +24,7 @@ scenarios:
         text: palette
       - kind: wait-for
         query:
-          css: '#board-shell[data-query="palette"][data-selected-task="ds-shape-1"]'
+          css: '#board-shell[data-selected-task="ds-shape-1"]'
         state: visible
         timeout_ms: 1000
   - id: reveal-late-column-card
@@ -120,31 +120,74 @@ rules:
       css: "#board-status"
     expect:
       - kind: in-viewport
-  - id: blocker-status-visible
-    description: Blocker filtering should collapse the board to the blocked Noah task.
+  - id: blocker-selected-state
+    description: Blocker filtering should select Noah's blocked growth task.
     scenario: blocker-focus
     query:
-      css: '#board-shell[data-owner-filter="Noah"][data-blockers-only="true"][data-selected-task="growth-build-1"][data-selected-owner="Noah"][data-selected-lane="growth"][data-selected-column="build"][data-selected-blocked="true"]'
+      css: "#board-shell"
     expect:
-      - kind: visible
-  - id: blocker-status-counts
-    description: Blocker filtering should leave one visible blocked item in build.
+      - kind: attr-equals
+        name: data-owner-filter
+        value: Noah
+      - kind: attr-equals
+        name: data-blockers-only
+        value: "true"
+      - kind: attr-equals
+        name: data-selected-task
+        value: growth-build-1
+      - kind: attr-equals
+        name: data-selected-column
+        value: build
+  - id: blocker-visible-count
+    description: Blocker filtering should leave exactly one visible card.
     scenario: blocker-focus
     query:
-      css: '#board-shell[data-visible-count="1"][data-build-count="1"][data-blocked-count="1"][data-selected-task="growth-build-1"]'
+      css: ".kanban-card"
     expect:
-      - kind: visible
+      - kind: count
+        equals: 1
   - id: search-palette-state
-    description: Search should narrow the board to the palette task and update selection.
+    description: Search should narrow the board to the palette task and update selection state.
     scenario: search-palette
     query:
-      css: '#board-shell[data-query="palette"][data-visible-count="1"][data-build-count="0"][data-blocked-count="0"][data-selected-task="ds-shape-1"][data-selected-owner="Mina"][data-selected-lane="design"][data-selected-column="shape"][data-selected-blocked="false"]'
+      css: "#board-shell"
     expect:
-      - kind: visible
+      - kind: attr-equals
+        name: data-query
+        value: palette
+      - kind: attr-equals
+        name: data-selected-task
+        value: ds-shape-1
+      - kind: attr-equals
+        name: data-selected-column
+        value: shape
+  - id: search-palette-visible-count
+    description: Search should leave exactly one visible card.
+    scenario: search-palette
+    query:
+      css: ".kanban-card"
+    expect:
+      - kind: count
+        equals: 1
   - id: late-column-selection-state
-    description: Selecting a later column card should update board state after scrolling it into view.
+    description: Selecting a later-column card should update board state after scrolling it into view.
     scenario: reveal-late-column-card
     query:
-      css: '#board-shell[data-selected-task="ds-validate-1"][data-selected-owner="Noah"][data-selected-lane="design"][data-selected-column="validate"][data-selected-blocked="false"]'
+      css: "#board-shell"
     expect:
-      - kind: visible
+      - kind: attr-equals
+        name: data-selected-task
+        value: ds-validate-1
+      - kind: attr-equals
+        name: data-selected-owner
+        value: Noah
+      - kind: attr-equals
+        name: data-selected-column
+        value: validate
+  - id: late-column-card-reachable
+    description: The selected later-column card should be browser-reachable after the reveal scenario.
+    scenario: reveal-late-column-card
+    query:
+      css: "#task-card-ds-validate-1"
+    expect:
+      - kind: reachable

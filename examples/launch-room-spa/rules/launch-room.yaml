@@ -1,0 +1,201 @@
+version: 3
+scenarios:
+  - id: critical-drill
+    description: Narrow the board to Noah's critical checkpoint.
+    steps:
+      - kind: click
+        query:
+          css: "#toggle-critical"
+      - kind: type
+        query:
+          css: "#search-milestones"
+        text: compliance
+      - kind: select
+        query:
+          css: "#owner-filter"
+        value: Noah
+      - kind: wait-for
+        query:
+          css: '#launch-room-shell[data-selected-item="pipeline-approvals-contracts"]'
+        state: visible
+        timeout_ms: 1000
+  - id: search-rehearsal
+    description: Search for the rehearsal checkpoint and keep the detail rail in sync.
+    steps:
+      - kind: type
+        query:
+          css: "#search-milestones"
+        text: support lead
+      - kind: wait-for
+        query:
+          css: '#launch-room-shell[data-selected-item="support-go-live-rehearsal"]'
+        state: visible
+        timeout_ms: 1000
+  - id: reveal-go-live
+    description: Bring the far-right go-live checkpoint into view and select it.
+    steps:
+      - kind: scroll-into-view
+        query:
+          css: "#milestone-support-go-live-rehearsal"
+      - kind: click
+        query:
+          css: "#milestone-support-go-live-rehearsal"
+      - kind: wait-for
+        query:
+          css: '#launch-room-shell[data-selected-item="support-go-live-rehearsal"]'
+        state: visible
+        timeout_ms: 1000
+rules:
+  - id: toolbar-actions-visible
+    description: Top-level launch actions must stay visible and finger-sized.
+    query:
+      within:
+        scope:
+          css: "#toolbar-actions"
+        query:
+          css: "button"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+  - id: toolbar-actions-focus
+    description: Launch actions should follow the real browser tab sequence.
+    query:
+      within:
+        scope:
+          css: "#toolbar-actions"
+        query:
+          css: "button"
+    expect:
+      - kind: focus-sequence
+  - id: filter-controls-focus
+    description: Search, owner selection, and drill toggle should follow the real browser tab sequence.
+    query:
+      any:
+        - css: "#search-milestones"
+        - css: "#owner-filter"
+        - css: "#toggle-critical"
+    expect:
+      - kind: focus-sequence
+  - id: primary-note-visible
+    description: The primary launch note action must stay in view and unobstructed.
+    query:
+      css: "#new-launch-note"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+      - kind: not-occluded
+  - id: launch-room-contained
+    description: The launch room shell should stay clipped within the viewport.
+    query:
+      css: "#launch-room-shell"
+    expect:
+      - kind: visible
+      - kind: no-overflow-x
+  - id: board-surface-visible
+    description: The launch board surface should be visible on first load.
+    query:
+      css: "#timeline-scroll"
+    expect:
+      - kind: in-viewport
+  - id: room-status-visible
+    description: The room status summary should remain visible on first load.
+    query:
+      css: "#room-status"
+    expect:
+      - kind: in-viewport
+  - id: search-field-visible
+    description: The search field should stay fully visible and usable.
+    query:
+      css: "#search-milestones"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44
+        height: 44
+  - id: critical-drill-state
+    description: The critical drill should narrow the board to Noah's contracts checkpoint.
+    scenario: critical-drill
+    query:
+      css: "#launch-room-shell"
+    expect:
+      - kind: attr-equals
+        name: data-query
+        value: compliance
+      - kind: attr-equals
+        name: data-owner-filter
+        value: Noah
+      - kind: attr-equals
+        name: data-critical-only
+        value: "true"
+      - kind: attr-equals
+        name: data-selected-item
+        value: pipeline-approvals-contracts
+      - kind: attr-equals
+        name: data-selected-phase
+        value: approvals
+  - id: critical-drill-count
+    description: The critical drill should leave exactly one visible milestone.
+    scenario: critical-drill
+    query:
+      css: ".milestone-card"
+    expect:
+      - kind: count
+        equals: 1
+  - id: rehearsal-search-value
+    description: Search should preserve the typed rehearsal query.
+    scenario: search-rehearsal
+    query:
+      css: "#search-milestones"
+    expect:
+      - kind: value-equals
+        value: support lead
+  - id: rehearsal-search-count
+    description: Search should leave exactly one visible milestone.
+    scenario: search-rehearsal
+    query:
+      css: ".milestone-card"
+    expect:
+      - kind: count
+        equals: 1
+  - id: rehearsal-detail-title
+    description: Search should update the detail title to the rehearsal checkpoint.
+    scenario: search-rehearsal
+    query:
+      css: "#detail-title"
+    expect:
+      - kind: text-contains
+        value: Support lead rehearsal
+  - id: reveal-go-live-state
+    description: Selecting the far-right go-live checkpoint should update the mirrored shell state.
+    scenario: reveal-go-live
+    query:
+      css: "#launch-room-shell"
+    expect:
+      - kind: attr-equals
+        name: data-selected-item
+        value: support-go-live-rehearsal
+      - kind: attr-equals
+        name: data-selected-phase
+        value: go-live
+      - kind: attr-equals
+        name: data-selected-owner
+        value: Noah
+  - id: reveal-go-live-detail
+    description: Selecting the far-right go-live checkpoint should update the detail title.
+    scenario: reveal-go-live
+    query:
+      css: "#detail-title"
+    expect:
+      - kind: text-contains
+        value: Support lead rehearsal
+  - id: reveal-go-live-reachable
+    description: The far-right go-live checkpoint should be browser-reachable after the reveal scenario.
+    scenario: reveal-go-live
+    query:
+      css: "#milestone-support-go-live-rehearsal"
+    expect:
+      - kind: reachable

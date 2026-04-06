@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visual Below Fold</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: sans-serif;
+        background: #f7f2eb;
+      }
+      .shell {
+        width: min(980px, calc(100vw - 24px));
+        margin: 0 auto;
+        padding: 24px 0 32px;
+      }
+      .hero {
+        min-height: 420px;
+        border-radius: 24px;
+        padding: 28px;
+        background: linear-gradient(180deg, #fffaf2, #efe6da);
+        border: 1px solid rgba(25, 33, 40, 0.08);
+        margin-bottom: 24px;
+      }
+      #work-surface {
+        overflow-x: auto;
+        padding: 12px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(25, 33, 40, 0.08);
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(4, 220px);
+        gap: 12px;
+        min-width: max-content;
+      }
+      .card {
+        height: 160px;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid rgba(25, 33, 40, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <h1>The working surface starts below the fold.</h1>
+        <p>Users cannot see the main board without scrolling.</p>
+      </section>
+      <section id="work-surface">
+        <div class="board">
+          <article class="card"></article>
+          <article class="card"></article>
+          <article class="card"></article>
+          <article class="card"></article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

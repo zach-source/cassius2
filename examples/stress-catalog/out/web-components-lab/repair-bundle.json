@@ -1,0 +1,60 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          12,
+          14,
+          16,
+          18,
+          22,
+          24
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 49
+      },
+      "representative_artifact_path": "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 1080,
+          "to": 1080
+        }
+      ],
+      "viewport_widths": [
+        1080
+      ]
+    }
+  ],
+  "advisory_count": 1,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "examples/stress-catalog/out/web-components-lab",
+  "repair_targets": [],
+  "ruleset_path": "examples/stress-catalog/rules/web-components-lab.yaml",
+  "scenario_ids": [],
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "spacing_rhythm",
+        "triggers": [
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 1.76
+      }
+    ]
+  },
+  "target_count": 0
+}

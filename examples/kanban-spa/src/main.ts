@@ -315,20 +315,20 @@ function render(options: RenderOptions = {}): void {
   const boardMetrics = metrics(visibleTasks);
   const buildCount = countInColumn("build", visibleTasks);
   const activeQuery = state.query.trim();
-  const statusSummary = `${boardMetrics.visible} cards visible, ${buildCount} in build, ${
-    boardMetrics.blockers
-  } blocked. Scope: ${state.owner === "all" ? "all owners" : state.owner}, ${
-    state.blockersOnly ? "blockers only" : "all work"
-  }, ${activeQuery ? `search "${activeQuery}"` : "no search filter"}. Selected: ${currentTask.title}.`;
+  const statusSummary = [
+    `${boardMetrics.visible} visible`,
+    `${buildCount} build`,
+    `${boardMetrics.blockers} blocked`,
+  ].join(" · ");
 
   appRoot.innerHTML = `
     <div class="app-shell" id="app-shell" data-density="${state.compact ? "compact" : "comfortable"}">
       <header class="masthead">
-        <div class="masthead-copy">
+        <div class="masthead-copy" id="masthead-copy">
           <p class="eyebrow">Signal Board</p>
           <h1 class="headline">Program board for a multi-lane product team.</h1>
           <p class="lede">
-            A TypeScript SPA example verified with cassius2 so layout, visibility, and keyboard order stay intact while the board gets denser.
+            A TypeScript SPA example verified with cassius2 so density, visibility, and keyboard order stay intact while the board gets faster to scan.
           </p>
         </div>
         <div class="summary-grid" aria-label="Board summary">
@@ -373,9 +373,9 @@ function render(options: RenderOptions = {}): void {
           data-selected-blocked="${currentTask.blocked ? "true" : "false"}"
         >
           <div class="board-toolbar">
-            <div>
+            <div class="board-toolbar-copy" id="board-toolbar-copy">
               <p class="eyebrow" id="board-title">Board Controls</p>
-              <h2 class="section-title">Multi-row, multi-column kanban board</h2>
+              <h2 class="section-title">Multi-lane delivery board for release reviews</h2>
             </div>
             <div class="toolbar-actions" id="toolbar-actions">
               <button class="ghost-button" id="toggle-density" type="button">

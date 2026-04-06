@@ -1,0 +1,228 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-corrected/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 26,
+        "line_width_ratio": 0.828,
+        "max_line_width": 976.55,
+        "viewport_width": 1180
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-corrected/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-corrected",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The dashboard title should remain visible on first load.",
+      "ok": true,
+      "rule_id": "dashboard-title-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Each SVG chart frame should stay readable as a chart surface.",
+      "ok": true,
+      "rule_id": "chart-frames-readable",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Every chart card should expose a visible legend.",
+      "ok": true,
+      "rule_id": "legends-visible",
+      "scenario_id": "initial"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-corrected/artifacts/viewport-1180-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 26,
+                "line_width_ratio": 0.828,
+                "max_line_width": 976.55,
+                "viewport_width": 1180
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The dashboard title should remain visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n25"
+              ],
+              "matched_selectors": [
+                "#dashboard-title"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#dashboard-title"
+              },
+              "rule_id": "dashboard-title-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": {
+                "css": "[data-cassius-chart]"
+              },
+              "description": "Each SVG chart frame should stay readable as a chart surface.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [
+                "d0:n34",
+                "d0:n65",
+                "d0:n94"
+              ],
+              "matched_component_selectors": [
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(1)",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(2)",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(3)"
+              ],
+              "matched_node_ids": [
+                "d0:n39",
+                "d0:n70",
+                "d0:n99"
+              ],
+              "matched_selectors": [
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(1) > div",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(2) > div",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(3) > div"
+              ],
+              "ok": true,
+              "query": {
+                "css": ".chart-frame"
+              },
+              "rule_id": "chart-frames-readable",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": {
+                "css": "[data-cassius-chart]"
+              },
+              "description": "Every chart card should expose a visible legend.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [
+                "d0:n34",
+                "d0:n65",
+                "d0:n94"
+              ],
+              "matched_component_selectors": [
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(1)",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(2)",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(3)"
+              ],
+              "matched_node_ids": [
+                "d0:n53",
+                "d0:n82",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(1) > p",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(2) > p",
+                "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(3) > p"
+              ],
+              "ok": true,
+              "query": {
+                "css": ".legend"
+              },
+              "rule_id": "legends-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Dashboard With Chart Mix",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-corrected.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1180
+      }
+    }
+  ]
+}

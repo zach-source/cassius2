@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visual Overweight Hero</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: sans-serif;
+        background: #f7f2eb;
+        color: #192128;
+      }
+      .shell {
+        width: min(980px, calc(100vw - 24px));
+        margin: 0 auto;
+        padding: 24px 0 32px;
+      }
+      .hero {
+        min-height: 240px;
+        padding: 28px;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #fffaf2, #efe6da);
+        border: 1px solid rgba(25, 33, 40, 0.08);
+        display: grid;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+      .signals {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .signal {
+        min-height: 84px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(25, 33, 40, 0.08);
+      }
+      #work-surface {
+        overflow-x: auto;
+        padding: 12px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(25, 33, 40, 0.08);
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(4, 220px);
+        gap: 12px;
+        min-width: max-content;
+      }
+      .card {
+        height: 160px;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid rgba(25, 33, 40, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" id="hero">
+        <h1>Launch with a long hero before the work surface appears.</h1>
+        <p>Too much chrome sits above the main working area.</p>
+        <div class="signals">
+          <div class="signal"></div>
+          <div class="signal"></div>
+          <div class="signal"></div>
+        </div>
+      </section>
+      <section id="work-surface">
+        <div class="board">
+          <article class="card"></article>
+          <article class="card"></article>
+          <article class="card"></article>
+          <article class="card"></article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

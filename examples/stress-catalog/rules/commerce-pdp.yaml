@@ -1,0 +1,49 @@
+version: 3
+scenarios:
+  - id: select-night
+    steps:
+      - kind: select
+        query:
+          css: "#variant-select"
+        value: night
+      - kind: wait-for
+        timeout_ms: 120
+rules:
+  - id: pdp-title-visible
+    description: The PDP title should stay visible in the opening viewport.
+    query:
+      css: "#pdp-title"
+    expect:
+      - kind: in-viewport
+  - id: pdp-image-loaded
+    description: The hero product image should load and stay within a reasonable scale cap.
+    query:
+      css: "#product-image"
+    expect:
+      - kind: image-loaded
+      - kind: image-scale-at-most
+        threshold: 1.8
+  - id: buy-box-visible
+    description: The buy box should remain visible without clipping on first load.
+    query:
+      css: "#buy-box"
+    expect:
+      - kind: visible
+  - id: night-variant-state
+    description: Selecting the night variant should update the PDP state.
+    scenario: select-night
+    query:
+      css: "#pdp-root"
+    expect:
+      - kind: attr-equals
+        name: data-variant
+        value: night
+  - id: night-variant-value
+    description: Selecting the night variant should update the buy-box summary text.
+    scenario: select-night
+    query:
+      css: "#buy-status"
+    expect:
+      - kind: attr-equals
+        name: data-variant-label
+        value: night-shell

@@ -1,0 +1,114 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.86,
+      "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+      "kind": "chrome-overweight",
+      "observed_metrics": {
+        "chrome_height": 535.45,
+        "surface_height": 1481.08,
+        "surface_top": 535.45,
+        "surface_top_ratio": 0.595,
+        "threshold": 405.0,
+        "viewport_height": 900
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "surface_selector": "#chart-grid",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 990
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540,
+        690,
+        840,
+        990
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 51,
+        "line_width_ratio": 0.911,
+        "max_line_width": 355.31,
+        "viewport_width": 390
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 840
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540,
+        690,
+        840
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.73,
+      "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
+      "kind": "typography-ramp-fragmented",
+      "observed_metrics": {
+        "micro_step_count": 3,
+        "sample_count": 34,
+        "unique_font_sizes": [
+          13,
+          14,
+          15,
+          16,
+          22,
+          37
+        ]
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#chart-grid > article:nth-of-type(1) > div > span:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 540
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540
+      ]
+    }
+  ],
+  "advisory_count": 3,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
+  "scenario_ids": [],
+  "target_count": 0
+}

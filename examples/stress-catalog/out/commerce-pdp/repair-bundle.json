@@ -1,0 +1,219 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.95,
+      "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+      "kind": "chrome-overweight",
+      "observed_metrics": {
+        "chrome_height": 610.31,
+        "surface_height": 379.27,
+        "surface_top": 610.31,
+        "surface_top_ratio": 0.678,
+        "threshold": 405.0,
+        "viewport_height": 900
+      },
+      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "surface_selector": "#buy-box",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 390
+        }
+      ],
+      "viewport_widths": [
+        390
+      ]
+    },
+    {
+      "artifact_paths": [
+        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 19,
+        "line_width_ratio": 0.735,
+        "max_line_width": 286.48,
+        "viewport_width": 390
+      },
+      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 390
+        }
+      ],
+      "viewport_widths": [
+        390
+      ]
+    },
+    {
+      "artifact_paths": [
+        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-690-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          5,
+          10,
+          12,
+          16,
+          18,
+          30,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          5,
+          10,
+          18,
+          30
+        ],
+        "sample_count": 48
+      },
+      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#pdp-root > section:nth-of-type(2) > section > div > div:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 690
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690
+      ]
+    },
+    {
+      "artifact_paths": [
+        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-990-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          14,
+          16,
+          18,
+          20,
+          22,
+          30,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22,
+          30
+        ],
+        "sample_count": 39
+      },
+      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-990-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#pdp-root",
+      "viewport_intervals": [
+        {
+          "from": 990,
+          "to": 990
+        }
+      ],
+      "viewport_widths": [
+        990
+      ]
+    },
+    {
+      "artifact_paths": [
+        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          14,
+          15,
+          16,
+          18,
+          20,
+          22,
+          30,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          15,
+          18,
+          22,
+          30
+        ],
+        "sample_count": 35
+      },
+      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-1290-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#pdp-root > section:nth-of-type(1) > div > aside",
+      "viewport_intervals": [
+        {
+          "from": 1290,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        1290
+      ]
+    }
+  ],
+  "advisory_count": 5,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "examples/stress-catalog/out/commerce-pdp",
+  "repair_targets": [],
+  "ruleset_path": "examples/stress-catalog/rules/commerce-pdp.yaml",
+  "scenario_ids": [],
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "spacing_rhythm",
+        "triggers": [
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 5.28
+      },
+      {
+        "dimension": "visual_balance",
+        "triggers": [
+          "advisory:chrome-overweight"
+        ],
+        "weight": 1.95
+      },
+      {
+        "dimension": "working_surface",
+        "triggers": [
+          "advisory:chrome-overweight"
+        ],
+        "weight": 1.95
+      },
+      {
+        "dimension": "reading_comfort",
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      }
+    ]
+  },
+  "target_count": 0
+}

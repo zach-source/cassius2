@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from ..props.rules import Query, Scenario, ScenarioStep, query_to_dict
@@ -292,14 +292,116 @@ class LiveQueryMatch:
     visible: bool = False
 
 
-async def run_scenario(page: Any, scenario: Scenario) -> None:
-    for index, step in enumerate(scenario.steps):
-        try:
-            await _run_step(page, step)
-        except Exception as exc:
-            raise RuntimeError(
-                f"scenario `{scenario.scenario_id}` step {index + 1} (`{step.kind}`) failed: {exc}"
-            ) from exc
+@dataclass(slots=True, frozen=True)
+class ScenarioStepTrace:
+    step_index: int
+    kind: str
+    query: dict[str, Any] | None = None
+    state: str | None = None
+    key: str | None = None
+    value: str | None = None
+    clear: bool | None = None
+    text_preview: str | None = None
+    target_selector: str | None = None
+    matched_count_before: int = 0
+    visible_count_before: int = 0
+    matched_selectors_before: tuple[str, ...] = ()
+    matched_count_after: int = 0
+    visible_count_after: int = 0
+    matched_selectors_after: tuple[str, ...] = ()
+    status: str = "ok"
+    error: str | None = None
+
+
+@dataclass(slots=True, frozen=True)
+class ScenarioExecutionTrace:
+    scenario_id: str
+    description: str | None = None
+    completed: bool = True
+    failed_step_index: int | None = None
+    failed_step_kind: str | None = None
+    failure_message: str | None = None
+    steps: tuple[ScenarioStepTrace, ...] = ()
+
+
+class ScenarioExecutionError(RuntimeError):
+    def __init__(self, message: str, *, trace: ScenarioExecutionTrace) -> None:
+        super().__init__(message)
+        self.trace = trace
+
+
+async def run_scenario(
+    page: Any,
+    scenario: Scenario,
+    *,
+    capture_trace: bool = False,
+) -> ScenarioExecutionTrace | None:
+    if not capture_trace:
+        for index, step in enumerate(scenario.steps):
+            try:
+                await _run_step(page, step)
+            except Exception as exc:
+                raise RuntimeError(
+                    f"scenario `{scenario.scenario_id}` step {index + 1} (`{step.kind}`) failed: {exc}"
+                ) from exc
+        return None
+
+    step_traces: list[ScenarioStepTrace] = []
+    for index, step in enumerate(scenario.steps, start=1):
+        trace = await _run_step_with_trace(page, index, step)
+        step_traces.append(trace)
+        if trace.status == "failed":
+            scenario_trace = ScenarioExecutionTrace(
+                scenario_id=scenario.scenario_id,
+                description=scenario.description,
+                completed=False,
+                failed_step_index=trace.step_index,
+                failed_step_kind=trace.kind,
+                failure_message=trace.error,
+                steps=tuple(step_traces),
+            )
+            raise ScenarioExecutionError(
+                f"scenario `{scenario.scenario_id}` step {trace.step_index} (`{trace.kind}`) failed: {trace.error}",
+                trace=scenario_trace,
+            )
+
+    return ScenarioExecutionTrace(
+        scenario_id=scenario.scenario_id,
+        description=scenario.description,
+        completed=True,
+        steps=tuple(step_traces),
+    )
+
+
+async def _run_step_with_trace(page: Any, step_index: int, step: ScenarioStep) -> ScenarioStepTrace:
+    matches_before = await _step_matches(page, step.query)
+    target = matches_before[0] if matches_before else None
+    trace = ScenarioStepTrace(
+        step_index=step_index,
+        kind=step.kind,
+        query=query_to_dict(step.query) if step.query is not None else None,
+        state=step.state,
+        key=step.key,
+        value=step.value,
+        clear=step.clear if step.kind == "type" else None,
+        text_preview=_text_preview(step.text),
+        target_selector=target.css_path if target is not None else None,
+        matched_count_before=len(matches_before),
+        visible_count_before=sum(1 for match in matches_before if match.visible),
+        matched_selectors_before=_selectors(matches_before),
+    )
+    try:
+        await _run_step(page, step, target=target)
+    except Exception as exc:
+        return replace(trace, status="failed", error=str(exc))
+
+    matches_after = await _step_matches(page, step.query)
+    return replace(
+        trace,
+        matched_count_after=len(matches_after),
+        visible_count_after=sum(1 for match in matches_after if match.visible),
+        matched_selectors_after=_selectors(matches_after),
+    )
 
 
 async def query_elements(page: Any, query: Query) -> list[LiveQueryMatch]:
@@ -344,7 +446,12 @@ async def wait_for_query(
         await page.wait_for_timeout(poll_interval_ms)
 
 
-async def _run_step(page: Any, step: ScenarioStep) -> None:
+async def _run_step(
+    page: Any,
+    step: ScenarioStep,
+    *,
+    target: LiveQueryMatch | None = None,
+) -> None:
     if step.kind == "wait-for":
         if step.query is not None and step.state is not None:
             await wait_for_query(
@@ -361,7 +468,7 @@ async def _run_step(page: Any, step: ScenarioStep) -> None:
         await page.keyboard.press(step.key or "")
         return
 
-    target = await _first_match(page, step)
+    target = target or await _first_match(page, step)
     locator = page.locator(f"css={target.css_path}").first
 
     if step.kind == "click":
@@ -397,3 +504,26 @@ async def _first_match(page: Any, step: ScenarioStep) -> LiveQueryMatch:
     if not matches:
         raise RuntimeError("query did not match any live elements")
     return matches[0]
+
+
+async def _step_matches(page: Any, query: Query | None) -> list[LiveQueryMatch]:
+    if query is None:
+        return []
+    return await query_elements(page, query)
+
+
+def _selectors(matches: list[LiveQueryMatch]) -> tuple[str, ...]:
+    selectors: list[str] = []
+    for match in matches:
+        if match.css_path not in selectors:
+            selectors.append(match.css_path)
+        if len(selectors) >= 5:
+            break
+    return tuple(selectors)
+
+
+def _text_preview(text: str | None) -> str | None:
+    if text is None:
+        return None
+    preview = " ".join(text.split())
+    return preview[:80] if preview else None

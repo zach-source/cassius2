@@ -1,0 +1,290 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 213,
+        "line_width_ratio": 0.826,
+        "max_line_width": 322.27,
+        "viewport_width": 390
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 690
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540,
+        690
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          4,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14,
+          28
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          6,
+          7,
+          10,
+          14
+        ],
+        "sample_count": 81
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#lane-design > header",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 840
+        },
+        {
+          "from": 1140,
+          "to": 1440
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540,
+        690,
+        840,
+        1140,
+        1290,
+        1440
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.73,
+      "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
+      "kind": "typography-ramp-fragmented",
+      "observed_metrics": {
+        "micro_step_count": 3,
+        "sample_count": 152,
+        "unique_font_sizes": [
+          12,
+          14,
+          15,
+          16,
+          24,
+          29
+        ]
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#task-card-ds-intake-1 > div:nth-of-type(1) > span:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 840,
+          "to": 1140
+        },
+        {
+          "from": 1290,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        840,
+        1140,
+        1290
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.8,
+      "container_selector": "div > div > main > section > div:nth-of-type(1)",
+      "critique": "This heading wraps into a narrower measure than its own container requires, leaving usable horizontal space inside the heading block.",
+      "kind": "heading-block-underfilled",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 515,
+          "height": 158,
+          "right": 620.98,
+          "width": 587.98,
+          "x": 33,
+          "y": 357
+        },
+        "container_width": 587.98,
+        "heading_bounds": {
+          "bottom": 515,
+          "height": 56.44,
+          "right": 385,
+          "width": 352,
+          "x": 33,
+          "y": 458.56
+        },
+        "heading_line_bounds": {
+          "bottom": 519.78,
+          "height": 67.22,
+          "right": 356.92,
+          "width": 323.92,
+          "x": 33,
+          "y": 452.56
+        },
+        "line_count": 2,
+        "max_line_width": 323.92,
+        "max_line_width_ratio": 0.551,
+        "unused_regions": [
+          {
+            "bottom": 519.78,
+            "height": 67.22,
+            "right": 620.98,
+            "width": 264.06,
+            "x": 356.92,
+            "y": 452.56
+          }
+        ]
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+      "severity": "low",
+      "source": "live",
+      "surface_selector": "main > section > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+      "viewport_intervals": [
+        {
+          "from": 990,
+          "to": 1440
+        }
+      ],
+      "viewport_widths": [
+        990,
+        1140,
+        1290,
+        1440
+      ]
+    }
+  ],
+  "advisory_count": 4,
+  "bundle_version": 2,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+  "scenario_ids": [],
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "visual_balance",
+        "focus_selectors": [
+          "#task-card-ds-intake-1 > div:nth-of-type(1) > span:nth-of-type(1)",
+          "div > div > main > section > div:nth-of-type(1)"
+        ],
+        "metric_targets": [
+          "Collapse the opening type ramp from [12, 14, 15, 16, 24, 29] into fewer, cleaner steps.",
+          "Raise heading fill from 0.55 to at least 0.45 and reclaim the 264px unused band."
+        ],
+        "repair_moves": [
+          "Collapse 13px and 14px micro-steps into one body-support size and keep larger jumps for titles.",
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
+        "triggers": [
+          "advisory:typography-ramp-fragmented",
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 3.53
+      },
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#lane-design > header",
+          "#task-card-ds-intake-1 > div:nth-of-type(1) > span:nth-of-type(1)"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [6, 7, 10, 14] with a cleaner 4px-derived scale.",
+          "Collapse the opening type ramp from [12, 14, 15, 16, 24, 29] into fewer, cleaner steps."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Collapse 13px and 14px micro-steps into one body-support size and keep larger jumps for titles.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:spacing-scale-fragmented",
+          "advisory:typography-ramp-fragmented"
+        ],
+        "weight": 3.49
+      },
+      {
+        "dimension": "hero_utilization",
+        "focus_selectors": [
+          "div > div > main > section > div:nth-of-type(1)"
+        ],
+        "metric_targets": [
+          "Raise heading fill from 0.55 to at least 0.45 and reclaim the 264px unused band."
+        ],
+        "repair_moves": [
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Broaden the opening copy or add a short support line when the heading leaves a large unused region.",
+          "Keep hero copy and media balanced rather than leaving one side hollow."
+        ],
+        "triggers": [
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 1.8
+      },
+      {
+        "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.83 down to 0.75 or less at width 390px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      }
+    ]
+  },
+  "target_count": 0
+}

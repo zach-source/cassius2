@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utility-Class Kanban</title>
+    <style>
+      :root { --paper: #f5efe7; --ink: #1b1815; --muted: #6c635a; --line: rgba(27,24,21,0.1); --sea: #1f6f78; --amber: #b86c41; --moss: #44654d; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f7f2ec 0%, #ece3d9 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      .mx-auto { margin-left: auto; margin-right: auto; } .grid { display: grid; } .flex { display: flex; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-5 { gap: 20px; } .min-0 { min-width: 0; }
+      .rounded-xl { border-radius: 24px; } .rounded-2xl { border-radius: 30px; } .shadow-xl { box-shadow: 0 22px 52px rgba(27,24,21,0.1); }
+      .surface { border: 1px solid var(--line); background: rgba(255,250,244,0.84); backdrop-filter: blur(12px); }
+      .shell { width: min(1320px, calc(100vw - 28px)); padding: 20px 0 32px; }
+      .hero { grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.68fr); padding: 22px; align-items: start; }
+      .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+      h1, h2, h3 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; line-height: 0.98; letter-spacing: -0.03em; }
+      h1 { font-size: clamp(2rem, 4vw, 3.7rem); max-width: 19ch; }
+      .lede { margin: 12px 0 0; max-width: 58ch; line-height: 1.45; color: var(--muted); }
+      .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+      .summary-card { padding: 16px; }
+      .summary-card strong { display: block; font-size: 2rem; font-family: "Iowan Old Style", Georgia, serif; }
+      .board { padding: 18px; display: grid; gap: 14px; }
+      .toolbar { justify-content: space-between; align-items: end; flex-wrap: wrap; }
+      .toolbar-copy { display: grid; gap: 6px; align-content: start; }
+      .toolbar-actions, .filters { display: flex; flex-wrap: wrap; gap: 12px; }
+      button, input { font: inherit; }
+      button, input { min-height: 44px; border-radius: 999px; }
+      button { border: none; padding: 0 16px; }
+      .primary { background: linear-gradient(135deg, var(--sea), #22586a); color: white; }
+      .ghost { background: rgba(255,255,255,0.74); color: var(--ink); border: 1px solid rgba(27,24,21,0.1); }
+      input { border: 1px solid rgba(27,24,21,0.14); padding: 0 16px; min-width: 220px; background: rgba(255,255,255,0.92); }
+      .lane-strip { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 14px; }
+      .u-lane { padding: 14px; display: grid; gap: 10px; }
+      .u-card { padding: 14px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(241,232,221,0.96)); border: 1px solid rgba(27,24,21,0.08); }
+      .u-card-title { font-size: 1.12rem; }
+      .tone-sea { color: var(--sea); } .tone-amber { color: var(--amber); } .tone-moss { color: var(--moss); }
+      @media (max-width: 960px) { .hero, .lane-strip { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main class="shell mx-auto grid gap-5" id="utility-root">
+      <section class="hero grid gap-4 rounded-2xl shadow-xl surface">
+        <div class="min-0">
+          <p class="eyebrow">Utility board</p>
+          <h1 id="utility-title">A utility-class kanban that still needs semantic layout checks.</h1>
+          <p class="lede">This example intentionally uses utility-style CSS to make source blame and layout diagnostics work harder.</p>
+        </div>
+        <div class="summary grid gap-3 min-0">
+          <article class="summary-card rounded-xl surface"><p class="eyebrow">Ready</p><strong>12</strong><span>Tasks visible now</span></article>
+          <article class="summary-card rounded-xl surface"><p class="eyebrow">Blocked</p><strong>3</strong><span>Waiting on approvals</span></article>
+          <article class="summary-card rounded-xl surface"><p class="eyebrow">Owners</p><strong>4</strong><span>Cross-functional leads</span></article>
+          <article class="summary-card rounded-xl surface"><p class="eyebrow">Shipping</p><strong>2</strong><span>Release-bound work</span></article>
+        </div>
+      </section>
+      <section class="board rounded-2xl shadow-xl surface">
+        <div class="toolbar flex gap-4" id="utility-toolbar">
+          <div class="toolbar-copy"><p class="eyebrow">Board controls</p><h2>Responsive utility board</h2></div>
+          <div class="toolbar-actions"><button class="ghost" type="button">Compact</button><button class="primary" type="button">New task</button></div>
+        </div>
+        <div class="filters" id="utility-filters"><input id="utility-search" type="search" value="release" /><button class="ghost" type="button">All owners</button></div>
+        <div class="lane-strip">
+          <section class="u-lane rounded-xl surface"><p class="eyebrow tone-sea">Design</p><div class="u-card"><h3 class="u-card-title">Hero revisions</h3><p>Rebuild the launch hero for mobile proof.</p></div><div class="u-card"><h3 class="u-card-title">Card audit</h3><p>Check spacing tokens across board cards.</p></div></section>
+          <section class="u-lane rounded-xl surface"><p class="eyebrow tone-amber">Build</p><div class="u-card"><h3 class="u-card-title">Scenario traces</h3><p>Expose richer repair bundles for filters.</p></div><div class="u-card"><h3 class="u-card-title">Queue sync</h3><p>Stabilize live state after action replay.</p></div></section>
+          <section class="u-lane rounded-xl surface"><p class="eyebrow tone-moss">Validate</p><div class="u-card"><h3 class="u-card-title">Keyboard order</h3><p>Confirm modal focus loops stay deterministic.</p></div><div class="u-card"><h3 class="u-card-title">Image caps</h3><p>Guard against over-scaled preview art.</p></div></section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

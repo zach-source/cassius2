@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marketing Hero Stress Test</title>
+    <style>
+      :root {
+        --paper: #fbf7f0;
+        --ink: #1f1b18;
+        --muted: #6d655c;
+        --sea: #1d6778;
+        --sun: #d76b3f;
+        --line: rgba(31, 27, 24, 0.1);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(circle at top left, rgba(215, 107, 63, 0.18), transparent 28%),
+          radial-gradient(circle at 86% 10%, rgba(29, 103, 120, 0.16), transparent 30%),
+          linear-gradient(180deg, #fcf8f3 0%, #f1e8dd 100%);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+      }
+      .page { width: min(1240px, calc(100vw - 28px)); margin: 0 auto; padding: 22px 0 36px; display: grid; gap: 20px; }
+      .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.92fr); gap: 18px; }
+      .card {
+        border: 1px solid var(--line);
+        background: rgba(255, 251, 245, 0.84);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 22px 52px rgba(31, 27, 24, 0.1);
+      }
+      .copy { border-radius: 30px; padding: 26px 28px; display: grid; gap: 12px; align-content: start; }
+      .visual { border-radius: 30px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+      .eyebrow, .meta { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin: 0; }
+      h1 {
+        margin: 0;
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: clamp(2.4rem, 5vw, 4.4rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        max-width: 11ch;
+      }
+      .lede { margin: 0; max-width: 56ch; color: var(--muted); line-height: 1.5; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .primary, .ghost {
+        min-width: 44px; min-height: 44px; padding: 12px 18px; border-radius: 999px; font: inherit; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .primary { background: linear-gradient(135deg, var(--sea), #22536a); color: white; border: none; }
+      .ghost { background: rgba(255,255,255,0.74); color: var(--ink); border: 1px solid rgba(31,27,24,0.12); }
+      .visual img { width: 100%; border-radius: 22px; display: block; border: 1px solid rgba(31,27,24,0.08); }
+      .quote { margin: 0; padding: 16px 18px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(240,232,222,0.96)); color: var(--muted); line-height: 1.45; }
+      .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .stat { border-radius: 22px; padding: 18px; }
+      .stat strong { display: block; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+      @media (max-width: 860px) {
+        .hero { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page" id="hero-root">
+      <section class="hero">
+        <section class="copy card">
+          <p class="eyebrow">Launch narrative system</p>
+          <h1 id="hero-title">Messaging system for an AI launch week.</h1>
+          <p class="lede" id="hero-lede">
+            Stress-test the opening band with editorial typography, a long explanatory deck, and a framed visual that should stay loaded and correctly scaled across breakpoints.
+          </p>
+          <div class="actions">
+            <button class="primary" id="hero-cta" type="button">Start planning</button>
+            <a class="ghost" href="#proof-grid">See rollout proof</a>
+          </div>
+        </section>
+        <section class="visual card">
+          <p class="meta">Campaign simulation</p>
+          <img
+            id="hero-image"
+            alt="Launch storyboard preview"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420'%3E%3Crect width='640' height='420' rx='36' fill='%231d6778'/%3E%3Crect x='34' y='36' width='572' height='348' rx='26' fill='%23fffaf3'/%3E%3Crect x='72' y='90' width='210' height='22' rx='11' fill='%23d76b3f'/%3E%3Crect x='72' y='132' width='420' height='18' rx='9' fill='%23d8eaf0'/%3E%3Crect x='72' y='164' width='364' height='18' rx='9' fill='%23d8eaf0'/%3E%3Crect x='72' y='214' width='496' height='124' rx='24' fill='%23f0e7db'/%3E%3Ccircle cx='152' cy='276' r='44' fill='%231d6778' opacity='0.16'/%3E%3Crect x='232' y='238' width='286' height='16' rx='8' fill='%23c9c0b6'/%3E%3Crect x='232' y='270' width='238' height='16' rx='8' fill='%23c9c0b6'/%3E%3Crect x='232' y='302' width='196' height='16' rx='8' fill='%23c9c0b6'/%3E%3C/svg%3E"
+          />
+          <p class="quote">“The hero should feel cinematic without losing the practical call to action.”</p>
+        </section>
+      </section>
+      <section class="stats" id="proof-grid">
+        <article class="stat card"><p class="meta">Visible CTAs</p><strong>2</strong><span>Primary and secondary actions stay above the fold.</span></article>
+        <article class="stat card"><p class="meta">Key proof points</p><strong>3</strong><span>Copy and proof cards are intentionally uneven to exercise layout balance.</span></article>
+        <article class="stat card"><p class="meta">Image scale</p><strong>1x</strong><span>The storyboard preview uses a real image element for media checks.</span></article>
+      </section>
+    </main>
+  </body>
+</html>

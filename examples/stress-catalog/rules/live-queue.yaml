@@ -1,0 +1,30 @@
+version: 3
+scenarios:
+  - id: wait-sync
+    steps:
+      - kind: wait-for
+        timeout_ms: 700
+rules:
+  - id: queue-title-visible
+    description: The live queue title should stay visible on first load.
+    query:
+      css: "#queue-title"
+    expect:
+      - kind: in-viewport
+  - id: queue-sync-state
+    description: After the live wait the queue root should report a synchronized state.
+    scenario: wait-sync
+    query:
+      css: "#queue-root"
+    expect:
+      - kind: attr-equals
+        name: data-live-state
+        value: synchronized
+  - id: queue-live-count
+    description: After synchronization at least two rows should be marked live.
+    scenario: wait-sync
+    query:
+      css: ".queue-row.is-live"
+    expect:
+      - kind: count
+        at_least: 2

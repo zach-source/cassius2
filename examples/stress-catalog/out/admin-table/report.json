@@ -1,0 +1,290 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/admin-table/artifacts/viewport-1100-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          4,
+          14,
+          16,
+          18,
+          30
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          30
+        ],
+        "sample_count": 264
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/admin-table/artifacts/viewport-1100-initial-advisory-snapshot.png",
+      "severity": "low",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 1100,
+          "to": 1100
+        }
+      ],
+      "viewport_widths": [
+        1100
+      ]
+    }
+  ],
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/admin-table",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The primary incident search field should stay visible in the toolbar.",
+      "ok": true,
+      "rule_id": "admin-search-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "live",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "Toolbar controls should follow the browser tab order.",
+      "ok": true,
+      "rule_id": "admin-toolbar-focus",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The incident table shell should remain visible without page overflow.",
+      "ok": true,
+      "rule_id": "incident-table-visible",
+      "scenario_id": "initial"
+    },
+    {
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "intent": "The admin table should expose six visible columns.",
+      "ok": true,
+      "rule_id": "incident-column-count",
+      "scenario_id": "initial"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/admin-table.yaml",
+  "viewport_runs": [
+    {
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/admin-table/artifacts/viewport-1100-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  4,
+                  14,
+                  16,
+                  18,
+                  30
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  30
+                ],
+                "sample_count": 264
+              },
+              "severity": "low",
+              "surface_selector": "#document > html:nth-of-type(2) > body > main"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The primary incident search field should stay visible in the toolbar.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n42"
+              ],
+              "matched_selectors": [
+                "#incident-search"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#incident-search"
+              },
+              "rule_id": "admin-search-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "Toolbar controls should follow the browser tab order.",
+              "evaluation_mode": "live",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n33",
+                "d0:n42",
+                "d0:n47",
+                "d0:n56"
+              ],
+              "matched_selectors": [
+                "#export-report",
+                "#incident-search",
+                "#queue-filter",
+                "#status-filter"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": ".focus-item"
+                  },
+                  "scope": {
+                    "css": "#ops-toolbar"
+                  }
+                }
+              },
+              "rule_id": "admin-toolbar-focus",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The incident table shell should remain visible without page overflow.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n66"
+              ],
+              "matched_selectors": [
+                "#incident-table-shell"
+              ],
+              "ok": true,
+              "query": {
+                "css": "#incident-table-shell"
+              },
+              "rule_id": "incident-table-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_query": null,
+              "description": "The admin table should expose six visible columns.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n73",
+                "d0:n75",
+                "d0:n77",
+                "d0:n79",
+                "d0:n81",
+                "d0:n83"
+              ],
+              "matched_selectors": [
+                "#incident-table > thead > tr > th:nth-of-type(1)",
+                "#incident-table > thead > tr > th:nth-of-type(2)",
+                "#incident-table > thead > tr > th:nth-of-type(3)",
+                "#incident-table > thead > tr > th:nth-of-type(4)",
+                "#incident-table > thead > tr > th:nth-of-type(5)",
+                "#incident-table > thead > tr > th:nth-of-type(6)"
+              ],
+              "ok": true,
+              "query": {
+                "within": {
+                  "query": {
+                    "css": "th"
+                  },
+                  "scope": {
+                    "css": "#incident-table"
+                  }
+                }
+              },
+              "rule_id": "incident-column-count",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            },
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Dense Admin Table",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/admin-table.html"
+        }
+      ],
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 860,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1100
+      }
+    }
+  ]
+}
