@@ -17,6 +17,32 @@ _LIVE_VISUAL_ADVISORY_JS = r"""
   };
   walk(document);
 
+  const bridgeHints = (() => {
+    try {
+      const bridge = globalThis.window && globalThis.window.__cassius;
+      if (!bridge || typeof bridge.getHints !== "function") {
+        return {};
+      }
+      const hints = bridge.getHints();
+      return hints && typeof hints === "object" && !Array.isArray(hints) ? hints : {};
+    } catch {
+      return {};
+    }
+  })();
+
+  const hintedSelector = (key) => {
+    const selector = bridgeHints[key];
+    if (typeof selector !== "string" || selector.trim().length === 0) {
+      return null;
+    }
+    try {
+      const match = document.querySelector(selector);
+      return match && isVisible(match) ? match : null;
+    } catch {
+      return null;
+    }
+  };
+
   const rectJson = (rect) => ({
     x: Number(rect.x.toFixed(2)),
     y: Number(rect.y.toFixed(2)),
@@ -263,7 +289,7 @@ _LIVE_VISUAL_ADVISORY_JS = r"""
     return lrect.top - rrect.top || rrect.width - lrect.width || rrect.height - lrect.height;
   });
 
-  const band = firstBandCandidates[0];
+  const band = hintedSelector("hero") || firstBandCandidates[0];
   const advisories = [];
   if (band) {
     const bandRect = band.getBoundingClientRect();

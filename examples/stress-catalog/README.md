@@ -101,3 +101,37 @@ The scorecard combines:
 - current UI quality across the showcase SPAs and stress catalog
 - baseline coverage from the bad-vs-corrected harness
 - a composite score that tells you whether `cassius2` is both shaping stronger UIs and catching the intended regressions
+
+## Run The Calibration Harness
+
+The catalog also carries a trust-first calibration corpus under `calibration/`. Unlike the scorecard, calibration is not about whether an example looks better overall. It is about whether a specific signal fires when it should and stays quiet when it should not.
+
+Run:
+
+```bash
+.venv/bin/python -m cassius2.cli.main calibrate \
+  --manifest examples/stress-catalog/calibration/manifest.yaml \
+  --out examples/stress-catalog/calibration/out
+```
+
+Outputs are written under `examples/stress-catalog/calibration/out/`:
+
+- `calibration.json`
+- `calibration.md`
+- `case-results.json`
+
+Signal keys use a unified format:
+
+- advisories: `advisory:<kind>`
+- blocking failures: `blocking:<expectation_kind>:<failure_code>`
+
+Before merging calibration changes, run the separate governance check:
+
+```bash
+.venv/bin/python examples/stress-catalog/scripts/verify_calibration_governance.py
+```
+
+The calibration corpus also includes first-party instrumentation examples:
+
+- a bridge-backed page using `window.__cassius.getState()` and `getHints()`
+- a fallback page with no bridge, so heuristic behavior is still covered

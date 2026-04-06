@@ -248,6 +248,60 @@ def test_media_expectations_parse_with_snapshot_and_live_modes() -> None:
     assert [rule.evaluation_mode for rule in ruleset.rules] == ["snapshot", "snapshot", "live", "live"]
 
 
+def test_app_state_equals_parses_as_snapshot_expectation() -> None:
+    ruleset = parse_ruleset(
+        {
+            "version": 3,
+            "rules": [
+                {
+                    "id": "selected-state",
+                    "description": "Bridge state should expose the selected item.",
+                    "query": {"css": "#board-shell"},
+                    "expect": [{"kind": "app-state-equals", "path": "selected.id", "value": "card-2"}],
+                }
+            ],
+        }
+    )
+
+    expectation = ruleset.rules[0].expectations[0]
+    assert ruleset.rules[0].evaluation_mode == "snapshot"
+    assert expectation.kind == "app-state-equals"
+    assert expectation.path == "selected.id"
+    assert expectation.value == "card-2"
+
+
+def test_app_state_equals_requires_path_and_value() -> None:
+    with pytest.raises(ValueError, match="requires non-empty string `path`"):
+        parse_ruleset(
+            {
+                "version": 3,
+                "rules": [
+                    {
+                        "id": "bad-state",
+                        "description": "Missing path should fail.",
+                        "query": {"css": "#board-shell"},
+                        "expect": [{"kind": "app-state-equals", "value": "card-2"}],
+                    }
+                ],
+            }
+        )
+
+    with pytest.raises(ValueError, match="requires `value`"):
+        parse_ruleset(
+            {
+                "version": 3,
+                "rules": [
+                    {
+                        "id": "bad-state",
+                        "description": "Missing value should fail.",
+                        "query": {"css": "#board-shell"},
+                        "expect": [{"kind": "app-state-equals", "path": "selected.id"}],
+                    }
+                ],
+            }
+        )
+
+
 def test_v3_component_scoped_rules_parse() -> None:
     ruleset = parse_ruleset(
         {

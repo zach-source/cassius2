@@ -36,6 +36,7 @@ def write_raw_fixture(
         "html": artifacts.html,
         "raw_snapshot": _stabilize_raw_snapshot(artifacts.raw_snapshot),
         "raw_ax_tree": _stabilize_raw_ax_tree(artifacts.raw_ax_tree),
+        "raw_instrumentation": artifacts.raw_instrumentation,
     }
     destination = raw_fixture_path(name)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -70,6 +71,7 @@ def load_raw_fixture(name: str) -> CaptureArtifacts:
         viewport=viewport,
         raw_snapshot=payload["raw_snapshot"],
         raw_ax_tree=payload.get("raw_ax_tree"),
+        raw_instrumentation=payload.get("raw_instrumentation"),
     )
 
 

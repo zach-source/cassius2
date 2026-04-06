@@ -24,6 +24,11 @@ _LIVE_STYLE_KEYS = (
     "white-space",
     "object-fit",
     "object-position",
+    "box-shadow",
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
     "aspect-ratio",
     "pointer-events",
 )
@@ -36,6 +41,7 @@ async def evaluate_live_rule(page: Any, snapshot: PageSnapshot, rule: Rule) -> R
     checker = PropertyChecker(snapshot)
     failures: list[PropertyFailure] = []
     component_query = query_to_dict(rule.component) if rule.component is not None else None
+    root_query = query_to_dict(rule.root_query) if rule.root_query is not None else None
     components = checker.select(rule.component) if rule.component is not None else []
     live_components = await query_elements(page, rule.component) if rule.component is not None else []
     matched: list[Any] = []
@@ -63,8 +69,13 @@ async def evaluate_live_rule(page: Any, snapshot: PageSnapshot, rule: Rule) -> R
             scenario_id=rule.scenario,
             evaluation_mode=rule.evaluation_mode,
             description=rule.description,
+            origin=rule.origin,
+            component_id=rule.component_id,
+            contract_path=rule.contract_path,
+            host_id=rule.host_id,
             query=query_to_dict(rule.query),
             component_query=component_query,
+            root_query=root_query,
             matched_component_node_ids=(),
             matched_component_selectors=(),
             matched_node_ids=(),
@@ -98,8 +109,13 @@ async def evaluate_live_rule(page: Any, snapshot: PageSnapshot, rule: Rule) -> R
             scenario_id=rule.scenario,
             evaluation_mode=rule.evaluation_mode,
             description=rule.description,
+            origin=rule.origin,
+            component_id=rule.component_id,
+            contract_path=rule.contract_path,
+            host_id=rule.host_id,
             query=query_to_dict(rule.query),
             component_query=component_query,
+            root_query=root_query,
             matched_component_node_ids=tuple(node.id for node in components),
             matched_component_selectors=tuple(match.css_path for match in live_components if match.css_path),
             matched_node_ids=(),
@@ -186,8 +202,13 @@ async def evaluate_live_rule(page: Any, snapshot: PageSnapshot, rule: Rule) -> R
         scenario_id=rule.scenario,
         evaluation_mode=rule.evaluation_mode,
         description=rule.description,
+        origin=rule.origin,
+        component_id=rule.component_id,
+        contract_path=rule.contract_path,
+        host_id=rule.host_id,
         query=query_to_dict(rule.query),
         component_query=component_query,
+        root_query=root_query,
         matched_component_node_ids=tuple(node.id for node in components),
         matched_component_selectors=tuple(match.css_path for match in live_components if match.css_path),
         matched_node_ids=tuple(node.id for node in matched),

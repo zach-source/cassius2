@@ -5,109 +5,20 @@
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/artifacts/viewport-1080-initial-advisory-snapshot.png"
       ],
       "confidence": 0.79,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
-      "kind": "headline-measure-too-narrow",
+      "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+      "kind": "chrome-overweight",
       "observed_metrics": {
-        "band_width": 1052,
-        "container_bounds": {
-          "bottom": 360.63,
-          "height": 340.63,
-          "right": 1066,
-          "width": 1052,
-          "x": 14,
-          "y": 20
-        },
-        "heading_bounds": {
-          "bottom": 234.88,
-          "height": 165.88,
-          "right": 354.52,
-          "width": 315.52,
-          "x": 39,
-          "y": 69
-        },
-        "heading_line_bounds": {
-          "bottom": 243.41,
-          "height": 183.41,
-          "right": 323.17,
-          "width": 284.17,
-          "x": 39,
-          "y": 60
-        },
-        "line_count": 4,
-        "max_line_width": 284.17,
-        "max_line_width_ratio": 0.263,
-        "unused_regions": [
-          {
-            "bottom": 243.41,
-            "height": 183.41,
-            "right": 1066,
-            "width": 742.83,
-            "x": 323.17,
-            "y": 60
-          }
-        ],
-        "viewport_width": 1080
+        "chrome_height": 471.97,
+        "surface_height": 432.0,
+        "surface_top": 471.97,
+        "surface_top_ratio": 0.524,
+        "threshold": 405.0,
+        "viewport_height": 900
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/artifacts/viewport-1080-initial-advisory-snapshot.png",
-      "severity": "low",
-      "source": "live",
-      "surface_selector": "#wc-title",
-      "viewport_intervals": [
-        {
-          "from": 1080,
-          "to": 1080
-        }
-      ],
-      "viewport_widths": [
-        1080
-      ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/artifacts/viewport-1080-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.81,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
-      "kind": "hero-band-underfilled",
-      "observed_metrics": {
-        "band_bounds": {
-          "bottom": 360.63,
-          "height": 340.63,
-          "right": 1066,
-          "width": 1052,
-          "x": 14,
-          "y": 20
-        },
-        "band_width": 1052,
-        "content_bounds": {
-          "bottom": 337.63,
-          "height": 294.63,
-          "right": 354.52,
-          "width": 315.52,
-          "x": 39,
-          "y": 43
-        },
-        "content_node_count": 4,
-        "content_width": 315.52,
-        "content_width_ratio": 0.3,
-        "unused_regions": [
-          {
-            "bottom": 360.63,
-            "height": 340.63,
-            "right": 1066,
-            "width": 711.48,
-            "x": 354.52,
-            "y": 20
-          }
-        ],
-        "unused_right_ratio": 0.676
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/artifacts/viewport-1080-initial-advisory-snapshot.png",
-      "severity": "low",
-      "source": "live",
-      "surface_selector": "html > body > main > section:nth-of-type(1)",
+      "severity": "medium",
+      "signal_key": "advisory:chrome-overweight",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)",
       "viewport_intervals": [
         {
           "from": 1080,
@@ -127,13 +38,11 @@
       "kind": "spacing-scale-fragmented",
       "observed_metrics": {
         "distinct_spacing_values": [
-          12,
           14,
+          16,
           18,
-          20,
           22,
-          24,
-          32
+          24
         ],
         "grid_base": 4,
         "off_grid_values": [
@@ -141,10 +50,11 @@
           18,
           22
         ],
-        "sample_count": 36
+        "sample_count": 33
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/artifacts/viewport-1080-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#document > html:nth-of-type(2) > body > main",
       "viewport_intervals": [
         {
@@ -157,12 +67,74 @@
       ]
     }
   ],
-  "advisory_count": 3,
+  "advisory_count": 2,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": null,
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "visual_balance",
+        "focus_selectors": [
+          "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 67px at widths [1080] so the working surface starts above the first 45% of the viewport."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
+        "triggers": [
+          "advisory:chrome-overweight"
+        ],
+        "weight": 1.79
+      },
+      {
+        "dimension": "working_surface",
+        "focus_selectors": [
+          "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 67px at widths [1080] so the working surface starts above the first 45% of the viewport."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Remove or merge opening rows before the main surface instead of shrinking hit targets.",
+          "Compress filters, status chips, and secondary chrome until the first working block arrives earlier."
+        ],
+        "triggers": [
+          "advisory:chrome-overweight"
+        ],
+        "weight": 1.79
+      },
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#document > html:nth-of-type(2) > body > main"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [14, 18, 22] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 1.76
+      }
+    ]
+  },
   "target_count": 0
 }

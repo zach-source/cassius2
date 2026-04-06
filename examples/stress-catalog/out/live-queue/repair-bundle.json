@@ -11,10 +11,12 @@
         "line_count": 11,
         "line_width_ratio": 0.913,
         "max_line_width": 949.34,
+        "threshold_ratio": 0.72,
         "viewport_width": 1040
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/live-queue/artifacts/viewport-1040-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -29,10 +31,41 @@
   ],
   "advisory_count": 1,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/live-queue",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/live-queue.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/live-queue/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "stress",
+    "id": "live-queue",
+    "profile": "product_workboard",
+    "title": "Live Queue Board"
+  },
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.91 down to 0.75 or less at width 1040px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      }
+    ]
+  },
   "target_count": 0
 }

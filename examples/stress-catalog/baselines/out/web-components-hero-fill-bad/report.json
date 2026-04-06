@@ -4,55 +4,21 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.79,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
-      "kind": "headline-measure-too-narrow",
+      "confidence": 0.95,
+      "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+      "kind": "chrome-overweight",
       "observed_metrics": {
-        "band_width": 1052,
-        "container_bounds": {
-          "bottom": 299.34,
-          "height": 279.34,
-          "right": 1066,
-          "width": 1052,
-          "x": 14,
-          "y": 20
-        },
-        "heading_bounds": {
-          "bottom": 276.34,
-          "height": 207.34,
-          "right": 295.7,
-          "width": 256.7,
-          "x": 39,
-          "y": 69
-        },
-        "heading_line_bounds": {
-          "bottom": 284.88,
-          "height": 224.88,
-          "right": 291.41,
-          "width": 252.41,
-          "x": 39,
-          "y": 60
-        },
-        "line_count": 5,
-        "max_line_width": 252.41,
-        "max_line_width_ratio": 0.234,
-        "unused_regions": [
-          {
-            "bottom": 284.88,
-            "height": 224.88,
-            "right": 1066,
-            "width": 774.59,
-            "x": 291.41,
-            "y": 60
-          }
-        ],
-        "viewport_width": 1080
+        "chrome_height": 623.84,
+        "surface_height": 432.0,
+        "surface_top": 623.84,
+        "surface_top_ratio": 0.693,
+        "threshold": 405.0,
+        "viewport_height": 900
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
-      "severity": "low",
-      "source": "live",
-      "surface_selector": "#wc-title",
+      "severity": "medium",
+      "signal_key": "advisory:chrome-overweight",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)",
       "viewport_intervals": [
         {
           "from": 1080,
@@ -67,47 +33,20 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.81,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
-      "kind": "hero-band-underfilled",
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
       "observed_metrics": {
-        "band_bounds": {
-          "bottom": 299.34,
-          "height": 279.34,
-          "right": 1066,
-          "width": 1052,
-          "x": 14,
-          "y": 20
-        },
-        "band_width": 1052,
-        "content_bounds": {
-          "bottom": 284.88,
-          "height": 241.88,
-          "right": 291.41,
-          "width": 252.41,
-          "x": 39,
-          "y": 43
-        },
-        "content_node_count": 2,
-        "content_width": 252.41,
-        "content_width_ratio": 0.24,
-        "unused_regions": [
-          {
-            "bottom": 299.34,
-            "height": 279.34,
-            "right": 1066,
-            "width": 774.59,
-            "x": 291.41,
-            "y": 20
-          }
-        ],
-        "unused_right_ratio": 0.736
+        "line_count": 38,
+        "line_width_ratio": 0.738,
+        "max_line_width": 796.75,
+        "threshold_ratio": 0.72,
+        "viewport_width": 1080
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
       "severity": "low",
-      "source": "live",
-      "surface_selector": "html > body > main > section:nth-of-type(1)",
+      "signal_key": "advisory:reading-measure-too-wide",
+      "surface_selector": "#document",
       "viewport_intervals": [
         {
           "from": 1080,
@@ -127,13 +66,11 @@
       "kind": "spacing-scale-fragmented",
       "observed_metrics": {
         "distinct_spacing_values": [
-          12,
           14,
+          16,
           18,
-          20,
           22,
-          24,
-          32
+          24
         ],
         "grid_base": 4,
         "off_grid_values": [
@@ -141,10 +78,11 @@
           18,
           22
         ],
-        "sample_count": 44
+        "sample_count": 25
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#document > html:nth-of-type(2) > body > main",
       "viewport_intervals": [
         {
@@ -157,52 +95,112 @@
       ]
     }
   ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad",
   "repair_targets": [],
   "report_version": 4,
   "rules": [
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The design-system lab title should stay visible on first load.",
       "ok": true,
+      "origin": "page",
       "rule_id": "wc-title-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-bad.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The page should render two metric-card hosts for shadow rendering.",
       "ok": true,
+      "origin": "page",
       "rule_id": "metric-host-count",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-bad.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The page should render two pipeline-lane hosts for slotted task rendering.",
       "ok": true,
+      "origin": "page",
       "rule_id": "pipeline-host-count",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-bad.html"
     }
   ],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/run-manifest.json",
+  "score_entry": null,
   "viewport_runs": [
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
           "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
+              "confidence": 0.95,
+              "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+              "kind": "chrome-overweight",
+              "observed_metrics": {
+                "chrome_height": 623.84,
+                "surface_height": 432.0,
+                "surface_top": 623.84,
+                "surface_top_ratio": 0.693,
+                "threshold": 405.0,
+                "viewport_height": 900
+              },
+              "severity": "medium",
+              "surface_selector": "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+              "kind": "reading-measure-too-wide",
+              "observed_metrics": {
+                "line_count": 38,
+                "line_width_ratio": 0.738,
+                "max_line_width": 796.75,
+                "threshold_ratio": 0.72,
+                "viewport_width": 1080
+              },
+              "severity": "low",
+              "surface_selector": "#document"
+            },
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
               "confidence": 0.76,
@@ -210,13 +208,11 @@
               "kind": "spacing-scale-fragmented",
               "observed_metrics": {
                 "distinct_spacing_values": [
-                  12,
                   14,
+                  16,
                   18,
-                  20,
                   22,
-                  24,
-                  32
+                  24
                 ],
                 "grid_base": 4,
                 "off_grid_values": [
@@ -224,174 +220,103 @@
                   18,
                   22
                 ],
-                "sample_count": 44
+                "sample_count": 25
               },
               "severity": "low",
               "surface_selector": "#document > html:nth-of-type(2) > body > main"
-            },
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
-              "confidence": 0.81,
-              "container_selector": "html > body > main > section:nth-of-type(1)",
-              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
-              "kind": "hero-band-underfilled",
-              "observed_metrics": {
-                "band_bounds": {
-                  "bottom": 299.34,
-                  "height": 279.34,
-                  "right": 1066,
-                  "width": 1052,
-                  "x": 14,
-                  "y": 20
-                },
-                "band_width": 1052,
-                "content_bounds": {
-                  "bottom": 284.88,
-                  "height": 241.88,
-                  "right": 291.41,
-                  "width": 252.41,
-                  "x": 39,
-                  "y": 43
-                },
-                "content_node_count": 2,
-                "content_width": 252.41,
-                "content_width_ratio": 0.24,
-                "unused_regions": [
-                  {
-                    "bottom": 299.34,
-                    "height": 279.34,
-                    "right": 1066,
-                    "width": 774.59,
-                    "x": 291.41,
-                    "y": 20
-                  }
-                ],
-                "unused_right_ratio": 0.736
-              },
-              "severity": "low",
-              "source": "live",
-              "surface_selector": "html > body > main > section:nth-of-type(1)"
-            },
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/artifacts/viewport-1080-initial-advisory-snapshot.png",
-              "confidence": 0.79,
-              "container_selector": "html > body > main > section:nth-of-type(1)",
-              "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
-              "kind": "headline-measure-too-narrow",
-              "observed_metrics": {
-                "band_width": 1052,
-                "container_bounds": {
-                  "bottom": 299.34,
-                  "height": 279.34,
-                  "right": 1066,
-                  "width": 1052,
-                  "x": 14,
-                  "y": 20
-                },
-                "heading_bounds": {
-                  "bottom": 276.34,
-                  "height": 207.34,
-                  "right": 295.7,
-                  "width": 256.7,
-                  "x": 39,
-                  "y": 69
-                },
-                "heading_line_bounds": {
-                  "bottom": 284.88,
-                  "height": 224.88,
-                  "right": 291.41,
-                  "width": 252.41,
-                  "x": 39,
-                  "y": 60
-                },
-                "line_count": 5,
-                "max_line_width": 252.41,
-                "max_line_width_ratio": 0.234,
-                "unused_regions": [
-                  {
-                    "bottom": 284.88,
-                    "height": 224.88,
-                    "right": 1066,
-                    "width": 774.59,
-                    "x": 291.41,
-                    "y": 60
-                  }
-                ],
-                "viewport_width": 1080
-              },
-              "severity": "low",
-              "source": "live",
-              "surface_selector": "#wc-title"
             }
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The design-system lab title should stay visible on first load.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
-                "d0:n25"
+                "d0:n29"
               ],
               "matched_selectors": [
                 "#wc-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#wc-title"
               },
+              "root_query": null,
               "rule_id": "wc-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The page should render two metric-card hosts for shadow rendering.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
-                "d0:n31",
-                "d0:n60"
+                "d0:n60",
+                "d0:n89"
               ],
               "matched_selectors": [
                 "#metric-health",
                 "#metric-coverage"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "metric-card"
               },
+              "root_query": null,
               "rule_id": "metric-host-count",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The page should render two pipeline-lane hosts for slotted task rendering.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
-                "d0:n89",
-                "d0:n116"
+                "d0:n118",
+                "d0:n145"
               ],
               "matched_selectors": [
                 "#lane-proof",
                 "#lane-release"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "pipeline-lane"
               },
+              "root_query": null,
               "rule_id": "pipeline-host-count",
               "scenario_id": "initial"
             }
@@ -423,6 +348,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-bad.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-bad.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,

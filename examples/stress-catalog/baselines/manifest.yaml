@@ -53,22 +53,14 @@
       .hero-note { margin: 0; max-width: 56ch; line-height: 1.45; color: var(--muted); }
       h1 { max-width: 18ch; }
     replacements:
-      - old: |-
-          <section class="hero">
-                  <p class="eyebrow">Shadow DOM lab</p>
-                  <h1 id="wc-title">Slot-driven design-system hosts with shadow shells.</h1>
-                </section>
-        new: |-
-          <section class="hero">
-                  <div class="hero-copy">
-                    <p class="eyebrow">Shadow DOM lab</p>
-                    <h1 id="wc-title">Slot-driven design-system hosts with shadow shells.</h1>
-                    <p class="hero-note">The opening band should use enough horizontal space to explain why these hosts, slots, and shadow boundaries matter for UI verification.</p>
-                  </div>
-                </section>
+      - old: '<p>Use the opening band to explain how slot content, light-DOM mirrors, and shadow hosts all stay legible when an agent reshapes the page.</p>'
+        new: '<p>Use the opening band to explain how slot content, light-DOM mirrors, and shadow hosts all stay legible when an agent reshapes the page.</p><p class="hero-note">The opening band should use enough horizontal space to explain why these hosts, slots, and shadow boundaries matter for UI verification.</p>'
   bad:
     css_append: |
-      h1 { max-width: 10ch; }
+      .hero-grid { grid-template-columns: minmax(0, 0.28fr) minmax(0, 1.72fr); }
+      .hero-copy { max-width: 18ch; }
+      .hero-copy p { max-width: 24ch; }
+      h1 { max-width: 7ch; }
   expect_score_drop: true
   expected_signals:
     - hero-band-underfilled
@@ -116,9 +108,9 @@
         new: '<ul class="buy-meta"><li>Ships with brass foot and spare shell plate.</li><li>Assembly tool included.</li></ul><button id="buy-now" type="button">Add to cart</button>'
   bad:
     css_append: |
-      h1 { max-width: 10ch; }
-      .buy-box { gap: 28px; padding: 28px 20px 36px; }
-      .buy-spacer { height: 72px; }
+      h1 { max-width: 8ch; }
+      .buy-box { gap: 40px; padding: 34px 24px 44px; }
+      .buy-spacer { height: 120px; }
     replacements:
       - old: '<p id="buy-status" data-variant-label="day-shell">Variant: Day shell</p>'
         new: '<div class="buy-spacer" aria-hidden="true"></div><p id="buy-status" data-variant-label="day-shell">Variant: Day shell</p>'

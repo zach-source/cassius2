@@ -99,6 +99,7 @@ rules:
     assert report["report_version"] == 4
     assert report["viewport_runs"][0]["scenario_runs"][0]["scenario_id"] == "open-dialog"
     assert report["viewport_runs"][0]["scenario_runs"][0]["scenario_traces"]["live"]["completed"] is True
+    assert report["viewport_runs"][0]["scenario_runs"][0]["instrumentation"]["state_available"] is False
     assert report["rules"][0]["scenario_id"] == "open-dialog"
     assert "advisories" in report
     assert bundle["bundle_version"] == 2

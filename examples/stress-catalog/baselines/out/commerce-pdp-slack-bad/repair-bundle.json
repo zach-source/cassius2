@@ -4,159 +4,55 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.86,
-      "container_selector": "#buy-box",
-      "critique": "The eyebrow label sits too far from its heading, which weakens the title stack rhythm.",
-      "kind": "heading-stack-gap-too-tight",
+      "confidence": 0.8,
+      "container_selector": "body > main > section:nth-of-type(1) > div > div",
+      "critique": "This heading wraps into a narrower measure than its own container requires, leaving usable horizontal space inside the heading block.",
+      "kind": "heading-block-underfilled",
       "observed_metrics": {
         "container_bounds": {
-          "bottom": 1171.86,
-          "height": 639.27,
-          "right": 1246.98,
-          "width": 398.66,
-          "x": 848.33,
-          "y": 532.59
+          "bottom": 584.14,
+          "height": 521.14,
+          "right": 469,
+          "width": 432,
+          "x": 37,
+          "y": 63
         },
-        "eyebrow_bounds": {
-          "bottom": 577.59,
-          "height": 16,
-          "right": 1225.98,
-          "width": 356.66,
-          "x": 869.33,
-          "y": 561.59
-        },
-        "gap_px": 28,
+        "container_width": 432,
         "heading_bounds": {
-          "bottom": 628.86,
-          "height": 23.27,
-          "right": 1225.98,
-          "width": 356.66,
-          "x": 869.33,
-          "y": 605.59
-        }
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
-      "severity": "medium",
-      "source": "live",
-      "surface_selector": "body > main > section:nth-of-type(2) > aside > h2",
-      "viewport_intervals": [
-        {
-          "from": 1280,
-          "to": 1280
-        }
-      ],
-      "viewport_widths": [
-        1280
-      ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.79,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
-      "kind": "headline-measure-too-narrow",
-      "observed_metrics": {
-        "band_width": 1252,
-        "container_bounds": {
-          "bottom": 497.59,
-          "height": 477.59,
-          "right": 1266,
-          "width": 1252,
-          "x": 14,
-          "y": 20
-        },
-        "heading_bounds": {
-          "bottom": 416.59,
-          "height": 347.59,
-          "right": 343.25,
-          "width": 304.25,
-          "x": 39,
-          "y": 69
+          "bottom": 509.91,
+          "height": 446.91,
+          "right": 280.39,
+          "width": 243.39,
+          "x": 37,
+          "y": 63
         },
         "heading_line_bounds": {
-          "bottom": 425.94,
-          "height": 367.94,
-          "right": 324.64,
-          "width": 285.64,
-          "x": 39,
-          "y": 58
+          "bottom": 519.25,
+          "height": 467.25,
+          "right": 279.73,
+          "width": 242.73,
+          "x": 37,
+          "y": 52
         },
-        "line_count": 7,
-        "max_line_width": 285.64,
-        "max_line_width_ratio": 0.223,
+        "line_count": 9,
+        "max_line_width": 242.73,
+        "max_line_width_ratio": 0.562,
         "unused_regions": [
           {
-            "bottom": 425.94,
-            "height": 367.94,
-            "right": 1266,
-            "width": 941.36,
-            "x": 324.64,
-            "y": 58
+            "bottom": 519.25,
+            "height": 467.25,
+            "right": 469,
+            "width": 189.27,
+            "x": 279.73,
+            "y": 52
           }
-        ],
-        "viewport_width": 1280
+        ]
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:heading-block-underfilled",
       "source": "live",
       "surface_selector": "#pdp-title",
-      "viewport_intervals": [
-        {
-          "from": 1280,
-          "to": 1280
-        }
-      ],
-      "viewport_widths": [
-        1280
-      ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.81,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
-      "kind": "hero-band-underfilled",
-      "observed_metrics": {
-        "band_bounds": {
-          "bottom": 497.59,
-          "height": 477.59,
-          "right": 1266,
-          "width": 1252,
-          "x": 14,
-          "y": 20
-        },
-        "band_width": 1252,
-        "content_bounds": {
-          "bottom": 473.59,
-          "height": 430.59,
-          "right": 571.2,
-          "width": 532.2,
-          "x": 39,
-          "y": 43
-        },
-        "content_node_count": 3,
-        "content_width": 532.2,
-        "content_width_ratio": 0.425,
-        "unused_regions": [
-          {
-            "bottom": 497.59,
-            "height": 477.59,
-            "right": 1266,
-            "width": 694.8,
-            "x": 571.2,
-            "y": 20
-          }
-        ],
-        "unused_right_ratio": 0.555
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
-      "severity": "low",
-      "source": "live",
-      "surface_selector": "html > body > main > section:nth-of-type(1)",
       "viewport_intervals": [
         {
           "from": 1280,
@@ -182,20 +78,23 @@
           20,
           22,
           24,
-          28,
-          32,
-          36
+          30,
+          34,
+          44
         ],
         "grid_base": 4,
         "off_grid_values": [
           14,
           18,
-          22
+          22,
+          30,
+          34
         ],
-        "sample_count": 24
+        "sample_count": 25
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/artifacts/viewport-1280-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#pdp-root",
       "viewport_intervals": [
         {
@@ -208,12 +107,74 @@
       ]
     }
   ],
-  "advisory_count": 4,
+  "advisory_count": 2,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/commerce-pdp.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": null,
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "hero_utilization",
+        "focus_selectors": [
+          "body > main > section:nth-of-type(1) > div > div"
+        ],
+        "metric_targets": [
+          "Raise heading fill from 0.56 to at least 0.45 and reclaim the 189px unused band."
+        ],
+        "repair_moves": [
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Broaden the opening copy or add a short support line when the heading leaves a large unused region.",
+          "Keep hero copy and media balanced rather than leaving one side hollow."
+        ],
+        "triggers": [
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 1.8
+      },
+      {
+        "dimension": "visual_balance",
+        "focus_selectors": [
+          "body > main > section:nth-of-type(1) > div > div"
+        ],
+        "metric_targets": [
+          "Raise heading fill from 0.56 to at least 0.45 and reclaim the 189px unused band."
+        ],
+        "repair_moves": [
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
+        "triggers": [
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 1.8
+      },
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#pdp-root"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [14, 18, 22, 30, 34] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 1.76
+      }
+    ]
+  },
   "target_count": 0
 }

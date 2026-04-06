@@ -1,0 +1,122 @@
+- id: chart-dashboard-spacing-clean
+  title: Chart spacing stays quiet on the corrected dashboard.
+  source_page: ../pages/chart-dashboard.html
+  rules: ../rules/chart-dashboard.yaml
+  check:
+    width: 1180
+    height: 900
+  expected_absent:
+    - advisory:chart-label-gap-too-tight
+    - advisory:chart-annotation-on-mark
+
+- id: chart-dashboard-spacing-bad
+  title: Chart spacing advisories fire on the compressed dashboard.
+  source_page: ../pages/chart-dashboard.html
+  rules: ../rules/chart-dashboard.yaml
+  check:
+    width: 1180
+    height: 900
+  variant:
+    replacements:
+      - old: '<text x="36" y="176" data-cassius-chart-label="bar">Design</text><text x="112" y="176" data-cassius-chart-label="bar">QA</text><text x="190" y="176" data-cassius-chart-label="bar">Docs</text>'
+        new: '<text x="36" y="156" data-cassius-chart-label="bar">Design</text><text x="112" y="156" data-cassius-chart-label="bar">QA</text><text x="190" y="156" data-cassius-chart-label="bar">Docs</text>'
+      - old: '<text x="238" y="10" data-cassius-chart-annotation="line">+18%</text>'
+        new: '<text x="238" y="34" data-cassius-chart-annotation="line">+18%</text>'
+  expected_present:
+    - advisory:chart-label-gap-too-tight
+    - advisory:chart-annotation-on-mark
+
+- id: utility-kanban-clean
+  title: Utility kanban keeps the eyebrow-to-heading stack quiet when corrected.
+  source_page: ../pages/utility-kanban.html
+  rules: ../rules/utility-kanban.yaml
+  check:
+    width: 1290
+    height: 900
+  variant:
+    css_append: |
+      .hero h1 { margin-top: 6px; }
+      .toolbar-copy { gap: 8px; align-content: start; }
+      .toolbar-copy h2 { margin-top: 4px; }
+  expected_absent:
+    - advisory:heading-stack-gap-too-tight
+
+- id: utility-kanban-bad
+  title: Utility kanban flags the eyebrow-to-heading stack when it collapses.
+  source_page: ../pages/utility-kanban.html
+  rules: ../rules/utility-kanban.yaml
+  check:
+    width: 1290
+    height: 900
+  variant:
+    css_append: |
+      .toolbar-copy { display: grid; gap: 0px; align-content: start; }
+      .toolbar-copy h2 { margin-top: -2px; }
+  expected_present:
+    - advisory:heading-stack-gap-too-tight
+
+- id: editorial-hero-balance-clean
+  title: Editorial hero balance stays quiet on the corrected layout.
+  source_page: ../pages/editorial-story.html
+  rules: ../rules/editorial-story.yaml
+  check:
+    width: 1180
+    height: 900
+  expected_absent:
+    - advisory:hero-split-balance
+    - advisory:media-cropped-in-opening-band
+
+- id: editorial-hero-balance-bad
+  title: Editorial hero balance and media visibility fire on the narrow split.
+  source_page: ../pages/editorial-story.html
+  rules: ../rules/editorial-story.yaml
+  check:
+    width: 1180
+    height: 900
+  variant:
+    css_append: |
+      .hero { grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr); align-items: start; }
+      .hero > :not(figure) { grid-column: 1; }
+      figure { grid-column: 2; grid-row: 1 / span 4; align-content: start; margin-top: 500px; }
+      h1 { max-width: 9ch; }
+      .dek { max-width: 28ch; }
+      figure img { max-height: 460px; }
+  expected_present:
+    - advisory:hero-split-balance
+    - advisory:media-cropped-in-opening-band
+
+- id: state-bridge-clean
+  title: Explicit bridge state passes when the verifier state matches the UI.
+  source_page: pages/state-bridge-board.html
+  rules: rules/state-bridge.yaml
+  check:
+    width: 960
+    height: 820
+  expected_absent:
+    - blocking:app-state-equals:app-state-mismatch
+    - blocking:app-state-equals:app-state-unavailable
+
+- id: state-bridge-bad
+  title: Explicit bridge state fails when the verifier state disagrees with the UI.
+  source_page: pages/state-bridge-board.html
+  rules: rules/state-bridge.yaml
+  check:
+    width: 960
+    height: 820
+  variant:
+    replacements:
+      - old: 'selected: { id: "narrative-prep-framing", owner: "Ari", phaseId: "prep" }'
+        new: 'selected: { id: "pipeline-approvals-contracts", owner: "Ari", phaseId: "prep" }'
+  expected_present:
+    - blocking:app-state-equals:app-state-mismatch
+
+- id: no-bridge-fallback
+  title: Ordinary rules stay quiet when no bridge is present.
+  source_page: pages/no-bridge-board.html
+  rules: rules/no-bridge.yaml
+  check:
+    width: 960
+    height: 820
+  expected_absent:
+    - blocking:app-state-equals:app-state-unavailable
+    - advisory:working-surface-below-fold

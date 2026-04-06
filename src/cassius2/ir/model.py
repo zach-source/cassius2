@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Iterator
+from typing import Any, Iterator
 
 
 @dataclass(slots=True, frozen=True)
@@ -149,12 +149,23 @@ class PageMetadata:
     frame_id: str | None = None
 
 
+@dataclass(slots=True, frozen=True)
+class InstrumentationPayload:
+    version: int | None = None
+    state: Any = None
+    state_available: bool = False
+    hints: dict[str, str] = field(default_factory=dict)
+    hints_available: bool = False
+    errors: tuple[str, ...] = ()
+
+
 @dataclass(slots=True)
 class PageSnapshot:
     metadata: PageMetadata
     document_roots: list[LayoutNode]
     all_nodes: list[LayoutNode]
     nodes_by_backend_id: dict[int, LayoutNode]
+    instrumentation: InstrumentationPayload | None = None
 
     @property
     def root(self) -> LayoutNode | None:

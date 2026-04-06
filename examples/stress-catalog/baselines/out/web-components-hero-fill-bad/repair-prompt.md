@@ -4,6 +4,9 @@ Use the attached repair bundle to update the UI implementation while preserving 
 
 - Ruleset: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml`
 - Output dir: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad`
+- Replay manifest: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/run-manifest.json`
+- Design config: `<none>`
+- Calibration: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json`
 - Blocking repair targets: 0
 - Advisory findings: 3
 
@@ -12,12 +15,35 @@ Workflow:
 2. Inspect the reported root cause and suspect selectors before changing code.
 3. Search the repo for the blame candidates to find the rendering and layout code.
 4. Fix the UI so the intent holds at the failing widths and scenarios without regressing passing checks.
-5. Re-run `cassius2 check` and confirm the blocking targets disappear.
+5. Re-run the recorded manifest so the next result is comparable to this one.
+
+## Score Pressure
+- `visual_balance` (1.95): Use width and height more intentionally instead of leaving hollow bands.
+  Current triggers: `advisory:chrome-overweight`
+  Focus selectors: `#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)`
+  Metric targets: Reduce opening chrome by about 219px at widths [1080] so the working surface starts above the first 45% of the viewport.
+  Suggested moves: Merge top controls into denser rows before shrinking any interactive targets. ; Narrow oversized title bands or make the heading line do more horizontal work inside them. ; Prefer one intentional hero band over multiple shallow rows competing for height.
+- `working_surface` (1.95): Bring the primary working surface into the first viewport sooner.
+  Current triggers: `advisory:chrome-overweight`
+  Focus selectors: `#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)`
+  Metric targets: Reduce opening chrome by about 219px at widths [1080] so the working surface starts above the first 45% of the viewport.
+  Suggested moves: Merge top controls into denser rows before shrinking any interactive targets. ; Remove or merge opening rows before the main surface instead of shrinking hit targets. ; Compress filters, status chips, and secondary chrome until the first working block arrives earlier.
+- `reading_comfort` (1.79): Reduce overly long lines and keep reading measure more controlled.
+  Current triggers: `advisory:reading-measure-too-wide`
+  Focus selectors: `#document`
+  Metric targets: Bring the longest first-view line ratio from 0.74 down to 0.75 or less at width 1080px.
+  Suggested moves: Shorten opening ledes or constrain their max width instead of shrinking the whole layout. ; Shorten or split long first-view copy instead of reducing the whole layout scale. ; Constrain opening copy blocks so their longest lines stay closer to a readable measure.
+- `spacing_rhythm` (1.76): Collapse off-grid spacing and tighten heading/control stacks.
+  Current triggers: `advisory:spacing-scale-fragmented`
+  Focus selectors: `#document > html:nth-of-type(2) > body > main`
+  Metric targets: Replace off-grid spacing values [14, 18, 22] with a cleaner 4px-derived scale.
+  Suggested moves: Swap 6/10/14px values for 8/12/16px equivalents in the first view. ; Snap first-view gaps and paddings to a single 4px-derived scale. ; Normalize eyebrow-to-heading stacks before changing component sizes.
+
+## Green But Still Weak
+- This run has no blocking failures. Improve the page by reducing the advisory pressure above instead of changing the scoring method.
+- Start with the first score dimension listed, then re-run the same checks and confirm the advisory set shrinks.
 
 ## Advisories
-- `headline-measure-too-narrow` on `#wc-title` across widths [1080]: The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.
-  Unused space in `html > body > main > section:nth-of-type(1)`: (x=291.41, y=60, w=774.59, h=224.88)
-- `hero-band-underfilled` on `html > body > main > section:nth-of-type(1)` across widths [1080]: The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.
-  Unused space in `html > body > main > section:nth-of-type(1)`: (x=291.41, y=20, w=774.59, h=279.34)
-  Container vs content bounds: (x=14, y=20, w=1052, h=279.34) vs (x=39, y=43, w=252.41, h=241.88)
-- `spacing-scale-fragmented` on `#document > html:nth-of-type(2) > body > main` across widths [1080]: The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.
+- `chrome-overweight` on `#document > html:nth-of-type(2) > body > main > section:nth-of-type(2)` across widths [1080]: The page chrome above the likely working surface consumes a large share of the first viewport. Trust `None` (precision None, recall None, samples None).
+- `reading-measure-too-wide` on `#document` across widths [1080]: A long first-view copy block uses a wide reading measure that can reduce scanability. Trust `None` (precision None, recall None, samples None).
+- `spacing-scale-fragmented` on `#document > html:nth-of-type(2) > body > main` across widths [1080]: The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven. Trust `None` (precision None, recall None, samples None).

@@ -2,7 +2,7 @@
   "advisories": [
     {
       "artifact_paths": [
-        "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png"
       ],
       "confidence": 0.76,
       "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
@@ -24,8 +24,9 @@
         ],
         "sample_count": 49
       },
-      "representative_artifact_path": "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#document > html:nth-of-type(2) > body > main",
       "viewport_intervals": [
         {
@@ -40,15 +41,35 @@
   ],
   "advisory_count": 1,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
-  "out_dir": "examples/stress-catalog/out/web-components-lab",
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab",
   "repair_targets": [],
-  "ruleset_path": "examples/stress-catalog/rules/web-components-lab.yaml",
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "stress",
+    "id": "web-components-lab",
+    "profile": "landing",
+    "title": "Web Components Design System Lab"
+  },
   "score_pressure": {
     "top_dimensions": [
       {
         "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#document > html:nth-of-type(2) > body > main"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [14, 18, 22] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
         "triggers": [
           "advisory:spacing-scale-fragmented"
         ],

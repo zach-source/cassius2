@@ -1,0 +1,10 @@
+spacing_scale: [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64]
+typography_ramp: [12, 13, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56]
+reading_measure_max_ratio: 0.66
+min_hit_width: 44
+min_hit_height: 44
+radius_tokens: [0, 8, 12, 16, 24, 999]
+component_overrides:
+  signal-chip:
+    spacing_scale: [8, 12, 16, 20, 24]
+    typography_ramp: [12, 14, 16, 18, 20, 24, 28]

@@ -12,10 +12,12 @@
         "line_count": 28,
         "line_width_ratio": 0.779,
         "max_line_width": 303.97,
+        "threshold_ratio": 0.72,
         "viewport_width": 390
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -58,6 +60,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#hero-root",
       "viewport_intervals": [
         {
@@ -122,6 +125,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-990-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:heading-block-underfilled",
       "source": "live",
       "surface_selector": "#hero-title",
       "viewport_intervals": [
@@ -164,6 +168,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-1290-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#hero-cta",
       "viewport_intervals": [
         {
@@ -178,10 +183,97 @@
   ],
   "advisory_count": 4,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "stress",
+    "id": "marketing-hero",
+    "profile": "landing",
+    "title": "Marketing Hero Stress Test"
+  },
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#hero-root",
+          "#hero-cta"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [14, 18, 22, 26] with a cleaner 4px-derived scale.",
+          "Replace off-grid spacing values [18, 22, 25, 26] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 3.52
+      },
+      {
+        "dimension": "hero_utilization",
+        "focus_selectors": [
+          "html > body > main > section:nth-of-type(1) > section:nth-of-type(1)"
+        ],
+        "metric_targets": [
+          "Raise heading fill from 0.56 to at least 0.45 and reclaim the 205px unused band."
+        ],
+        "repair_moves": [
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Broaden the opening copy or add a short support line when the heading leaves a large unused region.",
+          "Keep hero copy and media balanced rather than leaving one side hollow."
+        ],
+        "triggers": [
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 1.8
+      },
+      {
+        "dimension": "visual_balance",
+        "focus_selectors": [
+          "html > body > main > section:nth-of-type(1) > section:nth-of-type(1)"
+        ],
+        "metric_targets": [
+          "Raise heading fill from 0.56 to at least 0.45 and reclaim the 205px unused band."
+        ],
+        "repair_moves": [
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
+        "triggers": [
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 1.8
+      },
+      {
+        "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.78 down to 0.75 or less at width 390px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      }
+    ]
+  },
   "target_count": 0
 }

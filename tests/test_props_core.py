@@ -1,7 +1,16 @@
 from __future__ import annotations
 
 from cassius2.debug.report import write_json_report
-from cassius2.ir.model import AccessibilityNode, LayoutBox, LayoutNode, NodeRef, PageMetadata, PageSnapshot, Rect
+from cassius2.ir.model import (
+    AccessibilityNode,
+    InstrumentationPayload,
+    LayoutBox,
+    LayoutNode,
+    NodeRef,
+    PageMetadata,
+    PageSnapshot,
+    Rect,
+)
 from cassius2.props import (
     CssQuery,
     PropertyChecker,
@@ -214,6 +223,121 @@ def test_v3_state_expectations_cover_attributes_text_values_and_count() -> None:
     result = checker.evaluate_ruleset(ruleset)
 
     assert result.ok
+
+
+def test_app_state_equals_uses_bridge_state_and_dot_paths() -> None:
+    root = LayoutNode(
+        ref=NodeRef(document_index=0, node_index=0, backend_node_id=1, frame_id="main"),
+        node_type=1,
+        node_name="div",
+        node_value="",
+        attributes={"id": "board-shell", "data-cassius-surface": "working"},
+        styles={"display": "block", "visibility": "visible", "opacity": "1"},
+        layout=LayoutBox(bounds=Rect(0, 0, 320, 240)),
+    )
+    snapshot = PageSnapshot(
+        metadata=PageMetadata(
+            url="https://example.test/app-state",
+            title="App State",
+            viewport_width=320,
+            viewport_height=240,
+            device_scale_factor=1.0,
+        ),
+        document_roots=[root],
+        all_nodes=[root],
+        nodes_by_backend_id={1: root},
+        instrumentation=InstrumentationPayload(
+            version=1,
+            state={"selected": {"id": "card-2"}, "visible": [{"id": "card-1"}, {"id": "card-2"}]},
+            state_available=True,
+            hints={"workingSurface": '[data-cassius-surface="working"]'},
+            hints_available=True,
+        ),
+    )
+
+    checker = PropertyChecker(snapshot)
+    ruleset = parse_ruleset(
+        {
+            "version": 3,
+            "rules": [
+                {
+                    "id": "selected-id",
+                    "description": "Bridge state should expose the selected item.",
+                    "query": {"css": "#board-shell"},
+                    "expect": [{"kind": "app-state-equals", "path": "selected.id", "value": "card-2"}],
+                },
+                {
+                    "id": "visible-second-item",
+                    "description": "Bridge state should expose nested list data.",
+                    "query": {"css": "#board-shell"},
+                    "expect": [{"kind": "app-state-equals", "path": "visible.1.id", "value": "card-2"}],
+                },
+            ],
+        }
+    )
+
+    result = checker.evaluate_ruleset(ruleset)
+    assert result.ok
+    assert checker.primary_selector(root) == '[data-cassius-surface="working"]'
+
+
+def test_app_state_equals_reports_missing_bridge_and_path_mismatch() -> None:
+    root = LayoutNode(
+        ref=NodeRef(document_index=0, node_index=0, backend_node_id=1, frame_id="main"),
+        node_type=1,
+        node_name="div",
+        node_value="",
+        attributes={"id": "board-shell"},
+        styles={"display": "block", "visibility": "visible", "opacity": "1"},
+        layout=LayoutBox(bounds=Rect(0, 0, 320, 240)),
+    )
+    missing_state_snapshot = PageSnapshot(
+        metadata=PageMetadata(
+            url="https://example.test/app-state-missing",
+            title="Missing App State",
+            viewport_width=320,
+            viewport_height=240,
+            device_scale_factor=1.0,
+        ),
+        document_roots=[root],
+        all_nodes=[root],
+        nodes_by_backend_id={1: root},
+        instrumentation=InstrumentationPayload(version=1, errors=("getState: boom",)),
+    )
+    missing_path_snapshot = PageSnapshot(
+        metadata=PageMetadata(
+            url="https://example.test/app-state-path",
+            title="Missing App State Path",
+            viewport_width=320,
+            viewport_height=240,
+            device_scale_factor=1.0,
+        ),
+        document_roots=[root],
+        all_nodes=[root],
+        nodes_by_backend_id={1: root},
+        instrumentation=InstrumentationPayload(version=1, state={"selected": {}}, state_available=True),
+    )
+
+    ruleset = parse_ruleset(
+        {
+            "version": 3,
+            "rules": [
+                {
+                    "id": "selected-id",
+                    "description": "Bridge state should expose the selected item.",
+                    "query": {"css": "#board-shell"},
+                    "expect": [{"kind": "app-state-equals", "path": "selected.id", "value": "card-2"}],
+                }
+            ],
+        }
+    )
+
+    unavailable = PropertyChecker(missing_state_snapshot).evaluate_ruleset(ruleset)
+    missing = PropertyChecker(missing_path_snapshot).evaluate_ruleset(ruleset)
+
+    assert unavailable.rule_results[0].failures[0].code == "app-state-unavailable"
+    assert "boom" in unavailable.rule_results[0].failures[0].observed_facts["instrumentation_errors"][0]
+    assert missing.rule_results[0].failures[0].code == "app-state-path-missing"
 
 
 def test_component_scoped_rules_evaluate_each_component_instance() -> None:

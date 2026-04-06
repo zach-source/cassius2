@@ -1,0 +1,23 @@
+version: 1
+revision: 1
+summary: >
+  Calibration changes must stay explicit. The manifest, thresholds, and verifier
+  inputs are hash-locked, required cases cannot disappear silently, and precision,
+  recall, and false-positive budgets must stay above governed floors.
+protected_files:
+  - path: examples/stress-catalog/calibration/manifest.yaml
+    sha256: 0216741b9c52f96904673af5a21bb32eaac042d7048a53bf22877e46950f6b06
+  - path: examples/stress-catalog/calibration/thresholds.yaml
+    sha256: 8b5f5427c8ba78856fffd5179d241f77f074f5c247de31a5a96085f73d8d569c
+  - path: examples/stress-catalog/scripts/verify_calibration_governance.py
+    sha256: 55d888e405c355ac673412edc20db8d1ca98a76f6586ae72129389ffb79315c6
+required_case_ids:
+  - chart-dashboard-spacing-clean
+  - chart-dashboard-spacing-bad
+  - utility-kanban-clean
+  - utility-kanban-bad
+  - editorial-hero-balance-clean
+  - editorial-hero-balance-bad
+  - state-bridge-clean
+  - state-bridge-bad
+  - no-bridge-fallback

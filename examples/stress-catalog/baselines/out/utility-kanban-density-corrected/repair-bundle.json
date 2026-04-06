@@ -4,6 +4,9 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-corrected/artifacts/viewport-1290-initial-advisory-snapshot.png"
       ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
       "confidence": 0.86,
       "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
       "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
@@ -37,8 +40,10 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-corrected/artifacts/viewport-1290-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:heading-stack-gap-too-tight",
       "source": "live",
       "surface_selector": "#utility-title",
+      "trust_level": "medium",
       "viewport_intervals": [
         {
           "from": 1290,
@@ -76,6 +81,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-corrected/artifacts/viewport-1290-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#utility-root",
       "viewport_intervals": [
         {
@@ -90,10 +96,40 @@
   ],
   "advisory_count": 2,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-corrected",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-corrected/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": null,
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+          "#utility-root"
+        ],
+        "metric_targets": [
+          "Normalize eyebrow-to-heading gap toward 6-12px; current observed gap is 0.00px.",
+          "Replace off-grid spacing values [14, 18, 22] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Tighten the eyebrow/title stack instead of increasing overall header height.",
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:heading-stack-gap-too-tight",
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 3.62
+      }
+    ]
+  },
   "target_count": 0
 }

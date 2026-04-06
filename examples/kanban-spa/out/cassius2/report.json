@@ -10,13 +10,15 @@
       "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
       "kind": "reading-measure-too-wide",
       "observed_metrics": {
-        "line_count": 213,
+        "line_count": 214,
         "line_width_ratio": 0.826,
         "max_line_width": 322.27,
+        "threshold_ratio": 0.68,
         "viewport_width": 390
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -32,102 +34,6 @@
     },
     {
       "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.76,
-      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-      "kind": "spacing-scale-fragmented",
-      "observed_metrics": {
-        "distinct_spacing_values": [
-          4,
-          6,
-          7,
-          8,
-          10,
-          12,
-          14,
-          28
-        ],
-        "grid_base": 4,
-        "off_grid_values": [
-          6,
-          7,
-          10,
-          14
-        ],
-        "sample_count": 81
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
-      "severity": "low",
-      "surface_selector": "#lane-design > header",
-      "viewport_intervals": [
-        {
-          "from": 390,
-          "to": 840
-        },
-        {
-          "from": 1140,
-          "to": 1440
-        }
-      ],
-      "viewport_widths": [
-        390,
-        540,
-        690,
-        840,
-        1140,
-        1290,
-        1440
-      ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.73,
-      "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
-      "kind": "typography-ramp-fragmented",
-      "observed_metrics": {
-        "micro_step_count": 3,
-        "sample_count": 152,
-        "unique_font_sizes": [
-          12,
-          14,
-          15,
-          16,
-          24,
-          29
-        ]
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
-      "severity": "low",
-      "surface_selector": "#task-card-ds-intake-1 > div:nth-of-type(1) > span:nth-of-type(1)",
-      "viewport_intervals": [
-        {
-          "from": 840,
-          "to": 1140
-        },
-        {
-          "from": 1290,
-          "to": 1290
-        }
-      ],
-      "viewport_widths": [
-        840,
-        1140,
-        1290
-      ]
-    },
-    {
-      "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
@@ -139,46 +45,47 @@
       "kind": "heading-block-underfilled",
       "observed_metrics": {
         "container_bounds": {
-          "bottom": 515,
-          "height": 158,
+          "bottom": 529,
+          "height": 154,
           "right": 620.98,
           "width": 587.98,
           "x": 33,
-          "y": 357
+          "y": 375
         },
         "container_width": 587.98,
         "heading_bounds": {
-          "bottom": 515,
-          "height": 56.44,
-          "right": 385,
-          "width": 352,
+          "bottom": 529,
+          "height": 94.08,
+          "right": 322.98,
+          "width": 289.98,
           "x": 33,
-          "y": 458.56
+          "y": 434.92
         },
         "heading_line_bounds": {
-          "bottom": 519.78,
-          "height": 67.22,
-          "right": 356.92,
-          "width": 323.92,
+          "bottom": 534.64,
+          "height": 106.72,
+          "right": 262.34,
+          "width": 229.34,
           "x": 33,
-          "y": 452.56
+          "y": 427.92
         },
-        "line_count": 2,
-        "max_line_width": 323.92,
-        "max_line_width_ratio": 0.551,
+        "line_count": 3,
+        "max_line_width": 229.34,
+        "max_line_width_ratio": 0.39,
         "unused_regions": [
           {
-            "bottom": 519.78,
-            "height": 67.22,
+            "bottom": 534.64,
+            "height": 106.72,
             "right": 620.98,
-            "width": 264.06,
-            "x": 356.92,
-            "y": 452.56
+            "width": 358.64,
+            "x": 262.34,
+            "y": 427.92
           }
         ]
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:heading-block-underfilled",
       "source": "live",
       "surface_selector": "main > section > div:nth-of-type(1) > div:nth-of-type(1) > h2",
       "viewport_intervals": [
@@ -193,182 +100,479 @@
         1290,
         1440
       ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.81,
+      "container_selector": "#masthead-copy",
+      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+      "kind": "hero-band-underfilled",
+      "observed_metrics": {
+        "band_bounds": {
+          "bottom": 344,
+          "height": 328,
+          "right": 568.78,
+          "width": 552.78,
+          "x": 16,
+          "y": 16
+        },
+        "band_width": 552.78,
+        "content_bounds": {
+          "bottom": 317.97,
+          "height": 265.45,
+          "right": 374.64,
+          "width": 333.64,
+          "x": 41,
+          "y": 52.52
+        },
+        "content_node_count": 3,
+        "content_width": 333.64,
+        "content_width_ratio": 0.604,
+        "unused_regions": [
+          {
+            "bottom": 344,
+            "height": 328,
+            "right": 568.78,
+            "width": 194.14,
+            "x": 374.64,
+            "y": 16
+          }
+        ],
+        "unused_right_ratio": 0.351
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:hero-band-underfilled",
+      "source": "live",
+      "surface_selector": "#masthead-copy",
+      "viewport_intervals": [
+        {
+          "from": 990,
+          "to": 1290
+        },
+        {
+          "from": 1440,
+          "to": 1440
+        }
+      ],
+      "viewport_widths": [
+        990,
+        1290,
+        1440
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.75,
+      "critique": "Visible cards or bands use radius or shadow values that drift off the configured design tokens.",
+      "kind": "radius-shadow-token-drift",
+      "observed_metrics": {
+        "off_token_radius_values": [
+          16.0
+        ],
+        "off_token_shadow_values": []
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:radius-shadow-token-drift",
+      "surface_selector": "#lane-design > div > div:nth-of-type(5) > div > div",
+      "viewport_intervals": [
+        {
+          "from": 1140,
+          "to": 1440
+        }
+      ],
+      "viewport_widths": [
+        1140,
+        1290,
+        1440
+      ]
     }
   ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": {
+    "component_overrides": {
+      "summary-card": {
+        "min_hit_height": null,
+        "min_hit_width": null,
+        "radius_tokens": null,
+        "reading_measure_max_ratio": null,
+        "shadow_tokens": null,
+        "spacing_scale": [
+          8.0,
+          12.0,
+          16.0,
+          20.0,
+          24.0,
+          32.0
+        ],
+        "typography_ramp": [
+          12.0,
+          14.0,
+          16.0,
+          20.0,
+          24.0,
+          32.0
+        ]
+      }
+    },
+    "min_hit_height": 44.0,
+    "min_hit_width": 44.0,
+    "path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/cassius.design.yaml",
+    "radius_tokens": [
+      0.0,
+      8.0,
+      12.0,
+      18.0,
+      24.0,
+      999.0
+    ],
+    "reading_measure_max_ratio": 0.68,
+    "shadow_tokens": [],
+    "spacing_scale": [
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      40.0,
+      48.0,
+      56.0,
+      64.0
+    ],
+    "typography_ramp": [
+      12.0,
+      13.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      40.0,
+      48.0
+    ]
+  },
+  "design_config_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/cassius.design.yaml",
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2",
   "repair_targets": [],
   "report_version": 4,
   "rules": [
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Top-level action buttons must remain visible and keyboard ordered.",
       "ok": true,
+      "origin": "page",
       "rule_id": "toolbar-actions-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "live",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Toolbar actions should follow the real browser tab sequence.",
       "ok": true,
+      "origin": "page",
       "rule_id": "toolbar-actions-focus",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "live",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Search and owner controls should follow the real browser tab sequence.",
       "ok": true,
+      "origin": "page",
       "rule_id": "filter-controls-focus",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The primary create button must not be clipped or occluded.",
       "ok": true,
+      "origin": "page",
       "rule_id": "primary-cta-ready",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The board shell should stay within the viewport at all tested widths.",
       "ok": true,
+      "origin": "page",
       "rule_id": "board-shell-contained",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The lead swimlane must remain visible when the board first loads.",
       "ok": true,
+      "origin": "page",
       "rule_id": "lead-lane-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The search field must remain fully visible and usable.",
       "ok": true,
+      "origin": "page",
       "rule_id": "search-field-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The owner filter must remain fully visible and usable.",
       "ok": true,
+      "origin": "page",
       "rule_id": "owner-filter-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The board status summary should stay visible when the board first loads.",
       "ok": true,
+      "origin": "page",
       "rule_id": "board-status-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": "secondary-action",
+      "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
+      "intent": "Secondary ghost actions should remain visible as reusable controls.",
+      "ok": true,
+      "origin": "contract",
+      "rule_id": "action-visible",
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
+    },
+    {
+      "component_id": null,
+      "contract_path": null,
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "host_id": null,
       "intent": "Blocker filtering should select Noah's blocked growth task.",
       "ok": true,
+      "origin": "page",
       "rule_id": "blocker-selected-state",
-      "scenario_id": "blocker-focus"
+      "scenario_id": "blocker-focus",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Blocker filtering should leave exactly one visible card.",
       "ok": true,
+      "origin": "page",
       "rule_id": "blocker-visible-count",
-      "scenario_id": "blocker-focus"
+      "scenario_id": "blocker-focus",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Search should narrow the board to the palette task and update selection state.",
       "ok": true,
+      "origin": "page",
       "rule_id": "search-palette-state",
-      "scenario_id": "search-palette"
+      "scenario_id": "search-palette",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Search should leave exactly one visible card.",
       "ok": true,
+      "origin": "page",
       "rule_id": "search-palette-visible-count",
-      "scenario_id": "search-palette"
+      "scenario_id": "search-palette",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Selecting a later-column card should update board state after scrolling it into view.",
       "ok": true,
+      "origin": "page",
       "rule_id": "late-column-selection-state",
-      "scenario_id": "reveal-late-column-card"
+      "scenario_id": "reveal-late-column-card",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "live",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The selected later-column card should be browser-reachable after the reveal scenario.",
       "ok": true,
+      "origin": "page",
       "rule_id": "late-column-card-reachable",
-      "scenario_id": "reveal-late-column-card"
+      "scenario_id": "reveal-late-column-card",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
     }
   ],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/run-manifest.json",
+  "score_entry": {
+    "group": "showcase",
+    "id": "kanban-spa",
+    "profile": "product_workboard",
+    "title": "Kanban SPA"
+  },
   "viewport_runs": [
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -379,41 +583,14 @@
               "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
               "kind": "reading-measure-too-wide",
               "observed_metrics": {
-                "line_count": 213,
+                "line_count": 214,
                 "line_width_ratio": 0.826,
                 "max_line_width": 322.27,
+                "threshold_ratio": 0.68,
                 "viewport_width": 390
               },
               "severity": "low",
               "surface_selector": "#document"
-            },
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
-              "confidence": 0.76,
-              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-              "kind": "spacing-scale-fragmented",
-              "observed_metrics": {
-                "distinct_spacing_values": [
-                  4,
-                  6,
-                  7,
-                  8,
-                  10,
-                  12,
-                  14,
-                  28
-                ],
-                "grid_base": 4,
-                "off_grid_values": [
-                  6,
-                  7,
-                  10,
-                  14
-                ],
-                "sample_count": 81
-              },
-              "severity": "low",
-              "surface_selector": "#lane-design > header"
             }
           ],
           "description": null,
@@ -422,10 +599,13 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -439,6 +619,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -449,15 +630,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -471,6 +656,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -481,15 +667,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -501,6 +691,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -511,15 +702,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -529,39 +724,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -571,18 +776,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -592,18 +802,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -613,31 +828,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -673,7 +933,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -683,43 +943,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -900,7 +1170,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -910,43 +1180,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -1077,7 +1357,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -1087,31 +1367,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1121,9 +1409,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -1388,9 +1678,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -1405,6 +1698,9 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -1415,41 +1711,14 @@
               "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
               "kind": "reading-measure-too-wide",
               "observed_metrics": {
-                "line_count": 212,
+                "line_count": 213,
                 "line_width_ratio": 0.896,
                 "max_line_width": 483.91,
+                "threshold_ratio": 0.68,
                 "viewport_width": 540
               },
               "severity": "low",
               "surface_selector": "#document"
-            },
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
-              "confidence": 0.76,
-              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-              "kind": "spacing-scale-fragmented",
-              "observed_metrics": {
-                "distinct_spacing_values": [
-                  4,
-                  6,
-                  7,
-                  8,
-                  10,
-                  12,
-                  14,
-                  28
-                ],
-                "grid_base": 4,
-                "off_grid_values": [
-                  6,
-                  7,
-                  10,
-                  14
-                ],
-                "sample_count": 93
-              },
-              "severity": "low",
-              "surface_selector": "#lane-design > header"
             }
           ],
           "description": null,
@@ -1458,10 +1727,13 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1475,6 +1747,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -1485,15 +1758,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1507,6 +1784,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -1517,15 +1795,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1537,6 +1819,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -1547,15 +1830,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1565,39 +1852,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1607,18 +1904,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1628,18 +1930,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -1649,31 +1956,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -1709,7 +2061,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -1719,43 +2071,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -1936,7 +2298,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -1946,43 +2308,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -2113,7 +2485,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -2123,31 +2495,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2157,9 +2537,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -2424,9 +2806,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -2441,6 +2826,9 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -2451,41 +2839,14 @@
               "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
               "kind": "reading-measure-too-wide",
               "observed_metrics": {
-                "line_count": 201,
+                "line_count": 202,
                 "line_width_ratio": 0.792,
                 "max_line_width": 546.69,
+                "threshold_ratio": 0.68,
                 "viewport_width": 690
               },
               "severity": "low",
               "surface_selector": "#document"
-            },
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
-              "confidence": 0.76,
-              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-              "kind": "spacing-scale-fragmented",
-              "observed_metrics": {
-                "distinct_spacing_values": [
-                  4,
-                  6,
-                  7,
-                  8,
-                  10,
-                  12,
-                  14,
-                  28
-                ],
-                "grid_base": 4,
-                "off_grid_values": [
-                  6,
-                  7,
-                  10,
-                  14
-                ],
-                "sample_count": 93
-              },
-              "severity": "low",
-              "surface_selector": "#lane-design > header"
             }
           ],
           "description": null,
@@ -2494,10 +2855,13 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2511,6 +2875,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -2521,15 +2886,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2543,6 +2912,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -2553,15 +2923,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2573,6 +2947,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -2583,15 +2958,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2601,39 +2980,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2643,18 +3032,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2664,18 +3058,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -2685,31 +3084,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -2745,7 +3189,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -2755,43 +3199,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -2972,7 +3426,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -2982,43 +3436,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -3149,7 +3613,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -3159,31 +3623,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3193,9 +3665,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -3460,9 +3934,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -3477,73 +3954,26 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
-          "advisories": [
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
-              "confidence": 0.76,
-              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-              "kind": "spacing-scale-fragmented",
-              "observed_metrics": {
-                "distinct_spacing_values": [
-                  4,
-                  6,
-                  7,
-                  10,
-                  11,
-                  12,
-                  14,
-                  16,
-                  18,
-                  28
-                ],
-                "grid_base": 4,
-                "off_grid_values": [
-                  6,
-                  7,
-                  10,
-                  11,
-                  14,
-                  18
-                ],
-                "sample_count": 156
-              },
-              "severity": "low",
-              "surface_selector": "#lane-design > header"
-            },
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
-              "confidence": 0.73,
-              "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
-              "kind": "typography-ramp-fragmented",
-              "observed_metrics": {
-                "micro_step_count": 3,
-                "sample_count": 152,
-                "unique_font_sizes": [
-                  12,
-                  14,
-                  15,
-                  16,
-                  24,
-                  29
-                ]
-              },
-              "severity": "low",
-              "surface_selector": "#task-card-ds-intake-1 > div:nth-of-type(1) > span:nth-of-type(1)"
-            }
-          ],
+          "advisories": [],
           "description": null,
           "first_failed_step": null,
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3557,6 +3987,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -3567,15 +3998,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3589,6 +4024,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -3599,15 +4035,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3619,6 +4059,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -3629,15 +4070,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3647,39 +4092,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3689,18 +4144,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3710,18 +4170,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -3731,31 +4196,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -3791,7 +4301,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -3801,43 +4311,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -4018,7 +4538,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -4028,43 +4548,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -4195,7 +4725,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -4205,31 +4735,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4239,9 +4777,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -4506,9 +5046,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -4523,10 +5066,56 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
           "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+              "confidence": 0.81,
+              "container_selector": "#masthead-copy",
+              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+              "kind": "hero-band-underfilled",
+              "observed_metrics": {
+                "band_bounds": {
+                  "bottom": 344,
+                  "height": 328,
+                  "right": 568.78,
+                  "width": 552.78,
+                  "x": 16,
+                  "y": 16
+                },
+                "band_width": 552.78,
+                "content_bounds": {
+                  "bottom": 317.97,
+                  "height": 265.45,
+                  "right": 374.64,
+                  "width": 333.64,
+                  "x": 41,
+                  "y": 52.52
+                },
+                "content_node_count": 3,
+                "content_width": 333.64,
+                "content_width_ratio": 0.604,
+                "unused_regions": [
+                  {
+                    "bottom": 344,
+                    "height": 328,
+                    "right": 568.78,
+                    "width": 194.14,
+                    "x": 374.64,
+                    "y": 16
+                  }
+                ],
+                "unused_right_ratio": 0.351
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#masthead-copy"
+            },
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
               "confidence": 0.8,
@@ -4535,41 +5124,41 @@
               "kind": "heading-block-underfilled",
               "observed_metrics": {
                 "container_bounds": {
-                  "bottom": 515,
-                  "height": 158,
+                  "bottom": 529,
+                  "height": 154,
                   "right": 620.98,
                   "width": 587.98,
                   "x": 33,
-                  "y": 357
+                  "y": 375
                 },
                 "container_width": 587.98,
                 "heading_bounds": {
-                  "bottom": 515,
-                  "height": 56.44,
-                  "right": 385,
-                  "width": 352,
+                  "bottom": 529,
+                  "height": 94.08,
+                  "right": 322.98,
+                  "width": 289.98,
                   "x": 33,
-                  "y": 458.56
+                  "y": 434.92
                 },
                 "heading_line_bounds": {
-                  "bottom": 519.78,
-                  "height": 67.22,
-                  "right": 356.92,
-                  "width": 323.92,
+                  "bottom": 534.64,
+                  "height": 106.72,
+                  "right": 262.34,
+                  "width": 229.34,
                   "x": 33,
-                  "y": 452.56
+                  "y": 427.92
                 },
-                "line_count": 2,
-                "max_line_width": 323.92,
-                "max_line_width_ratio": 0.551,
+                "line_count": 3,
+                "max_line_width": 229.34,
+                "max_line_width_ratio": 0.39,
                 "unused_regions": [
                   {
-                    "bottom": 519.78,
-                    "height": 67.22,
+                    "bottom": 534.64,
+                    "height": 106.72,
                     "right": 620.98,
-                    "width": 264.06,
-                    "x": 356.92,
-                    "y": 452.56
+                    "width": 358.64,
+                    "x": 262.34,
+                    "y": 427.92
                   }
                 ]
               },
@@ -4584,10 +5173,13 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4601,6 +5193,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -4611,15 +5204,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4633,6 +5230,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -4643,15 +5241,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4663,6 +5265,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -4673,15 +5276,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4691,39 +5298,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4733,18 +5350,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4754,18 +5376,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -4775,31 +5402,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -4835,7 +5507,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -4845,43 +5517,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -5062,7 +5744,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -5072,43 +5754,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -5239,7 +5931,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -5249,31 +5941,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5283,9 +5983,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -5550,9 +6252,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -5567,63 +6272,26 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
           "advisories": [
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
-              "confidence": 0.76,
-              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-              "kind": "spacing-scale-fragmented",
+              "confidence": 0.75,
+              "critique": "Visible cards or bands use radius or shadow values that drift off the configured design tokens.",
+              "kind": "radius-shadow-token-drift",
               "observed_metrics": {
-                "distinct_spacing_values": [
-                  4,
-                  6,
-                  7,
-                  8,
-                  10,
-                  11,
-                  12,
-                  14,
-                  16,
-                  18
+                "off_token_radius_values": [
+                  16.0
                 ],
-                "grid_base": 4,
-                "off_grid_values": [
-                  6,
-                  7,
-                  10,
-                  11,
-                  14,
-                  18
-                ],
-                "sample_count": 196
+                "off_token_shadow_values": []
               },
               "severity": "low",
-              "surface_selector": "#lane-design > header"
-            },
-            {
-              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
-              "confidence": 0.73,
-              "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
-              "kind": "typography-ramp-fragmented",
-              "observed_metrics": {
-                "micro_step_count": 3,
-                "sample_count": 131,
-                "unique_font_sizes": [
-                  12,
-                  14,
-                  15,
-                  16,
-                  24,
-                  29,
-                  34,
-                  48
-                ]
-              },
-              "severity": "low",
-              "surface_selector": "#task-card-ds-intake-1 > div:nth-of-type(1) > span:nth-of-type(1)"
+              "surface_selector": "#lane-design > div > div:nth-of-type(5) > div > div"
             },
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
@@ -5633,41 +6301,41 @@
               "kind": "heading-block-underfilled",
               "observed_metrics": {
                 "container_bounds": {
-                  "bottom": 463,
-                  "height": 102,
+                  "bottom": 475,
+                  "height": 100,
                   "right": 745.66,
                   "width": 712.66,
                   "x": 33,
-                  "y": 361
+                  "y": 375
                 },
                 "container_width": 712.66,
                 "heading_bounds": {
-                  "bottom": 463,
-                  "height": 56.44,
-                  "right": 385,
-                  "width": 352,
+                  "bottom": 475,
+                  "height": 62.72,
+                  "right": 385.33,
+                  "width": 352.33,
                   "x": 33,
-                  "y": 406.56
+                  "y": 412.28
                 },
                 "heading_line_bounds": {
-                  "bottom": 467.78,
-                  "height": 67.22,
-                  "right": 356.92,
-                  "width": 323.92,
+                  "bottom": 480.64,
+                  "height": 75.36,
+                  "right": 354.25,
+                  "width": 321.25,
                   "x": 33,
-                  "y": 400.56
+                  "y": 405.28
                 },
                 "line_count": 2,
-                "max_line_width": 323.92,
-                "max_line_width_ratio": 0.455,
+                "max_line_width": 321.25,
+                "max_line_width_ratio": 0.451,
                 "unused_regions": [
                   {
-                    "bottom": 467.78,
-                    "height": 67.22,
+                    "bottom": 480.64,
+                    "height": 75.36,
                     "right": 745.66,
-                    "width": 388.73,
-                    "x": 356.92,
-                    "y": 400.56
+                    "width": 391.41,
+                    "x": 354.25,
+                    "y": 405.28
                   }
                 ]
               },
@@ -5682,10 +6350,13 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5699,6 +6370,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -5709,15 +6381,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5731,6 +6407,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -5741,15 +6418,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5761,6 +6442,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -5771,15 +6453,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5789,39 +6475,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5831,18 +6527,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5852,18 +6553,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -5873,31 +6579,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -5933,7 +6684,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -5943,43 +6694,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -6160,7 +6921,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -6170,43 +6931,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -6337,7 +7108,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -6347,31 +7118,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6381,9 +7160,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -6648,9 +7429,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -6665,64 +7449,69 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
           "advisories": [
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
-              "confidence": 0.76,
-              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-              "kind": "spacing-scale-fragmented",
+              "confidence": 0.75,
+              "critique": "Visible cards or bands use radius or shadow values that drift off the configured design tokens.",
+              "kind": "radius-shadow-token-drift",
               "observed_metrics": {
-                "distinct_spacing_values": [
-                  4,
-                  6,
-                  7,
-                  8,
-                  10,
-                  11,
-                  12,
-                  14,
-                  16,
-                  18
+                "off_token_radius_values": [
+                  16.0
                 ],
-                "grid_base": 4,
-                "off_grid_values": [
-                  6,
-                  7,
-                  10,
-                  11,
-                  14,
-                  18
-                ],
-                "sample_count": 190
+                "off_token_shadow_values": []
               },
               "severity": "low",
-              "surface_selector": "#lane-design > header"
+              "surface_selector": "#lane-design > div > div:nth-of-type(5) > div > div"
             },
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
-              "confidence": 0.73,
-              "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
-              "kind": "typography-ramp-fragmented",
+              "confidence": 0.81,
+              "container_selector": "#masthead-copy",
+              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+              "kind": "hero-band-underfilled",
               "observed_metrics": {
-                "micro_step_count": 4,
-                "sample_count": 127,
-                "unique_font_sizes": [
-                  12,
-                  14,
-                  15,
-                  16,
-                  24,
-                  26,
-                  31,
-                  39,
-                  54
-                ]
+                "band_bounds": {
+                  "bottom": 348,
+                  "height": 332,
+                  "right": 743.3,
+                  "width": 727.3,
+                  "x": 16,
+                  "y": 16
+                },
+                "band_width": 727.3,
+                "content_bounds": {
+                  "bottom": 255.25,
+                  "height": 202.73,
+                  "right": 488.67,
+                  "width": 447.67,
+                  "x": 41,
+                  "y": 52.52
+                },
+                "content_node_count": 3,
+                "content_width": 447.67,
+                "content_width_ratio": 0.616,
+                "unused_regions": [
+                  {
+                    "bottom": 348,
+                    "height": 332,
+                    "right": 743.3,
+                    "width": 254.63,
+                    "x": 488.67,
+                    "y": 16
+                  }
+                ],
+                "unused_right_ratio": 0.35
               },
               "severity": "low",
-              "surface_selector": "#task-card-ds-intake-1 > div:nth-of-type(1) > span:nth-of-type(1)"
+              "source": "live",
+              "surface_selector": "#masthead-copy"
             },
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
@@ -6732,41 +7521,41 @@
               "kind": "heading-block-underfilled",
               "observed_metrics": {
                 "container_bounds": {
-                  "bottom": 493,
-                  "height": 102,
+                  "bottom": 481,
+                  "height": 100,
                   "right": 848.22,
                   "width": 815.22,
                   "x": 33,
-                  "y": 391
+                  "y": 381
                 },
                 "container_width": 815.22,
                 "heading_bounds": {
-                  "bottom": 493,
-                  "height": 60.66,
-                  "right": 385,
-                  "width": 352,
+                  "bottom": 481,
+                  "height": 54.88,
+                  "right": 433,
+                  "width": 400,
                   "x": 33,
-                  "y": 432.34
+                  "y": 426.13
                 },
                 "heading_line_bounds": {
-                  "bottom": 498.67,
-                  "height": 72.33,
-                  "right": 381.22,
-                  "width": 348.22,
+                  "bottom": 485.56,
+                  "height": 65.44,
+                  "right": 314.09,
+                  "width": 281.09,
                   "x": 33,
-                  "y": 426.34
+                  "y": 420.13
                 },
                 "line_count": 2,
-                "max_line_width": 348.22,
-                "max_line_width_ratio": 0.427,
+                "max_line_width": 281.09,
+                "max_line_width_ratio": 0.345,
                 "unused_regions": [
                   {
-                    "bottom": 498.67,
-                    "height": 72.33,
+                    "bottom": 485.56,
+                    "height": 65.44,
                     "right": 848.22,
-                    "width": 467,
-                    "x": 381.22,
-                    "y": 426.34
+                    "width": 534.13,
+                    "x": 314.09,
+                    "y": 420.13
                   }
                 ]
               },
@@ -6781,10 +7570,13 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6798,6 +7590,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -6808,15 +7601,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6830,6 +7627,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -6840,15 +7638,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6860,6 +7662,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -6870,15 +7673,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6888,39 +7695,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6930,18 +7747,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6951,18 +7773,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -6972,31 +7799,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -7032,7 +7904,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -7042,43 +7914,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -7259,7 +8141,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -7269,43 +8151,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -7436,7 +8328,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -7446,31 +8338,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -7480,9 +8380,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -7747,9 +8649,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -7764,41 +8669,69 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
           "advisories": [
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png",
-              "confidence": 0.76,
-              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
-              "kind": "spacing-scale-fragmented",
+              "confidence": 0.75,
+              "critique": "Visible cards or bands use radius or shadow values that drift off the configured design tokens.",
+              "kind": "radius-shadow-token-drift",
               "observed_metrics": {
-                "distinct_spacing_values": [
-                  4,
-                  6,
-                  7,
-                  8,
-                  10,
-                  11,
-                  12,
-                  14,
-                  16,
-                  18
+                "off_token_radius_values": [
+                  16.0
                 ],
-                "grid_base": 4,
-                "off_grid_values": [
-                  6,
-                  7,
-                  10,
-                  11,
-                  14,
-                  18
-                ],
-                "sample_count": 158
+                "off_token_shadow_values": []
               },
               "severity": "low",
-              "surface_selector": "#lane-design > header"
+              "surface_selector": "#lane-design > div > div:nth-of-type(5) > div > div"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png",
+              "confidence": 0.81,
+              "container_selector": "#masthead-copy",
+              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+              "kind": "hero-band-underfilled",
+              "observed_metrics": {
+                "band_bounds": {
+                  "bottom": 326,
+                  "height": 310,
+                  "right": 831.13,
+                  "width": 815.13,
+                  "x": 16,
+                  "y": 16
+                },
+                "band_width": 815.13,
+                "content_bounds": {
+                  "bottom": 255.25,
+                  "height": 202.73,
+                  "right": 523.81,
+                  "width": 482.81,
+                  "x": 41,
+                  "y": 52.52
+                },
+                "content_node_count": 3,
+                "content_width": 482.81,
+                "content_width_ratio": 0.592,
+                "unused_regions": [
+                  {
+                    "bottom": 326,
+                    "height": 310,
+                    "right": 831.13,
+                    "width": 307.31,
+                    "x": 523.81,
+                    "y": 16
+                  }
+                ],
+                "unused_right_ratio": 0.377
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "#masthead-copy"
             },
             {
               "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png",
@@ -7808,41 +8741,41 @@
               "kind": "heading-block-underfilled",
               "observed_metrics": {
                 "container_bounds": {
-                  "bottom": 514.09,
-                  "height": 137.09,
+                  "bottom": 449.39,
+                  "height": 90.39,
                   "right": 950.78,
                   "width": 917.78,
                   "x": 33,
-                  "y": 377
+                  "y": 359
                 },
                 "container_width": 917.78,
                 "heading_bounds": {
-                  "bottom": 514.09,
-                  "height": 101.58,
-                  "right": 385,
-                  "width": 352,
+                  "bottom": 449.39,
+                  "height": 54.88,
+                  "right": 433,
+                  "width": 400,
                   "x": 33,
-                  "y": 412.52
+                  "y": 394.52
                 },
                 "heading_line_bounds": {
-                  "bottom": 520.23,
-                  "height": 114.72,
-                  "right": 308.98,
-                  "width": 275.98,
+                  "bottom": 453.95,
+                  "height": 65.44,
+                  "right": 314.09,
+                  "width": 281.09,
                   "x": 33,
-                  "y": 405.52
+                  "y": 388.52
                 },
-                "line_count": 3,
-                "max_line_width": 275.98,
-                "max_line_width_ratio": 0.301,
+                "line_count": 2,
+                "max_line_width": 281.09,
+                "max_line_width_ratio": 0.306,
                 "unused_regions": [
                   {
-                    "bottom": 520.23,
-                    "height": 114.72,
+                    "bottom": 453.95,
+                    "height": 65.44,
                     "right": 950.78,
-                    "width": 641.8,
-                    "x": 308.98,
-                    "y": 405.52
+                    "width": 636.69,
+                    "x": 314.09,
+                    "y": 388.52
                   }
                 ]
               },
@@ -7857,10 +8790,13 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Top-level action buttons must remain visible and keyboard ordered.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -7874,6 +8810,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -7884,15 +8821,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Toolbar actions should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -7906,6 +8847,7 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -7916,15 +8858,19 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "toolbar-actions-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search and owner controls should follow the real browser tab sequence.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -7936,6 +8882,7 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "any": [
                   {
@@ -7946,15 +8893,19 @@
                   }
                 ]
               },
+              "root_query": null,
               "rule_id": "filter-controls-focus",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary create button must not be clipped or occluded.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -7964,39 +8915,49 @@
                 "#new-work-item"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#new-work-item"
               },
+              "root_query": null,
               "rule_id": "primary-cta-ready",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board shell should stay within the viewport at all tested widths.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "board-shell-contained",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The lead swimlane must remain visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -8006,18 +8967,23 @@
                 "#lane-design-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#lane-design-title"
               },
+              "root_query": null,
               "rule_id": "lead-lane-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The search field must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -8027,18 +8993,23 @@
                 "#search-work"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#search-work"
               },
+              "root_query": null,
               "rule_id": "search-field-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The owner filter must remain fully visible and usable.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -8048,31 +9019,76 @@
                 "#owner-filter"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#owner-filter"
               },
+              "root_query": null,
               "rule_id": "owner-filter-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The board status summary should stay visible when the board first loads.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n150"
               ],
               "matched_selectors": [
-                "#board-status"
+                "[data-cassius-slot=\"status\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-status"
               },
+              "root_query": null,
               "rule_id": "board-status-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": "secondary-action",
+              "component_query": {
+                "css": ".ghost-button"
+              },
+              "contract_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/components/summary-card.cassius-component.yaml",
+              "description": "Secondary ghost actions should remain visible as reusable controls.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_component_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "matched_node_ids": [
+                "d0:n108",
+                "d0:n111"
+              ],
+              "matched_selectors": [
+                "#toggle-density",
+                "#toggle-blockers"
+              ],
+              "ok": true,
+              "origin": "contract",
+              "query": {
+                "css": ".ghost-button"
+              },
+              "root_query": {
+                "css": ".ghost-button"
+              },
+              "rule_id": "action-visible",
               "scenario_id": "initial"
             }
           ],
@@ -8108,7 +9124,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -8118,43 +9134,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should select Noah's blocked growth task.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "blocker-selected-state",
               "scenario_id": "blocker-focus"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Blocker filtering should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n335"
               ],
               "matched_selectors": [
-                "#task-card-growth-build-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "blocker-visible-count",
               "scenario_id": "blocker-focus"
             }
@@ -8335,7 +9361,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -8345,43 +9371,53 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should narrow the board to the palette task and update selection state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "search-palette-state",
               "scenario_id": "search-palette"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Search should leave exactly one visible card.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n242"
               ],
               "matched_selectors": [
-                "#task-card-ds-shape-1"
+                "[data-cassius-component=\"task-card\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".kanban-card"
               },
+              "root_query": null,
               "rule_id": "search-palette-visible-count",
               "scenario_id": "search-palette"
             }
@@ -8512,7 +9548,7 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         },
         {
           "advisories": [],
@@ -8522,31 +9558,39 @@
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Selecting a later-column card should update board state after scrolling it into view.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
                 "d0:n93"
               ],
               "matched_selectors": [
-                "#board-shell"
+                "[data-cassius-surface=\"working\"]"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#board-shell"
               },
+              "root_query": null,
               "rule_id": "late-column-selection-state",
               "scenario_id": "reveal-late-column-card"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The selected later-column card should be browser-reachable after the reveal scenario.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -8556,9 +9600,11 @@
                 "#task-card-ds-validate-1"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#task-card-ds-validate-1"
               },
+              "root_query": null,
               "rule_id": "late-column-card-reachable",
               "scenario_id": "reveal-late-column-card"
             }
@@ -8823,9 +9869,12 @@
             }
           },
           "title": "Signal Board",
-          "url": "http://127.0.0.1:50143/"
+          "url": "http://127.0.0.1:61929/"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,

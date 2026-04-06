@@ -1,0 +1,14 @@
+surface_floors:
+  advisory:
+    min_precision: 0.75
+    min_recall: 0.75
+  blocking:
+    min_precision: 0.9
+    min_recall: 0.9
+signal_false_positive_budgets:
+  advisory:chart-label-gap-too-tight: 0
+  advisory:chart-annotation-on-mark: 0
+  advisory:heading-stack-gap-too-tight: 0
+  advisory:hero-split-balance: 0
+  advisory:media-cropped-in-opening-band: 0
+  blocking:app-state-equals:app-state-mismatch: 0

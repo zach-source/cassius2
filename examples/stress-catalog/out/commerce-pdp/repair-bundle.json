@@ -2,7 +2,7 @@
   "advisories": [
     {
       "artifact_paths": [
-        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png"
       ],
       "confidence": 0.95,
       "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
@@ -15,8 +15,9 @@
         "threshold": 405.0,
         "viewport_height": 900
       },
-      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "medium",
+      "signal_key": "advisory:chrome-overweight",
       "surface_selector": "#buy-box",
       "viewport_intervals": [
         {
@@ -30,7 +31,7 @@
     },
     {
       "artifact_paths": [
-        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png"
       ],
       "confidence": 0.79,
       "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
@@ -39,10 +40,12 @@
         "line_count": 19,
         "line_width_ratio": 0.735,
         "max_line_width": 286.48,
+        "threshold_ratio": 0.72,
         "viewport_width": 390
       },
-      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -56,8 +59,8 @@
     },
     {
       "artifact_paths": [
-        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
-        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-690-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-690-initial-advisory-snapshot.png"
       ],
       "confidence": 0.76,
       "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
@@ -81,8 +84,9 @@
         ],
         "sample_count": 48
       },
-      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#pdp-root > section:nth-of-type(2) > section > div > div:nth-of-type(1)",
       "viewport_intervals": [
         {
@@ -97,7 +101,7 @@
     },
     {
       "artifact_paths": [
-        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-990-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-990-initial-advisory-snapshot.png"
       ],
       "confidence": 0.76,
       "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
@@ -121,8 +125,9 @@
         ],
         "sample_count": 39
       },
-      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-990-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-990-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#pdp-root",
       "viewport_intervals": [
         {
@@ -136,7 +141,7 @@
     },
     {
       "artifact_paths": [
-        "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-1290-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-1290-initial-advisory-snapshot.png"
       ],
       "confidence": 0.76,
       "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
@@ -162,8 +167,9 @@
         ],
         "sample_count": 35
       },
-      "representative_artifact_path": "examples/stress-catalog/out/commerce-pdp/artifacts/viewport-1290-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/artifacts/viewport-1290-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#pdp-root > section:nth-of-type(1) > div > aside",
       "viewport_intervals": [
         {
@@ -178,15 +184,39 @@
   ],
   "advisory_count": 5,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
-  "out_dir": "examples/stress-catalog/out/commerce-pdp",
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp",
   "repair_targets": [],
-  "ruleset_path": "examples/stress-catalog/rules/commerce-pdp.yaml",
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/commerce-pdp.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "stress",
+    "id": "commerce-pdp",
+    "profile": "commerce_pdp",
+    "title": "Commerce PDP"
+  },
   "score_pressure": {
     "top_dimensions": [
       {
         "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#pdp-root > section:nth-of-type(2) > section > div > div:nth-of-type(1)",
+          "#pdp-root",
+          "#pdp-root > section:nth-of-type(1) > div > aside"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [5, 10, 18, 30] with a cleaner 4px-derived scale.",
+          "Replace off-grid spacing values [14, 18, 22, 30] with a cleaner 4px-derived scale.",
+          "Replace off-grid spacing values [14, 15, 18, 22, 30] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
         "triggers": [
           "advisory:spacing-scale-fragmented"
         ],
@@ -194,6 +224,17 @@
       },
       {
         "dimension": "visual_balance",
+        "focus_selectors": [
+          "#buy-box"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 205px at widths [390] so the working surface starts above the first 45% of the viewport."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
         "triggers": [
           "advisory:chrome-overweight"
         ],
@@ -201,6 +242,17 @@
       },
       {
         "dimension": "working_surface",
+        "focus_selectors": [
+          "#buy-box"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 205px at widths [390] so the working surface starts above the first 45% of the viewport."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Remove or merge opening rows before the main surface instead of shrinking hit targets.",
+          "Compress filters, status chips, and secondary chrome until the first working block arrives earlier."
+        ],
         "triggers": [
           "advisory:chrome-overweight"
         ],
@@ -208,6 +260,17 @@
       },
       {
         "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.73 down to 0.75 or less at width 390px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
         "triggers": [
           "advisory:reading-measure-too-wide"
         ],

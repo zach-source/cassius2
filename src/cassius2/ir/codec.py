@@ -5,6 +5,7 @@ from typing import Any
 
 from .model import (
     AccessibilityNode,
+    InstrumentationPayload,
     LayoutBox,
     LayoutNode,
     NodeRef,
@@ -19,12 +20,15 @@ SNAPSHOT_VERSION = 1
 
 
 def snapshot_to_dict(snapshot: PageSnapshot) -> dict[str, Any]:
-    return {
+    payload = {
         "schema": SNAPSHOT_SCHEMA,
         "version": SNAPSHOT_VERSION,
         "metadata": _metadata_to_dict(snapshot.metadata),
         "document_roots": [_node_to_dict(node) for node in snapshot.document_roots],
     }
+    if snapshot.instrumentation is not None:
+        payload["instrumentation"] = _instrumentation_to_dict(snapshot.instrumentation)
+    return payload
 
 
 def snapshot_from_dict(payload: dict[str, Any]) -> PageSnapshot:
@@ -55,6 +59,7 @@ def snapshot_from_dict(payload: dict[str, Any]) -> PageSnapshot:
         document_roots=document_roots,
         all_nodes=all_nodes,
         nodes_by_backend_id=nodes_by_backend_id,
+        instrumentation=_instrumentation_from_dict(payload.get("instrumentation")),
     )
 
 
@@ -77,7 +82,7 @@ def inspect_snapshot(snapshot: PageSnapshot) -> dict[str, Any]:
     ax_nodes = sum(1 for node in snapshot.all_nodes if node.ax is not None)
     laid_out_nodes = sum(1 for node in snapshot.all_nodes if node.layout is not None)
     clickable_nodes = sum(1 for node in snapshot.all_nodes if node.is_clickable)
-    return {
+    summary = {
         "schema": SNAPSHOT_SCHEMA,
         "version": SNAPSHOT_VERSION,
         "url": snapshot.metadata.url,
@@ -93,6 +98,15 @@ def inspect_snapshot(snapshot: PageSnapshot) -> dict[str, Any]:
             "device_scale_factor": snapshot.metadata.device_scale_factor,
         },
     }
+    if snapshot.instrumentation is not None:
+        summary["instrumentation"] = {
+            "version": snapshot.instrumentation.version,
+            "state_available": snapshot.instrumentation.state_available,
+            "hints_available": snapshot.instrumentation.hints_available,
+            "hint_keys": sorted(snapshot.instrumentation.hints.keys()),
+            "error_count": len(snapshot.instrumentation.errors),
+        }
+    return summary
 
 
 def _metadata_to_dict(metadata: PageMetadata) -> dict[str, Any]:
@@ -124,6 +138,53 @@ def _metadata_from_dict(payload: Any) -> PageMetadata:
         scroll_x=_optional_float(payload.get("scroll_x")),
         scroll_y=_optional_float(payload.get("scroll_y")),
         frame_id=_optional_str(payload.get("frame_id")),
+    )
+
+
+def _instrumentation_to_dict(payload: InstrumentationPayload) -> dict[str, Any]:
+    return {
+        "version": payload.version,
+        "state": payload.state,
+        "state_available": payload.state_available,
+        "hints": dict(sorted(payload.hints.items())),
+        "hints_available": payload.hints_available,
+        "errors": list(payload.errors),
+    }
+
+
+def _instrumentation_from_dict(payload: Any) -> InstrumentationPayload | None:
+    if payload is None:
+        return None
+    if not isinstance(payload, dict):
+        raise ValueError("snapshot instrumentation must be a mapping")
+    hints = payload.get("hints")
+    if hints is None:
+        hints_payload: dict[str, str] = {}
+    elif isinstance(hints, dict):
+        hints_payload = {
+            str(key): str(value)
+            for key, value in hints.items()
+            if isinstance(key, str) and isinstance(value, str) and value.strip()
+        }
+    else:
+        raise ValueError("snapshot instrumentation `hints` must be a mapping when present")
+    errors = payload.get("errors")
+    if errors is None:
+        error_items: tuple[str, ...] = ()
+    elif isinstance(errors, list):
+        error_items = tuple(str(item) for item in errors if isinstance(item, str) and item.strip())
+    else:
+        raise ValueError("snapshot instrumentation `errors` must be a list when present")
+    version = payload.get("version")
+    if version is not None and not isinstance(version, int):
+        raise ValueError("snapshot instrumentation `version` must be an integer when present")
+    return InstrumentationPayload(
+        version=version,
+        state=payload.get("state"),
+        state_available=bool(payload.get("state_available", False)),
+        hints=hints_payload,
+        hints_available=bool(payload.get("hints_available", False)),
+        errors=error_items,
     )
 
 

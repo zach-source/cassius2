@@ -1,0 +1,32 @@
+{
+  "check_targets": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-corrected.html"
+    }
+  ],
+  "design_config": null,
+  "design_config_path": null,
+  "manifest_version": 1,
+  "navigation": {
+    "delay_ms": 250,
+    "full_page_screenshot": false,
+    "wait_until": "load"
+  },
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-corrected",
+  "scenario": null,
+  "score_entry": null,
+  "screenshot": false,
+  "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+  "viewport": {
+    "from_width": null,
+    "height": 900,
+    "step": 16,
+    "to_width": null,
+    "width": 1180
+  }
+}

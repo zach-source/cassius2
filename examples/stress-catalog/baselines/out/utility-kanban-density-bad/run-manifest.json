@@ -1,0 +1,32 @@
+{
+  "check_targets": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/utility-kanban-density-bad.html"
+    }
+  ],
+  "design_config": null,
+  "design_config_path": null,
+  "manifest_version": 1,
+  "navigation": {
+    "delay_ms": 250,
+    "full_page_screenshot": false,
+    "wait_until": "load"
+  },
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-bad",
+  "scenario": null,
+  "score_entry": null,
+  "screenshot": false,
+  "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+  "viewport": {
+    "from_width": null,
+    "height": 900,
+    "step": 16,
+    "to_width": null,
+    "width": 1290
+  }
+}

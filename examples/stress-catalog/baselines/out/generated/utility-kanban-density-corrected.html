@@ -40,8 +40,8 @@
   </head>
   <body>
     <main class="shell mx-auto grid gap-5" id="utility-root">
-      <section class="hero grid gap-4 rounded-2xl shadow-xl surface">
-        <div class="min-0">
+      <section class="hero grid gap-4 rounded-2xl shadow-xl surface" data-cassius-slot="hero">
+        <div class="min-0" data-cassius-slot="hero-copy">
           <p class="eyebrow">Utility board</p>
           <h1 id="utility-title">A utility-class kanban that still needs semantic layout checks.</h1>
           <p class="lede">This example intentionally uses utility-style CSS to make source blame and layout diagnostics work harder.</p>
@@ -53,9 +53,9 @@
           <article class="summary-card rounded-xl surface"><p class="eyebrow">Shipping</p><strong>2</strong><span>Release-bound work</span></article>
         </div>
       </section>
-      <section class="board rounded-2xl shadow-xl surface">
+      <section class="board rounded-2xl shadow-xl surface" data-cassius-surface="working">
         <div class="toolbar flex gap-4" id="utility-toolbar">
-          <div class="toolbar-copy"><p class="eyebrow">Board controls</p><h2>Responsive utility board</h2></div>
+          <div class="toolbar-copy" data-cassius-slot="toolbar-copy"><p class="eyebrow">Board controls</p><h2>Responsive utility board</h2></div>
           <div class="toolbar-actions"><button class="ghost" type="button">Compact</button><button class="primary" type="button">New task</button></div>
         </div>
         <div class="filters" id="utility-filters"><input id="utility-search" type="search" value="release" /><button class="ghost" type="button">All owners</button></div>
@@ -66,5 +66,17 @@
         </div>
       </section>
     </main>
+    <script>
+      window.__cassius = {
+        version: 1,
+        getHints() {
+          return {
+            hero: '[data-cassius-slot="hero"]',
+            workingSurface: '[data-cassius-surface="working"]',
+            primaryAction: '.toolbar-actions .primary'
+          };
+        }
+      };
+    </script>
   </body>
 </html>

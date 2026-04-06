@@ -1,0 +1,310 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          4,
+          6,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          6,
+          14,
+          18,
+          22
+        ],
+        "sample_count": 108
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/artifacts/viewport-1290-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
+      "surface_selector": "#utility-title",
+      "viewport_intervals": [
+        {
+          "from": 1290,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        1290
+      ]
+    }
+  ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "host_id": null,
+      "intent": "The utility-board toolbar should stay visible on first load.",
+      "ok": true,
+      "origin": "page",
+      "rule_id": "utility-toolbar-visible",
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/utility-kanban-clean.html"
+    },
+    {
+      "component_id": null,
+      "contract_path": null,
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "host_id": null,
+      "intent": "The search control should stay visible in the utility board.",
+      "ok": true,
+      "origin": "page",
+      "rule_id": "utility-search-visible",
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/utility-kanban-clean.html"
+    },
+    {
+      "component_id": null,
+      "contract_path": null,
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "host_id": null,
+      "intent": "Every lane should keep at least two task cards available inside the component root.",
+      "ok": true,
+      "origin": "page",
+      "rule_id": "utility-lane-card-count",
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/utility-kanban-clean.html"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/run-manifest.json",
+  "score_entry": null,
+  "viewport_runs": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/artifacts/viewport-1290-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  4,
+                  6,
+                  12,
+                  14,
+                  16,
+                  18,
+                  20,
+                  22,
+                  32
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  6,
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 108
+              },
+              "severity": "low",
+              "surface_selector": "#utility-title"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [
+              "hero",
+              "primaryAction",
+              "workingSurface"
+            ],
+            "hints_available": true,
+            "state_available": false,
+            "version": 1
+          },
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_id": null,
+              "component_query": null,
+              "contract_path": null,
+              "description": "The utility-board toolbar should stay visible on first load.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n72"
+              ],
+              "matched_selectors": [
+                "#utility-toolbar"
+              ],
+              "ok": true,
+              "origin": "page",
+              "query": {
+                "css": "#utility-toolbar"
+              },
+              "root_query": null,
+              "rule_id": "utility-toolbar-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": null,
+              "component_query": null,
+              "contract_path": null,
+              "description": "The search control should stay visible in the utility board.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n88"
+              ],
+              "matched_selectors": [
+                "#utility-search"
+              ],
+              "ok": true,
+              "origin": "page",
+              "query": {
+                "css": "#utility-search"
+              },
+              "root_query": null,
+              "rule_id": "utility-search-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": null,
+              "component_query": {
+                "css": ".u-lane"
+              },
+              "contract_path": null,
+              "description": "Every lane should keep at least two task cards available inside the component root.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [
+                "d0:n94",
+                "d0:n108",
+                "d0:n122"
+              ],
+              "matched_component_selectors": [
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(1)",
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(2)",
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(3)"
+              ],
+              "matched_node_ids": [
+                "d0:n97",
+                "d0:n102",
+                "d0:n111",
+                "d0:n116",
+                "d0:n125",
+                "d0:n130"
+              ],
+              "matched_selectors": [
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(1)",
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(1) > div:nth-of-type(2)",
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(1)",
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(2) > div:nth-of-type(2)",
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(1)",
+                "[data-cassius-surface=\"working\"] > div:nth-of-type(3) > section:nth-of-type(3) > div:nth-of-type(2)"
+              ],
+              "ok": true,
+              "origin": "page",
+              "query": {
+                "css": ".u-card"
+              },
+              "root_query": null,
+              "rule_id": "utility-lane-card-count",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "Utility-Class Kanban",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/utility-kanban-clean.html"
+        }
+      ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/utility-kanban-clean.html",
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 900,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 1290
+      }
+    }
+  ]
+}

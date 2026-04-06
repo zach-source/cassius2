@@ -9,6 +9,7 @@ from .codec import (
 )
 from .model import (
     AccessibilityNode,
+    InstrumentationPayload,
     LayoutBox,
     LayoutNode,
     NodeRef,
@@ -21,6 +22,7 @@ from .normalize import normalize_capture
 
 __all__ = [
     "AccessibilityNode",
+    "InstrumentationPayload",
     "LayoutBox",
     "LayoutNode",
     "NodeRef",

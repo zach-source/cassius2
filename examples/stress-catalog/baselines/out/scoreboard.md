@@ -5,11 +5,11 @@
 
 | Case | Corrected | Bad | Delta | Coverage Gap | Notes |
 | --- | ---: | ---: | ---: | --- | --- |
-| Chart label and annotation spacing | 91.73 | 61.73 | 30.00 | no | Current cassius2 does not model chart text-to-mark spacing yet, so a flat score delta is an expected blind spot. |
-| Utility kanban heading fill and stack spacing | 84.00 | 68.00 | 16.00 | no | The current tool should catch the heading underfill but not the eyebrow-to-heading gap complaint yet. |
-| Shadow DOM lab hero fill | 55.72 | 52.74 | 2.98 | no | This pair measures how much current first-band heuristics respond to a narrow hero in a shadow-DOM page. |
-| Editorial hero balance and cover visibility | 97.00 | 66.56 | 30.44 | no | This intentionally creates the reported 30/70 hero split. Current cassius2 is expected to miss part or all of this. |
-| Commerce PDP hero fill and buy-box slack | 63.08 | 52.02 | 11.06 | no | The current tool should react to hero underfill, but buy-box slack is still mostly a blind spot. |
+| Chart label and annotation spacing | 91.73 | 61.73 | 30.00 | no | cassius2 now models explicit chart text-to-mark spacing, so the bad variant should lose score from label and annotation clearance advisories. |
+| Utility kanban heading fill and stack spacing | 84.00 | 57.10 | 26.90 | no | cassius2 now distinguishes the tighter eyebrow-to-heading stack in the bad variant from the corrected layout. |
+| Shadow DOM lab hero fill | 87.22 | 77.06 | 10.16 | no | This pair measures how much current first-band heuristics respond to a narrow hero in a shadow-DOM page. |
+| Editorial hero balance and cover visibility | 97.00 | 66.56 | 30.44 | no | This intentionally creates the reported 30/70 hero split, and cassius2 should now surface both split imbalance and cropped opening media. |
+| Commerce PDP hero fill and buy-box slack | 97.00 | 88.13 | 8.87 | no | The current tool should react to hero underfill, but buy-box slack is still mostly a blind spot. |
 
 ## Details
 
@@ -30,27 +30,27 @@
 
 - Id: `utility-kanban-density`
 - Corrected score: `84.00`
-- Bad score: `68.00`
-- Delta: `16.00`
+- Bad score: `57.10`
+- Delta: `26.90`
 - Coverage gap: `no`
 - Expected signals: `heading-block-underfilled, hero-band-underfilled, heading-stack-gap-too-tight`
 - Corrected report: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-corrected/report.json`
 - Bad report: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-bad/report.json`
 - Corrected advisories: `heading-stack-gap-too-tight (1), spacing-scale-fragmented (1)`
-- Bad advisories: `heading-stack-gap-too-tight (2), spacing-scale-fragmented (1)`
+- Bad advisories: `chrome-overweight (1), heading-stack-gap-too-tight (2), spacing-scale-fragmented (1)`
 
 ### Shadow DOM lab hero fill
 
 - Id: `web-components-hero-fill`
-- Corrected score: `55.72`
-- Bad score: `52.74`
-- Delta: `2.98`
+- Corrected score: `87.22`
+- Bad score: `77.06`
+- Delta: `10.16`
 - Coverage gap: `no`
 - Expected signals: `hero-band-underfilled, headline-measure-too-narrow`
 - Corrected report: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/report.json`
 - Bad report: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/report.json`
-- Corrected advisories: `headline-measure-too-narrow (1), hero-band-underfilled (1), spacing-scale-fragmented (1)`
-- Bad advisories: `headline-measure-too-narrow (1), hero-band-underfilled (1), spacing-scale-fragmented (1)`
+- Corrected advisories: `chrome-overweight (1), spacing-scale-fragmented (1)`
+- Bad advisories: `chrome-overweight (1), reading-measure-too-wide (1), spacing-scale-fragmented (1)`
 
 ### Editorial hero balance and cover visibility
 
@@ -68,13 +68,13 @@
 ### Commerce PDP hero fill and buy-box slack
 
 - Id: `commerce-pdp-slack`
-- Corrected score: `63.08`
-- Bad score: `52.02`
-- Delta: `11.06`
+- Corrected score: `97.00`
+- Bad score: `88.13`
+- Delta: `8.87`
 - Coverage gap: `no`
 - Expected signals: `hero-band-underfilled, headline-measure-too-narrow, panel-underfilled-vertical`
 - Corrected report: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/report.json`
 - Bad report: `/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/report.json`
-- Corrected advisories: `headline-measure-too-narrow (1), hero-band-underfilled (1), spacing-scale-fragmented (1)`
-- Bad advisories: `heading-stack-gap-too-tight (1), headline-measure-too-narrow (1), hero-band-underfilled (1), spacing-scale-fragmented (1)`
+- Corrected advisories: `spacing-scale-fragmented (1)`
+- Bad advisories: `heading-block-underfilled (1), spacing-scale-fragmented (1)`
 

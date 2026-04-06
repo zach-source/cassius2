@@ -1,0 +1,183 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
+      "confidence": 0.9,
+      "container_selector": "html > body > main > section:nth-of-type(2) > article:nth-of-type(2)",
+      "critique": "A chart annotation sits on or too near the plotted line, which makes the data mark harder to read.",
+      "kind": "chart-annotation-on-mark",
+      "observed_metrics": {
+        "annotation_bounds": {
+          "bottom": 40.09,
+          "height": 22.33,
+          "right": 280.53,
+          "width": 42.53,
+          "x": 238,
+          "y": 17.76
+        },
+        "clearance_px": 0,
+        "svg_bounds": {
+          "bottom": 433.67,
+          "height": 177.36,
+          "right": 747.66,
+          "width": 315.33,
+          "x": 432.33,
+          "y": 256.31
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "signal_key": "advisory:chart-annotation-on-mark",
+      "source": "live",
+      "surface_selector": "main > section:nth-of-type(2) > article:nth-of-type(2) > div > svg",
+      "trust_level": "medium",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
+      "confidence": 0.9,
+      "container_selector": "html > body > main > section:nth-of-type(2) > article:nth-of-type(1)",
+      "critique": "A chart label sits too close to its bar, which reduces legibility between the mark and its caption.",
+      "kind": "chart-label-gap-too-tight",
+      "observed_metrics": {
+        "gap_px": 2,
+        "label_bounds": {
+          "bottom": 162.09,
+          "height": 22.33,
+          "right": 87.76,
+          "width": 51.76,
+          "x": 36,
+          "y": 139.76
+        },
+        "mark_bounds": {
+          "bottom": 154,
+          "height": 112,
+          "right": 82,
+          "width": 54,
+          "x": 28,
+          "y": 42
+        },
+        "svg_bounds": {
+          "bottom": 433.67,
+          "height": 177.36,
+          "right": 358.33,
+          "width": 315.33,
+          "x": 43,
+          "y": 256.31
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "signal_key": "advisory:chart-label-gap-too-tight",
+      "source": "live",
+      "surface_selector": "main > section:nth-of-type(2) > article:nth-of-type(1) > div > svg",
+      "trust_level": "medium",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
+      "kind": "reading-measure-too-wide",
+      "observed_metrics": {
+        "line_count": 26,
+        "line_width_ratio": 0.828,
+        "max_line_width": 976.55,
+        "threshold_ratio": 0.72,
+        "viewport_width": 1180
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
+      "surface_selector": "#document",
+      "viewport_intervals": [
+        {
+          "from": 1180,
+          "to": 1180
+        }
+      ],
+      "viewport_widths": [
+        1180
+      ]
+    }
+  ],
+  "advisory_count": 3,
+  "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/run-manifest.json",
+  "scenario_ids": [],
+  "score_entry": null,
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "data_legibility",
+        "focus_selectors": [
+          "html > body > main > section:nth-of-type(2) > article:nth-of-type(2)",
+          "html > body > main > section:nth-of-type(2) > article:nth-of-type(1)"
+        ],
+        "metric_targets": [],
+        "repair_moves": [
+          "Move chart text off bars and lines before changing chart density.",
+          "Keep annotation and label clearance explicit around marks."
+        ],
+        "triggers": [
+          "advisory:chart-annotation-on-mark",
+          "advisory:chart-label-gap-too-tight"
+        ],
+        "weight": 3.8
+      },
+      {
+        "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.83 down to 0.75 or less at width 1180px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      }
+    ]
+  },
+  "target_count": 0
+}

@@ -5,6 +5,7 @@ from typing import Any
 
 from .model import (
     AccessibilityNode,
+    InstrumentationPayload,
     LayoutBox,
     LayoutNode,
     NodeRef,
@@ -285,4 +286,32 @@ def normalize_capture(artifacts: CaptureArtifacts) -> PageSnapshot:
         document_roots=document_roots,
         all_nodes=all_nodes,
         nodes_by_backend_id=nodes_by_backend_id,
+        instrumentation=_normalize_instrumentation(artifacts.raw_instrumentation),
+    )
+
+
+def _normalize_instrumentation(raw: dict[str, Any] | None) -> InstrumentationPayload | None:
+    if not isinstance(raw, dict):
+        return None
+    raw_hints = raw.get("hints")
+    hints: dict[str, str] = {}
+    if isinstance(raw_hints, dict):
+        for key, value in raw_hints.items():
+            if isinstance(key, str) and isinstance(value, str) and value.strip():
+                hints[key] = value.strip()
+    raw_errors = raw.get("errors")
+    errors: list[str] = []
+    if isinstance(raw_errors, list):
+        for item in raw_errors:
+            if isinstance(item, str) and item.strip():
+                errors.append(item.strip())
+    version = raw.get("version")
+    version_value = int(version) if isinstance(version, (int, float)) and not isinstance(version, bool) else None
+    return InstrumentationPayload(
+        version=version_value,
+        state=raw.get("state"),
+        state_available=bool(raw.get("state_available", False)),
+        hints=hints,
+        hints_available=bool(raw.get("hints_available", False)),
+        errors=tuple(errors),
     )

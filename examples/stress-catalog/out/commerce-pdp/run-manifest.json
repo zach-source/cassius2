@@ -1,0 +1,37 @@
+{
+  "check_targets": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/commerce-pdp.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/commerce-pdp.html"
+    }
+  ],
+  "design_config": null,
+  "design_config_path": null,
+  "manifest_version": 1,
+  "navigation": {
+    "delay_ms": 250,
+    "full_page_screenshot": false,
+    "wait_until": "load"
+  },
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/commerce-pdp",
+  "scenario": null,
+  "score_entry": {
+    "group": "stress",
+    "id": "commerce-pdp",
+    "profile": "commerce_pdp",
+    "title": "Commerce PDP"
+  },
+  "screenshot": false,
+  "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/commerce-pdp.yaml",
+  "viewport": {
+    "from_width": 390,
+    "height": 900,
+    "step": 300,
+    "to_width": 1290,
+    "width": 1280
+  }
+}

@@ -79,9 +79,9 @@ const REGION_DATA: Record<RegionId, RegionData> = {
   na: {
     label: "North America",
     status: "North America · 3 watchpoints · staffing steady",
-    summaryTitle: "Inventory recovery is pacing ahead of the demand dip.",
+    summaryTitle: "Inventory recovery is outpacing the demand dip.",
     summaryCopy:
-      "Regional demand softened slightly, but replenishment recovered faster than forecast. The dashboard needs to keep the trend, channel mix, and queue pressure visible without clipping labels or compressing the analysis narrative.",
+      "Regional demand softened slightly, but replenishment recovered faster than forecast. Keep the trend, channel mix, and queue pressure visible without clipping labels or the analysis narrative.",
     summaryTag: "Ahead of plan",
     trendHeadline: "Renewal confidence climbed 12 points over five weeks.",
     mixHeadline: "Direct channels reopened faster than partner-led motions.",
@@ -114,7 +114,7 @@ const REGION_DATA: Record<RegionId, RegionData> = {
     status: "EMEA · 4 watchpoints · dock latency concentrated in two hubs",
     summaryTitle: "Fulfillment slack is concentrated in dock handoff windows.",
     summaryCopy:
-      "The EMEA board shifts from growth pacing to dock handoff latency. This is a good scenario test because the summary title, analysis copy, and chart annotations all update without changing the rule selectors or breaking the chart geometry.",
+      "The EMEA board shifts from growth pacing to dock handoff latency. The same selectors and chart geometry should stay stable while the narrative updates.",
     summaryTag: "Needs intervention",
     trendHeadline: "Confidence dipped mid-cycle, then recovered after staffing relief.",
     mixHeadline: "Partner motions are carrying more of the recovery load this week.",
@@ -147,7 +147,7 @@ const REGION_DATA: Record<RegionId, RegionData> = {
     status: "APAC · 2 watchpoints · enablement pacing the launch kits",
     summaryTitle: "Launch kits are waiting on partner enablement completion.",
     summaryCopy:
-      "The APAC view emphasizes kit readiness and partner enablement. The charts keep the same structure while values and narrative details move, which makes the example useful for testing selector stability and chart readability across dynamic content.",
+      "The APAC view emphasizes kit readiness and partner enablement. The same chart structure should stay readable while the narrative details shift.",
     summaryTag: "Watch closely",
     trendHeadline: "Confidence is stable while enablement closes the last gap.",
     mixHeadline: "Digital and field channels are converging on the same launch pace.",
@@ -219,10 +219,9 @@ function render() {
             ${renderRegionButton("apac", "APAC")}
           </div>
           <button id="export-brief" class="export-button" type="button">Export brief</button>
+          <p id="atlas-status" class="atlas-status">${region.status}</p>
         </div>
       </header>
-
-      <p id="atlas-status" class="atlas-status">${region.status}</p>
 
       <main class="workspace">
         <section id="chart-grid" class="chart-grid" aria-label="Chart workspace">

@@ -4,124 +4,6 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/artifacts/viewport-1280-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.79,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
-      "kind": "headline-measure-too-narrow",
-      "observed_metrics": {
-        "band_width": 1252,
-        "container_bounds": {
-          "bottom": 348.63,
-          "height": 328.63,
-          "right": 1266,
-          "width": 1252,
-          "x": 14,
-          "y": 20
-        },
-        "heading_bounds": {
-          "bottom": 267.63,
-          "height": 198.63,
-          "right": 586.64,
-          "width": 547.64,
-          "x": 39,
-          "y": 69
-        },
-        "heading_line_bounds": {
-          "bottom": 276.97,
-          "height": 218.97,
-          "right": 509.56,
-          "width": 470.56,
-          "x": 39,
-          "y": 58
-        },
-        "line_count": 4,
-        "max_line_width": 470.56,
-        "max_line_width_ratio": 0.368,
-        "unused_regions": [
-          {
-            "bottom": 276.97,
-            "height": 218.97,
-            "right": 1266,
-            "width": 756.44,
-            "x": 509.56,
-            "y": 58
-          }
-        ],
-        "viewport_width": 1280
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/artifacts/viewport-1280-initial-advisory-snapshot.png",
-      "severity": "low",
-      "source": "live",
-      "surface_selector": "#pdp-title",
-      "viewport_intervals": [
-        {
-          "from": 1280,
-          "to": 1280
-        }
-      ],
-      "viewport_widths": [
-        1280
-      ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/artifacts/viewport-1280-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.81,
-      "container_selector": "html > body > main > section:nth-of-type(1)",
-      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
-      "kind": "hero-band-underfilled",
-      "observed_metrics": {
-        "band_bounds": {
-          "bottom": 348.63,
-          "height": 328.63,
-          "right": 1266,
-          "width": 1252,
-          "x": 14,
-          "y": 20
-        },
-        "band_width": 1252,
-        "content_bounds": {
-          "bottom": 324.63,
-          "height": 281.63,
-          "right": 571.2,
-          "width": 532.2,
-          "x": 39,
-          "y": 43
-        },
-        "content_node_count": 3,
-        "content_width": 532.2,
-        "content_width_ratio": 0.425,
-        "unused_regions": [
-          {
-            "bottom": 348.63,
-            "height": 328.63,
-            "right": 1266,
-            "width": 694.8,
-            "x": 571.2,
-            "y": 20
-          }
-        ],
-        "unused_right_ratio": 0.555
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/artifacts/viewport-1280-initial-advisory-snapshot.png",
-      "severity": "low",
-      "source": "live",
-      "surface_selector": "html > body > main > section:nth-of-type(1)",
-      "viewport_intervals": [
-        {
-          "from": 1280,
-          "to": 1280
-        }
-      ],
-      "viewport_widths": [
-        1280
-      ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/artifacts/viewport-1280-initial-advisory-snapshot.png"
-      ],
       "confidence": 0.76,
       "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
       "kind": "spacing-scale-fragmented",
@@ -132,20 +14,21 @@
           18,
           20,
           22,
-          24,
-          32,
-          36
+          30,
+          32
         ],
         "grid_base": 4,
         "off_grid_values": [
           14,
           18,
-          22
+          22,
+          30
         ],
-        "sample_count": 30
+        "sample_count": 35
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/artifacts/viewport-1280-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#pdp-root",
       "viewport_intervals": [
         {
@@ -158,12 +41,38 @@
       ]
     }
   ],
-  "advisory_count": 3,
+  "advisory_count": 1,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/commerce-pdp.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": null,
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#pdp-root"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [14, 18, 22, 30] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 1.76
+      }
+    ]
+  },
   "target_count": 0
 }

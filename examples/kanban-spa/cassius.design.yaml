@@ -1,0 +1,10 @@
+spacing_scale: [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64]
+typography_ramp: [12, 13, 14, 16, 18, 20, 24, 28, 32, 40, 48]
+reading_measure_max_ratio: 0.68
+min_hit_width: 44
+min_hit_height: 44
+radius_tokens: [0, 8, 12, 18, 24, 999]
+component_overrides:
+  summary-card:
+    spacing_scale: [8, 12, 16, 20, 24, 32]
+    typography_ramp: [12, 14, 16, 20, 24, 32]

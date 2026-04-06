@@ -1,4 +1,6 @@
 version: 3
+imports:
+  - path: ./components/chart-card.cassius-component.yaml
 scenarios:
   - id: switch-emea
     description: Switch the atlas into EMEA mode.

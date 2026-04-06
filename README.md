@@ -31,6 +31,11 @@ The current implementation includes:
 
 - versioned page snapshot capture and inspection
 - YAML rulesets with `version: 3`
+- co-located component contracts with `*.cassius-component.yaml`
+- page-ruleset `imports` for contract expansion
+- explicit design-system config via `cassius.design.yaml`
+- optional app instrumentation via `window.__cassius`
+- structural `data-cassius-*` selectors for components, slots, and surfaces
 - scenario steps:
   - `click`
   - `type`
@@ -59,6 +64,7 @@ The current implementation includes:
   - `tab-order`
   - `count`
   - `attr-equals`
+  - `app-state-equals`
   - `text-contains`
   - `value-equals`
   - `text-wraps`
@@ -72,9 +78,13 @@ The current implementation includes:
   - `report.json` with `report_version: 4`
   - `repair-bundle.json` with `bundle_version: 2`
   - `repair-prompt.md`
+  - `run-manifest.json`
   - screenshot artifacts keyed by scenario and viewport
 - root-cause classification and blame localization
 - non-blocking first-view advisories
+- snapshot-first rule synthesis
+- replay/compare tooling for iterative UI repair loops
+- calibration harness with governed precision, recall, and false-positive budgets
 - a score topology and governance layer for continuous UI grading
 
 ## Design Goal
@@ -169,6 +179,35 @@ cassius2 check https://example.com \
   --out-dir out/sweep
 ```
 
+Generate starter rules and contract seeds:
+
+```bash
+cassius2 synthesize https://example.com \
+  --out out/generated.rules.yaml \
+  --contracts-out out/contracts \
+  --report-out out/synthesis.json
+```
+
+Replay a previous verification run:
+
+```bash
+cassius2 check --replay-manifest out/check/run-manifest.json --out-dir out/replayed
+```
+
+Compare two runs:
+
+```bash
+cassius2 compare --before out/check --after out/replayed --out out/delta
+```
+
+Run the calibration harness:
+
+```bash
+cassius2 calibrate \
+  --manifest examples/stress-catalog/calibration/manifest.yaml \
+  --out examples/stress-catalog/calibration/out
+```
+
 ## Ruleset Shape
 
 `cassius2` uses YAML rulesets with `version: 3`.
@@ -234,6 +273,7 @@ Use snapshot expectations when the property can be evaluated from a captured pag
 - `tab-order`
 - `count`
 - `attr-equals`
+- `app-state-equals`
 - `text-contains`
 - `value-equals`
 - `text-wraps`
@@ -248,6 +288,147 @@ Use live expectations when the browser itself needs to confirm the behavior:
 
 Do not mix snapshot and live expectations inside the same rule.
 
+`app-state-equals` uses the optional `window.__cassius.getState()` bridge instead of DOM mirroring:
+
+```yaml
+- id: selected-task-state
+  description: Selecting a task should update application state.
+  scenario: reveal-late-column-card
+  query:
+    css: "[data-cassius-surface='working']"
+  expect:
+    - kind: app-state-equals
+      path: selected.id
+      value: ds-validate-1
+```
+
+## Component Contracts
+
+Contracts are authored in co-located `*.cassius-component.yaml` files. They define a reusable component root and rules that are evaluated relative to each matched instance.
+
+Example:
+
+```yaml
+version: 3
+component_id: summary-card
+root:
+  css: ".summary-card"
+hosts:
+  - id: local-fixture
+    path: ../../tests/fixtures/pages/static-single-document.html
+rules:
+  - id: title-visible
+    description: Summary cards should expose a visible title.
+    query:
+      css: ".summary-title"
+    expect:
+      - kind: visible
+```
+
+Page rulesets can import contracts:
+
+```yaml
+version: 3
+imports:
+  - path: ./components/summary-card.cassius-component.yaml
+rules:
+  - id: shell-visible
+    description: Shell should remain visible.
+    query:
+      css: "#shell"
+    expect:
+      - kind: visible
+```
+
+If a contract defines `hosts`, you can run it directly without a positional URL:
+
+```bash
+cassius2 check --rules rules/components/summary-card.cassius-component.yaml --out-dir out/contracts
+```
+
+## Design-System Mode
+
+If `cassius.design.yaml` is present near the ruleset or repo root, `cassius2 check` auto-discovers it and uses it to turn spacing/type heuristics into config-aware drift findings.
+
+Supported config surface:
+
+```yaml
+spacing_scale: [4, 8, 12, 16, 24, 32]
+typography_ramp: [12, 14, 16, 20, 28, 40]
+reading_measure_max_ratio: 0.65
+min_hit_width: 44
+min_hit_height: 44
+radius_tokens: [0, 8, 16, 999]
+shadow_tokens: []
+component_overrides:
+  hero:
+    reading_measure_max_ratio: 0.55
+```
+
+Current config-aware advisory families include:
+
+- `spacing-token-drift`
+- `typography-ramp-drift`
+- `radius-shadow-token-drift`
+- `hit-target-below-system-minimum`
+
+## Hybrid Instrumentation
+
+`cassius2` can verify and attribute with less guesswork when the app opts into a small instrumentation surface.
+
+### Structural hooks
+
+These attributes are verifier-only semantics. They do not change styling or behavior on their own:
+
+- `data-cassius-component="<id>"`
+- `data-cassius-slot="<id>"`
+- `data-cassius-surface="<id>"`
+- existing `data-cassius-chart-*` hooks for chart marks and annotations
+
+The verifier prefers these selectors in:
+
+- repair targets
+- blame localization
+- stable selector generation
+- first-view surface attribution
+
+### State and hint bridge
+
+Apps can also expose synchronous JSON state and layout hints:
+
+```ts
+window.__cassius = {
+  version: 1,
+  getState() {
+    return {
+      selected: { id: "ds-validate-1" },
+      filters: { blockersOnly: true },
+    };
+  },
+  getHints() {
+    return {
+      workingSurface: "[data-cassius-surface='working']",
+      hero: "[data-cassius-slot='hero']",
+      primaryAction: "#create-board",
+      activeDialog: "#confirm-dialog",
+    };
+  },
+};
+```
+
+Bridge rules:
+
+- `getState()` is optional unless a ruleset uses `app-state-equals`
+- `getHints()` is optional
+- both methods must be synchronous and JSON-serializable
+- bridge failures are captured as instrumentation diagnostics, not hard crashes
+
+Captured instrumentation is stored in the normalized snapshot under:
+
+- `instrumentation.state`
+- `instrumentation.hints`
+- `instrumentation.errors`
+
 ## Outputs
 
 `cassius2 check --out-dir ...` writes:
@@ -255,6 +436,7 @@ Do not mix snapshot and live expectations inside the same rule.
 - `report.json`
 - `repair-bundle.json`
 - `repair-prompt.md`
+- `run-manifest.json`
 - `artifacts/`
 
 ### `report.json`
@@ -270,10 +452,20 @@ This is the canonical machine-readable run output. It includes:
 - witness geometry
 - source/blame candidates
 - scenario traces
+- optional instrumentation summary
+- calibration/trust metadata for known signals
 
 ### `repair-bundle.json`
 
 This is the preferred agent-facing interface. It aggregates repair targets and advisory pressure into a shape an LLM can use without re-deriving the run context.
+
+When a signal is part of the calibration corpus, both the report and the repair bundle include:
+
+- `signal_key`
+- `calibration_precision`
+- `calibration_recall`
+- `calibration_sample_count`
+- `trust_level`
 
 ### `repair-prompt.md`
 
@@ -285,6 +477,65 @@ This is a generic prompt scaffold for repair loops. It now includes:
 - `Score Pressure`
 - `Green But Still Weak` guidance for green-but-low-scoring runs
 - metric targets and suggested moves derived from the active advisories
+- replay command snippets and success conditions
+
+## Synthesis
+
+`cassius2 synthesize` is rendered-page-first. It uses the current snapshot and the existing selector logic to emit starter page rules, repeated-component contract seeds, and a synthesis report.
+
+Generated artifacts never overwrite authored rules or contracts in place.
+
+Checked-in synthesis fixtures live in:
+
+- [`/Users/ztaylor/repos/workspaces/cassius2/tests/fixtures/generated/repeated-board.rules.yaml`](/Users/ztaylor/repos/workspaces/cassius2/tests/fixtures/generated/repeated-board.rules.yaml)
+- [`/Users/ztaylor/repos/workspaces/cassius2/tests/fixtures/generated/summary-card.cassius-component.yaml`](/Users/ztaylor/repos/workspaces/cassius2/tests/fixtures/generated/summary-card.cassius-component.yaml)
+
+## Replay And Compare
+
+Every `check` run records a `run-manifest.json` with the resolved source, design config, viewport sweep, imported contracts, scenario filter, and score hook metadata.
+
+That enables two stable workflows:
+
+1. replay the exact same verification inputs after a UI change
+2. compare two runs and inspect resolved targets, regressions, advisory deltas, unchanged weak areas, and governed score deltas
+
+## Calibration Harness
+
+`cassius2 calibrate` measures how trustworthy the verifier is on a curated corpus of expected-present and expected-absent signals.
+
+Manifest fields:
+
+- `id`, `title`
+- `source_page` or `source_snapshot`
+- `rules`
+- `check`
+- optional `variant`
+- `expected_present`
+- `expected_absent`
+
+Signal key format:
+
+- advisories: `advisory:<kind>`
+- blocking failures: `blocking:<expectation_kind>:<failure_code>`
+
+Outputs:
+
+- `calibration.json`
+- `calibration.md`
+- `case-results.json`
+
+Governed metrics:
+
+- per-signal `tp`, `fp`, `fn`, `precision`, `recall`, `sample_count`
+- global advisory precision/recall
+- global blocking precision/recall
+- false-positive budgets for selected signals
+
+The default first-party corpus lives under [`/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration`](/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration). Before merging calibration changes, run:
+
+```bash
+.venv/bin/python examples/stress-catalog/scripts/verify_calibration_governance.py
+```
 
 ## Diagnostics and Advisories
 
@@ -318,7 +569,11 @@ Current advisory coverage includes:
 - `control-cluster-overcrowded`
 - `reading-measure-too-wide`
 - `spacing-scale-fragmented`
+- `spacing-token-drift`
 - `typography-ramp-fragmented`
+- `typography-ramp-drift`
+- `radius-shadow-token-drift`
+- `hit-target-below-system-minimum`
 - `chart-label-gap-too-tight`
 - `chart-annotation-on-mark`
 - `hero-split-balance`
@@ -473,9 +728,11 @@ Useful commands:
 ```bash
 .venv/bin/python -m pytest -q
 .venv/bin/python -m ruff check src tests examples/stress-catalog/scripts
+.venv/bin/python -m cassius2.cli.main calibrate --manifest examples/stress-catalog/calibration/manifest.yaml --out examples/stress-catalog/calibration/out
 .venv/bin/python examples/stress-catalog/scripts/check_catalog.py
 .venv/bin/python examples/stress-catalog/scripts/score_baselines.py
 .venv/bin/python examples/stress-catalog/scripts/score_ui_suite.py
+.venv/bin/python examples/stress-catalog/scripts/verify_calibration_governance.py
 .venv/bin/python examples/stress-catalog/scripts/verify_scoring_governance.py
 ```
 

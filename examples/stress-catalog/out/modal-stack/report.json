@@ -1,72 +1,124 @@
 {
   "advisories": [],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/modal-stack",
   "repair_targets": [],
   "report_version": 4,
   "rules": [
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Opening the palette should reveal three command buttons.",
       "ok": true,
+      "origin": "page",
       "rule_id": "palette-command-count",
-      "scenario_id": "open-palette"
+      "scenario_id": "open-palette",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Opening the inspector should update the overlay root state.",
       "ok": true,
+      "origin": "page",
       "rule_id": "inspector-active-state",
-      "scenario_id": "open-inspector"
+      "scenario_id": "open-inspector",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "live",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The apply action should be reachable inside the inspector modal.",
       "ok": true,
+      "origin": "page",
       "rule_id": "inspector-apply-reachable",
-      "scenario_id": "open-inspector"
+      "scenario_id": "open-inspector",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "live",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The inspector note and actions should follow browser tab order.",
       "ok": true,
+      "origin": "page",
       "rule_id": "inspector-focus-sequence",
-      "scenario_id": "open-inspector"
+      "scenario_id": "open-inspector",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
     }
   ],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/modal-stack/run-manifest.json",
+  "score_entry": {
+    "group": "stress",
+    "id": "modal-stack",
+    "profile": "overlay_flow",
+    "title": "Command Palette And Modal Stack"
+  },
   "viewport_runs": [
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
           "advisories": [],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Opening the palette should reveal three command buttons.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -80,6 +132,7 @@
                 "#palette-panel > div > button:nth-of-type(3)"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -90,6 +143,7 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "palette-command-count",
               "scenario_id": "open-palette"
             }
@@ -226,14 +280,25 @@
           "advisories": [],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "Opening the inspector should update the overlay root state.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -243,18 +308,23 @@
                 "#modal-root"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#modal-root"
               },
+              "root_query": null,
               "rule_id": "inspector-active-state",
               "scenario_id": "open-inspector"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The apply action should be reachable inside the inspector modal.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -264,18 +334,23 @@
                 "#apply-changes"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#apply-changes"
               },
+              "root_query": null,
               "rule_id": "inspector-apply-reachable",
               "scenario_id": "open-inspector"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The inspector note and actions should follow browser tab order.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -289,6 +364,7 @@
                 "#apply-changes"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "within": {
                   "query": {
@@ -299,6 +375,7 @@
                   }
                 }
               },
+              "root_query": null,
               "rule_id": "inspector-focus-sequence",
               "scenario_id": "open-inspector"
             }
@@ -491,6 +568,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,

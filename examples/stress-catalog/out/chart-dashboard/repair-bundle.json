@@ -11,10 +11,12 @@
         "line_count": 26,
         "line_width_ratio": 0.828,
         "max_line_width": 976.55,
+        "threshold_ratio": 0.72,
         "viewport_width": 1180
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/chart-dashboard/artifacts/viewport-1180-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -29,10 +31,41 @@
   ],
   "advisory_count": 1,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/chart-dashboard",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/chart-dashboard/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "stress",
+    "id": "chart-dashboard",
+    "profile": "analytics_dashboard",
+    "title": "Dashboard With Chart Mix"
+  },
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.83 down to 0.75 or less at width 1180px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      }
+    ]
+  },
   "target_count": 0
 }

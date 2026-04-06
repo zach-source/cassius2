@@ -25,6 +25,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/editorial-story/artifacts/viewport-1180-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#document > html:nth-of-type(2) > body > main",
       "viewport_intervals": [
         {
@@ -37,59 +38,100 @@
       ]
     }
   ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/editorial-story",
   "repair_targets": [],
   "report_version": 4,
   "rules": [
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The editorial story title should stay in the opening viewport.",
       "ok": true,
+      "origin": "page",
       "rule_id": "story-title-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/editorial-story.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "live",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The cover collage should load and stay at a reasonable scale.",
       "ok": true,
+      "origin": "page",
       "rule_id": "story-image-loaded",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/editorial-story.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The pull quote should remain visible alongside the story body.",
       "ok": true,
+      "origin": "page",
       "rule_id": "story-quote-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/editorial-story.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The story deck should wrap as multi-line copy without truncation.",
       "ok": true,
+      "origin": "page",
       "rule_id": "story-dek-wraps",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/editorial-story.html"
     }
   ],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/editorial-story/run-manifest.json",
+  "score_entry": {
+    "group": "stress",
+    "id": "editorial-story",
+    "profile": "editorial_story",
+    "title": "Editorial Story Page"
+  },
   "viewport_runs": [
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -121,14 +163,25 @@
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The editorial story title should stay in the opening viewport.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -138,18 +191,23 @@
                 "#story-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#story-title"
               },
+              "root_query": null,
               "rule_id": "story-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The cover collage should load and stay at a reasonable scale.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -159,18 +217,23 @@
                 "#story-image"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#story-image"
               },
+              "root_query": null,
               "rule_id": "story-image-loaded",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The pull quote should remain visible alongside the story body.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -180,18 +243,23 @@
                 "#story-quote"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#story-quote"
               },
+              "root_query": null,
               "rule_id": "story-quote-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The story deck should wrap as multi-line copy without truncation.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -201,9 +269,11 @@
                 "#story-dek"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#story-dek"
               },
+              "root_query": null,
               "rule_id": "story-dek-wraps",
               "scenario_id": "initial"
             }
@@ -243,6 +313,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/editorial-story.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/editorial-story.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/editorial-story.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,

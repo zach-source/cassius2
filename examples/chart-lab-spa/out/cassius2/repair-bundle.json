@@ -6,26 +6,32 @@
         "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.86,
+      "confidence": 0.73,
       "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
       "kind": "chrome-overweight",
       "observed_metrics": {
-        "chrome_height": 535.45,
-        "surface_height": 1481.08,
-        "surface_top": 535.45,
-        "surface_top_ratio": 0.595,
+        "chrome_height": 412.25,
+        "surface_height": 1463.14,
+        "surface_top": 412.25,
+        "surface_top_ratio": 0.458,
         "threshold": 405.0,
         "viewport_height": 900
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "medium",
+      "signal_key": "advisory:chrome-overweight",
       "surface_selector": "#chart-grid",
       "viewport_intervals": [
         {
           "from": 390,
           "to": 990
+        },
+        {
+          "from": 1440,
+          "to": 1440
         }
       ],
       "viewport_widths": [
@@ -33,82 +39,267 @@
         540,
         690,
         840,
-        990
+        990,
+        1440
       ]
     },
     {
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png"
       ],
       "confidence": 0.79,
       "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
       "kind": "reading-measure-too-wide",
       "observed_metrics": {
-        "line_count": 51,
-        "line_width_ratio": 0.911,
-        "max_line_width": 355.31,
+        "line_count": 48,
+        "line_width_ratio": 0.87,
+        "max_line_width": 339.22,
+        "threshold_ratio": 0.72,
         "viewport_width": 390
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
           "from": 390,
-          "to": 840
+          "to": 690
         }
       ],
       "viewport_widths": [
         390,
         540,
-        690,
-        840
+        690
       ]
     },
     {
       "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.73,
-      "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
-      "kind": "typography-ramp-fragmented",
+      "confidence": 0.8,
+      "container_selector": "body > div > div > header > div:nth-of-type(1)",
+      "critique": "This heading wraps into a narrower measure than its own container requires, leaving usable horizontal space inside the heading block.",
+      "kind": "heading-block-underfilled",
       "observed_metrics": {
-        "micro_step_count": 3,
-        "sample_count": 34,
-        "unique_font_sizes": [
-          13,
-          14,
-          15,
-          16,
-          22,
-          37
+        "container_bounds": {
+          "bottom": 223.25,
+          "height": 211.25,
+          "right": 489,
+          "width": 480,
+          "x": 9,
+          "y": 12
+        },
+        "container_width": 480,
+        "heading_bounds": {
+          "bottom": 140.86,
+          "height": 104.86,
+          "right": 315.14,
+          "width": 306.14,
+          "x": 9,
+          "y": 36
+        },
+        "heading_line_bounds": {
+          "bottom": 147.91,
+          "height": 119.91,
+          "right": 288.3,
+          "width": 279.3,
+          "x": 9,
+          "y": 28
+        },
+        "line_count": 3,
+        "max_line_width": 279.3,
+        "max_line_width_ratio": 0.582,
+        "unused_regions": [
+          {
+            "bottom": 147.91,
+            "height": 119.91,
+            "right": 489,
+            "width": 200.7,
+            "x": 288.3,
+            "y": 28
+          }
         ]
       },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
       "severity": "low",
-      "surface_selector": "#chart-grid > article:nth-of-type(1) > div > span:nth-of-type(1)",
+      "signal_key": "advisory:heading-block-underfilled",
+      "source": "live",
+      "surface_selector": "div > div > header > div:nth-of-type(1) > h1",
       "viewport_intervals": [
         {
-          "from": 390,
-          "to": 540
+          "from": 690,
+          "to": 690
         }
       ],
       "viewport_widths": [
-        390,
-        540
+        690
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.8,
+      "container_selector": "#chart-grid",
+      "critique": "This heading wraps into a narrower measure than its own container requires, leaving usable horizontal space inside the heading block.",
+      "kind": "heading-block-underfilled",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 1425.89,
+          "height": 1138.06,
+          "right": 736.36,
+          "width": 722.36,
+          "x": 14,
+          "y": 287.83
+        },
+        "container_width": 722.36,
+        "heading_bounds": {
+          "bottom": 715.45,
+          "height": 93.33,
+          "right": 355,
+          "width": 320,
+          "x": 35,
+          "y": 622.13
+        },
+        "heading_line_bounds": {
+          "bottom": 720.34,
+          "height": 103.22,
+          "right": 316.16,
+          "width": 281.16,
+          "x": 35,
+          "y": 617.13
+        },
+        "line_count": 3,
+        "max_line_width": 281.16,
+        "max_line_width_ratio": 0.389,
+        "unused_regions": [
+          {
+            "bottom": 720.34,
+            "height": 103.22,
+            "right": 736.36,
+            "width": 420.2,
+            "x": 316.16,
+            "y": 617.13
+          }
+        ]
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:heading-block-underfilled",
+      "source": "live",
+      "surface_selector": "main > section > article:nth-of-type(2) > div:nth-of-type(1) > h2",
+      "viewport_intervals": [
+        {
+          "from": 1140,
+          "to": 1140
+        }
+      ],
+      "viewport_widths": [
+        1140
       ]
     }
   ],
-  "advisory_count": 3,
+  "advisory_count": 4,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "showcase",
+    "id": "chart-lab-spa",
+    "profile": "analytics_dashboard",
+    "title": "Chart Lab SPA"
+  },
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "visual_balance",
+        "focus_selectors": [
+          "#chart-grid",
+          "body > div > div > header > div:nth-of-type(1)"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 7px at widths [390, 540, 690, 840, 990, 1440] so the working surface starts above the first 45% of the viewport.",
+          "Raise heading fill from 0.58 to at least 0.45 and reclaim the 201px unused band.",
+          "Raise heading fill from 0.39 to at least 0.45 and reclaim the 420px unused band."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
+        "triggers": [
+          "advisory:chrome-overweight",
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 5.33
+      },
+      {
+        "dimension": "hero_utilization",
+        "focus_selectors": [
+          "body > div > div > header > div:nth-of-type(1)",
+          "#chart-grid"
+        ],
+        "metric_targets": [
+          "Raise heading fill from 0.58 to at least 0.45 and reclaim the 201px unused band.",
+          "Raise heading fill from 0.39 to at least 0.45 and reclaim the 420px unused band."
+        ],
+        "repair_moves": [
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Broaden the opening copy or add a short support line when the heading leaves a large unused region.",
+          "Keep hero copy and media balanced rather than leaving one side hollow."
+        ],
+        "triggers": [
+          "advisory:heading-block-underfilled"
+        ],
+        "weight": 3.6
+      },
+      {
+        "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.87 down to 0.75 or less at width 390px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      },
+      {
+        "dimension": "working_surface",
+        "focus_selectors": [
+          "#chart-grid"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 7px at widths [390, 540, 690, 840, 990, 1440] so the working surface starts above the first 45% of the viewport."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Remove or merge opening rows before the main surface instead of shrinking hit targets.",
+          "Compress filters, status chips, and secondary chrome until the first working block arrives earlier."
+        ],
+        "triggers": [
+          "advisory:chrome-overweight"
+        ],
+        "weight": 1.73
+      }
+    ]
+  },
   "target_count": 0
 }

@@ -5,6 +5,12 @@ from pathlib import Path
 import re
 from typing import Any
 
+from ..calibration import (
+    load_calibration_reference,
+    signal_key_for_advisory,
+    signal_key_for_target,
+    trust_metadata_for_signal,
+)
 from .diagnostics import build_failure_diagnostics
 
 _IGNORE_DIRS = {".git", ".venv", "__pycache__", "node_modules", "dist", "out", "build"}
@@ -20,7 +26,11 @@ _ADVISORY_SCORE_DIMENSIONS: dict[str, tuple[str, ...]] = {
     "heading-stack-gap-too-tight": ("spacing_rhythm",),
     "reading-measure-too-wide": ("reading_comfort",),
     "spacing-scale-fragmented": ("spacing_rhythm",),
+    "spacing-token-drift": ("spacing_rhythm",),
     "typography-ramp-fragmented": ("spacing_rhythm", "visual_balance"),
+    "typography-ramp-drift": ("spacing_rhythm", "visual_balance"),
+    "radius-shadow-token-drift": ("visual_balance",),
+    "hit-target-below-system-minimum": ("interaction_readiness",),
     "heading-scale-too-flat": ("visual_balance", "spacing_rhythm"),
     "control-cluster-overcrowded": ("working_surface", "spacing_rhythm"),
     "chart-label-gap-too-tight": ("data_legibility",),
@@ -97,30 +107,45 @@ def build_v4_report(
     ruleset_path: str,
     out_dir: str | Path,
     viewport_reports: list[dict[str, Any]],
+    design_config: dict[str, Any] | None = None,
+    run_manifest_path: str | None = None,
+    score_entry: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     repo_root = _find_repo_root(Path(ruleset_path))
     repo_files = _searchable_repo_files(repo_root)
+    calibration = load_calibration_reference(repo_root)
     ok = all(report["ok"] for report in viewport_reports)
-    rule_rollups: dict[tuple[str, str], dict[str, Any]] = {}
-    repair_targets: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    rule_rollups: dict[tuple[str, str, str], dict[str, Any]] = {}
+    repair_targets: dict[tuple[str, str, str, str, str], dict[str, Any]] = {}
     advisories: dict[tuple[str, str], dict[str, Any]] = {}
 
     for report in viewport_reports:
         width = int(report["viewport"]["width"])
+        report_host_id = report.get("host_id")
+        report_component_id = report.get("component_id")
+        report_contract_path = report.get("contract_path")
+        report_source_path = report.get("source_path")
+        report_source_kind = report.get("source_kind")
+        report_url = report.get("url")
         for scenario_run in report["scenario_runs"]:
             scenario_id = scenario_run["scenario_id"]
             for advisory in scenario_run.get("advisories", []):
                 advisory_key = (advisory["kind"], advisory.get("surface_selector") or "<surface>")
+                advisory_signal_key = signal_key_for_advisory(advisory)
                 item = advisories.setdefault(
                     advisory_key,
                     {
                         **{key: value for key, value in advisory.items() if key != "artifact_path"},
+                        "signal_key": advisory_signal_key,
                         "artifact_paths": [],
                         "representative_artifact_path": None,
                         "viewport_widths": [],
                         "viewport_intervals": [],
                     },
                 )
+                trust = trust_metadata_for_signal(advisory_signal_key, calibration)
+                if trust is not None:
+                    item.update(trust)
                 if width not in item["viewport_widths"]:
                     item["viewport_widths"].append(width)
                 artifact_path = advisory.get("artifact_path")
@@ -132,14 +157,21 @@ def build_v4_report(
             for rule in scenario_run["rule_results"]:
                 scenario_trace = _scenario_trace_for_rule(scenario_run, rule)
                 first_failed_step = _first_failed_step(scenario_trace)
-                rule_key = (scenario_id, rule["rule_id"])
+                rule_key = (str(report_host_id or rule.get("host_id") or ""), scenario_id, rule["rule_id"])
                 rollup = rule_rollups.setdefault(
                     rule_key,
                     {
+                        "host_id": report_host_id or rule.get("host_id"),
+                        "component_id": rule.get("component_id") or report_component_id,
+                        "contract_path": rule.get("contract_path") or report_contract_path,
+                        "source_path": report_source_path,
+                        "source_kind": report_source_kind,
+                        "url": report_url,
                         "scenario_id": scenario_id,
                         "rule_id": rule["rule_id"],
                         "intent": rule.get("description"),
                         "evaluation_mode": rule.get("evaluation_mode", "snapshot"),
+                        "origin": rule.get("origin", "page"),
                         "ok": True,
                         "failure_count": 0,
                         "failing_widths": [],
@@ -163,6 +195,7 @@ def build_v4_report(
                     scenario_search_terms = _scenario_search_terms(scenario_trace, first_failed_step)
                     scenario_file_candidates = _scenario_file_candidates(repo_files, scenario_search_terms)
                     target_key = (
+                        str(report_host_id or rule.get("host_id") or ""),
                         scenario_id,
                         rule["rule_id"],
                         failure["code"],
@@ -175,8 +208,16 @@ def build_v4_report(
                             "scenario_id": scenario_id,
                             "rule_id": rule["rule_id"],
                             "evaluation_mode": rule.get("evaluation_mode", "snapshot"),
+                            "origin": rule.get("origin", "page"),
+                            "host_id": report_host_id or rule.get("host_id"),
+                            "component_id": rule.get("component_id") or report_component_id,
+                            "contract_path": rule.get("contract_path") or report_contract_path,
+                            "source_path": report_source_path,
+                            "source_kind": report_source_kind,
+                            "url": report_url,
                             "intent": rule.get("description"),
                             "query": rule.get("query"),
+                            "root_query": rule.get("root_query"),
                             "scenario_trace": scenario_trace,
                             "scenario_timeline": scenario_timeline,
                             "first_failed_step": first_failed_step,
@@ -185,6 +226,7 @@ def build_v4_report(
                             "scenario_file_candidates": scenario_file_candidates,
                             "expectation_kind": failure.get("expectation_kind"),
                             "failure_code": failure["code"],
+                            "signal_key": f"blocking:{str(failure.get('expectation_kind') or 'unknown')}:{failure['code']}",
                             "primary_selector": primary_selector,
                             "matched_selectors": rule.get("matched_selectors", []),
                             "component_query": rule.get("component_query"),
@@ -205,6 +247,9 @@ def build_v4_report(
                             "failing_intervals": [],
                             "first_representative_width": None,
                             "diagnostics": diagnostics,
+                            "score_dimensions": [],
+                            "success_conditions": [],
+                            "replay_command": None,
                             "priority": 0,
                         },
                     )
@@ -217,6 +262,9 @@ def build_v4_report(
                         target["representative_artifact_path"] = artifact_path
                     if target["critique"] is None and failure.get("critique") is not None:
                         target["critique"] = failure["critique"]
+                    trust = trust_metadata_for_signal(signal_key_for_target(target), calibration)
+                    if trust is not None:
+                        target.update(trust)
 
     for rollup in rule_rollups.values():
         rollup["failing_intervals"] = _compress_widths(rollup["failing_widths"])
@@ -239,6 +287,9 @@ def build_v4_report(
         target["first_representative_width"] = (
             target["failing_widths"][0] if target["failing_widths"] else None
         )
+        target["score_dimensions"] = _score_dimensions_for_target(target)
+        target["success_conditions"] = _success_conditions_for_target(target)
+        target["replay_command"] = _replay_command_for_target(run_manifest_path, target)
 
     ordered_targets.sort(
         key=lambda target: (
@@ -258,6 +309,13 @@ def build_v4_report(
         "ok": ok,
         "ruleset_path": str(Path(ruleset_path)),
         "out_dir": str(Path(out_dir)),
+        "run_manifest_path": run_manifest_path,
+        "design_config": design_config,
+        "design_config_path": design_config.get("path") if isinstance(design_config, dict) else None,
+        "calibration_path": str((repo_root / "examples" / "stress-catalog" / "calibration" / "out" / "calibration.json").resolve())
+        if calibration is not None
+        else None,
+        "score_entry": score_entry,
         "viewport_runs": viewport_reports,
         "rules": list(rule_rollups.values()),
         "repair_targets": ordered_targets,
@@ -283,6 +341,10 @@ def build_repair_bundle(report: dict[str, Any]) -> dict[str, Any]:
         "ok": report["ok"],
         "ruleset_path": report["ruleset_path"],
         "out_dir": report["out_dir"],
+        "run_manifest_path": report.get("run_manifest_path"),
+        "design_config_path": report.get("design_config_path"),
+        "calibration_path": report.get("calibration_path"),
+        "score_entry": report.get("score_entry"),
         "target_count": len(targets),
         "advisory_count": len(advisories),
         "scenario_ids": sorted({target["scenario_id"] for target in targets}),
@@ -300,6 +362,9 @@ def build_repair_prompt(bundle: dict[str, Any]) -> str:
         "",
         f"- Ruleset: `{bundle['ruleset_path']}`",
         f"- Output dir: `{bundle['out_dir']}`",
+        f"- Replay manifest: `{bundle.get('run_manifest_path') or '<none>'}`",
+        f"- Design config: `{bundle.get('design_config_path') or '<none>'}`",
+        f"- Calibration: `{bundle.get('calibration_path') or '<none>'}`",
         f"- Blocking repair targets: {bundle['target_count']}",
         f"- Advisory findings: {bundle.get('advisory_count', 0)}",
         "",
@@ -308,7 +373,7 @@ def build_repair_prompt(bundle: dict[str, Any]) -> str:
         "2. Inspect the reported root cause and suspect selectors before changing code.",
         "3. Search the repo for the blame candidates to find the rendering and layout code.",
         "4. Fix the UI so the intent holds at the failing widths and scenarios without regressing passing checks.",
-        "5. Re-run `cassius2 check` and confirm the blocking targets disappear.",
+        "5. Re-run the recorded manifest so the next result is comparable to this one.",
         "",
     ]
 
@@ -355,17 +420,36 @@ def build_repair_prompt(bundle: dict[str, Any]) -> str:
                 f"- Scenario: `{target['scenario_id']}`",
                 f"- Intent: {target['intent']}",
                 f"- Root cause: `{diagnostics['root_cause_kind']}` (confidence {diagnostics['confidence']})",
+                f"- Trust: `{target.get('trust_level') or 'uncalibrated'}`"
+                + (
+                    f" (precision {target.get('calibration_precision')}, recall {target.get('calibration_recall')}, samples {target.get('calibration_sample_count')})"
+                    if target.get("signal_key")
+                    else ""
+                ),
                 f"- Failure: `{target['failure_code']}` / `{target.get('expectation_kind')}`",
                 f"- Reproduce at width: `{target['first_representative_width']}`",
                 f"- Suspect selector: `{lead_selector or target.get('primary_selector') or '<none>'}`",
                 f"- Component selector: `{target.get('component_selector') or '<none>'}`",
+                f"- Contract origin: `{target.get('contract_path') or target.get('source_path') or '<page ruleset>'}`",
+                f"- Component id: `{target.get('component_id') or '<none>'}`",
+                f"- Host id: `{target.get('host_id') or '<none>'}`",
                 f"- Artifact: `{target.get('representative_artifact_path') or '<none>'}`",
                 f"- Blame candidates: {', '.join(f'`{item}`' for item in diagnostics['repo_blame_candidates']) or '`<none>`'}",
                 f"- Likely files: {', '.join(f'`{item}`' for item in target.get('repo_file_candidates', [])) or '`<none>`'}",
                 f"- Scenario files: {', '.join(f'`{item}`' for item in target.get('scenario_file_candidates', [])) or '`<none>`'}",
+                f"- Replay: `{target.get('replay_command') or '<none>'}`",
+                f"- Signal key: `{target.get('signal_key') or '<none>'}`",
                 f"- Critique: {target.get('critique') or 'No critique recorded.'}",
             ]
         )
+        if target.get("score_dimensions"):
+            lines.append(
+                f"- Score dimensions under pressure: {', '.join(f'`{item}`' for item in target['score_dimensions'])}"
+            )
+        if target.get("success_conditions"):
+            lines.append("- Success conditions:")
+            for item in target["success_conditions"]:
+                lines.append(f"  - {item}")
         failed_step = target.get("first_failed_step")
         if isinstance(failed_step, dict):
             matched_before = failed_step.get("matched_selectors_before") or []
@@ -394,7 +478,13 @@ def build_repair_prompt(bundle: dict[str, Any]) -> str:
             lines.extend(
                 [
                     f"- `{advisory['kind']}` on `{advisory.get('surface_selector') or '<surface>'}` "
-                    f"across widths {advisory['viewport_widths']}: {advisory['critique']}",
+                    f"across widths {advisory['viewport_widths']}: {advisory['critique']}"
+                    + (
+                        f" Trust `{advisory.get('trust_level')}` "
+                        f"(precision {advisory.get('calibration_precision')}, recall {advisory.get('calibration_recall')}, samples {advisory.get('calibration_sample_count')})."
+                        if advisory.get("signal_key")
+                        else ""
+                    ),
                 ]
             )
             unused_regions = metrics.get("unused_regions") or []
@@ -725,6 +815,47 @@ def _merge_moves(dynamic_moves: list[str], fallback_moves: tuple[str, ...]) -> l
             continue
         merged.append(move)
     return merged
+
+
+def _score_dimensions_for_target(target: dict[str, Any]) -> list[str]:
+    ordered: list[str] = []
+    for scope in target.get("debug_scope", []) or []:
+        for dimension in _FAILURE_SCOPE_DIMENSIONS.get(scope, ()):
+            if dimension not in ordered:
+                ordered.append(dimension)
+    diagnostics = target.get("diagnostics") or {}
+    for scope in diagnostics.get("repair_scope_tags", []) or []:
+        for dimension in _FAILURE_SCOPE_DIMENSIONS.get(scope, ()):
+            if dimension not in ordered:
+                ordered.append(dimension)
+    if not ordered:
+        ordered.append("working_surface")
+    return ordered
+
+
+def _success_conditions_for_target(target: dict[str, Any]) -> list[str]:
+    conditions: list[str] = []
+    if target.get("intent"):
+        conditions.append(str(target["intent"]))
+    if target.get("failing_intervals"):
+        intervals = ", ".join(
+            f"{item['from']}-{item['to']}" if item["from"] != item["to"] else str(item["from"])
+            for item in target["failing_intervals"]
+        )
+        conditions.append(f"Re-run widths {intervals} and confirm this target disappears.")
+    if target.get("expectation_kind"):
+        conditions.append(f"`{target['expectation_kind']}` should pass for `{target['rule_id']}`.")
+    return conditions[:3]
+
+
+def _replay_command_for_target(run_manifest_path: str | None, target: dict[str, Any]) -> str | None:
+    if not isinstance(run_manifest_path, str) or not run_manifest_path:
+        return None
+    command = f"cassius2 check --replay-manifest {run_manifest_path}"
+    scenario_id = target.get("scenario_id")
+    if isinstance(scenario_id, str) and scenario_id and scenario_id != "initial":
+        command += f" --scenario {scenario_id}"
+    return command
 
 
 def _advisory_focus_selector(advisory: dict[str, Any]) -> str | None:

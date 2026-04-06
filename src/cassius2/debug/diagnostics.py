@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..design import DesignConfig
 from ..ir.model import LayoutNode, PageSnapshot, Rect
 from ..props.core import PropertyChecker
+from ..props.rules import CssQuery
 
 _LEAF_TAGS = {
     "a",
@@ -218,7 +220,7 @@ def build_failure_diagnostics(rule: dict[str, Any], failure: dict[str, Any]) -> 
     }
 
 
-def detect_visual_advisories(snapshot: PageSnapshot) -> list[dict[str, Any]]:
+def detect_visual_advisories(snapshot: PageSnapshot, design_config: DesignConfig | None = None) -> list[dict[str, Any]]:
     checker = PropertyChecker(snapshot)
     surface = _select_working_surface(snapshot, checker)
     advisories: list[dict[str, Any]] = []
@@ -269,7 +271,7 @@ def detect_visual_advisories(snapshot: PageSnapshot) -> list[dict[str, Any]]:
                 }
             )
 
-    wide_measure = _select_wide_measure(snapshot, checker)
+    wide_measure = _select_wide_measure(snapshot, checker, design_config=design_config)
     if wide_measure is not None:
         node, max_width, line_count = wide_measure
         selector = checker.primary_selector(node)
@@ -284,6 +286,10 @@ def detect_visual_advisories(snapshot: PageSnapshot) -> list[dict[str, Any]]:
                     "viewport_width": snapshot.metadata.viewport_width,
                     "line_count": line_count,
                     "line_width_ratio": round(max_width / max(snapshot.metadata.viewport_width, 1), 3),
+                    "threshold_ratio": round(
+                        (design_config.reading_measure_max_ratio if design_config is not None else 0.72),
+                        3,
+                    ),
                 },
                 "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
             }
@@ -328,12 +334,12 @@ def detect_visual_advisories(snapshot: PageSnapshot) -> list[dict[str, Any]]:
             }
         )
 
-    spacing_fragmentation = _select_spacing_scale_fragmentation(snapshot, checker)
+    spacing_fragmentation = _select_spacing_scale_fragmentation(snapshot, checker, design_config=design_config)
     if spacing_fragmentation is not None:
-        selector, grid_base, distinct_values, off_grid_values, sample_count = spacing_fragmentation
+        selector, grid_base, distinct_values, off_grid_values, sample_count, kind = spacing_fragmentation
         advisories.append(
             {
-                "kind": "spacing-scale-fragmented",
+                "kind": kind,
                 "severity": "low",
                 "confidence": 0.76,
                 "surface_selector": selector,
@@ -343,16 +349,20 @@ def detect_visual_advisories(snapshot: PageSnapshot) -> list[dict[str, Any]]:
                     "off_grid_values": off_grid_values,
                     "sample_count": sample_count,
                 },
-                "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+                "critique": (
+                    "The first view uses several spacing values that drift off the configured spacing scale."
+                    if design_config is not None
+                    else "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven."
+                ),
             }
         )
 
-    typography_fragmentation = _select_typography_ramp_fragmentation(snapshot, checker)
+    typography_fragmentation = _select_typography_ramp_fragmentation(snapshot, checker, design_config=design_config)
     if typography_fragmentation is not None:
-        selector, unique_sizes, micro_step_count, sample_count = typography_fragmentation
+        selector, unique_sizes, micro_step_count, sample_count, kind = typography_fragmentation
         advisories.append(
             {
-                "kind": "typography-ramp-fragmented",
+                "kind": kind,
                 "severity": "low",
                 "confidence": 0.73,
                 "surface_selector": selector,
@@ -361,7 +371,47 @@ def detect_visual_advisories(snapshot: PageSnapshot) -> list[dict[str, Any]]:
                     "micro_step_count": micro_step_count,
                     "sample_count": sample_count,
                 },
-                "critique": "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy.",
+                "critique": (
+                    "The first view uses font sizes that drift off the configured type ramp."
+                    if design_config is not None
+                    else "The first view uses many closely spaced font sizes instead of a cleaner type ramp, which can blur hierarchy."
+                ),
+            }
+        )
+
+    radius_shadow_drift = _select_radius_shadow_drift(snapshot, checker, design_config=design_config)
+    if radius_shadow_drift is not None:
+        selector, radius_values, shadow_values = radius_shadow_drift
+        advisories.append(
+            {
+                "kind": "radius-shadow-token-drift",
+                "severity": "low",
+                "confidence": 0.75,
+                "surface_selector": selector,
+                "observed_metrics": {
+                    "off_token_radius_values": radius_values,
+                    "off_token_shadow_values": shadow_values,
+                },
+                "critique": "Visible cards or bands use radius or shadow values that drift off the configured design tokens.",
+            }
+        )
+
+    hit_target_drift = _select_hit_target_drift(snapshot, checker, design_config=design_config)
+    if hit_target_drift is not None:
+        selector, min_width, min_height, actual_width, actual_height = hit_target_drift
+        advisories.append(
+            {
+                "kind": "hit-target-below-system-minimum",
+                "severity": "medium",
+                "confidence": 0.82,
+                "surface_selector": selector,
+                "observed_metrics": {
+                    "min_width": round(min_width, 2),
+                    "min_height": round(min_height, 2),
+                    "actual_width": round(actual_width, 2),
+                    "actual_height": round(actual_height, 2),
+                },
+                "critique": "A first-view interactive control is smaller than the configured minimum hit target.",
             }
         )
 
@@ -422,6 +472,9 @@ def detect_visual_advisories(snapshot: PageSnapshot) -> list[dict[str, Any]]:
 
 
 def _select_working_surface(snapshot: PageSnapshot, checker: PropertyChecker) -> LayoutNode | None:
+    hinted = _hinted_node(snapshot, checker, "workingSurface")
+    if hinted is not None and hinted.bounds is not None:
+        return hinted
     if snapshot.root is None:
         return None
     root_document_index = snapshot.root.ref.document_index
@@ -681,7 +734,12 @@ def _rect_json(rect: Any) -> dict[str, float] | None:
     }
 
 
-def _select_wide_measure(snapshot: PageSnapshot, checker: PropertyChecker) -> LayoutNode | None | tuple[LayoutNode, float, int]:
+def _select_wide_measure(
+    snapshot: PageSnapshot,
+    checker: PropertyChecker,
+    *,
+    design_config: DesignConfig | None = None,
+) -> LayoutNode | None | tuple[LayoutNode, float, int]:
     if snapshot.root is None:
         return None
     root_document_index = snapshot.root.ref.document_index
@@ -701,7 +759,8 @@ def _select_wide_measure(snapshot: PageSnapshot, checker: PropertyChecker) -> La
         if len(text_boxes) < 2:
             continue
         max_width = max(box.width for box in text_boxes)
-        if max_width <= snapshot.metadata.viewport_width * 0.72:
+        max_ratio = design_config.reading_measure_max_ratio if design_config is not None else 0.72
+        if max_width <= snapshot.metadata.viewport_width * max_ratio:
             continue
         candidates.append((max_width, bounds.y, node, len(text_boxes)))
     if not candidates:
@@ -843,7 +902,9 @@ def _cluster_height(nodes: list[LayoutNode]) -> float:
 def _select_spacing_scale_fragmentation(
     snapshot: PageSnapshot,
     checker: PropertyChecker,
-) -> tuple[str | None, int, list[int], list[int], int] | None:
+    *,
+    design_config: DesignConfig | None = None,
+) -> tuple[str | None, int, list[int], list[int], int, str] | None:
     if snapshot.root is None:
         return None
     root_document_index = snapshot.root.ref.document_index
@@ -875,21 +936,31 @@ def _select_spacing_scale_fragmentation(
     if len(unique_values) < 5:
         return None
 
-    best_base = min((4, 8), key=lambda base: (len([value for value in unique_values if value % base != 0]), base))
-    off_grid_values = [value for value in unique_values if value % best_base != 0]
-    off_grid_sample_count = sum(1 for value in values if value % best_base != 0)
+    if design_config is not None:
+        configured_values = sorted({int(round(value)) for value in design_config.spacing_scale})
+        best_base = configured_values[0] if configured_values else 4
+        off_grid_values = [value for value in unique_values if _distance_to_numeric_tokens(value, configured_values) > 1.0]
+        off_grid_sample_count = sum(1 for value in values if _distance_to_numeric_tokens(value, configured_values) > 1.0)
+        kind = "spacing-token-drift"
+    else:
+        best_base = min((4, 8), key=lambda base: (len([value for value in unique_values if value % base != 0]), base))
+        off_grid_values = [value for value in unique_values if value % best_base != 0]
+        off_grid_sample_count = sum(1 for value in values if value % best_base != 0)
+        kind = "spacing-scale-fragmented"
     if len(off_grid_values) < 3:
         return None
     if off_grid_sample_count / max(len(values), 1) < 0.28:
         return None
     selector = selector_by_value.get(off_grid_values[0])
-    return selector, best_base, unique_values[:10], off_grid_values[:6], len(values)
+    return selector, best_base, unique_values[:10], off_grid_values[:6], len(values), kind
 
 
 def _select_typography_ramp_fragmentation(
     snapshot: PageSnapshot,
     checker: PropertyChecker,
-) -> tuple[str | None, list[int], int, int] | None:
+    *,
+    design_config: DesignConfig | None = None,
+) -> tuple[str | None, list[int], int, int, str] | None:
     if snapshot.root is None:
         return None
     root_document_index = snapshot.root.ref.document_index
@@ -922,11 +993,87 @@ def _select_typography_ramp_fragmentation(
     unique_sizes = sorted(set(sizes))
     if len(unique_sizes) < 5:
         return None
-    micro_step_count = sum(1 for left, right in zip(unique_sizes, unique_sizes[1:]) if 0 < right - left <= 2)
-    if micro_step_count < 3:
-        return None
+    if design_config is not None:
+        configured_sizes = sorted({int(round(value)) for value in design_config.typography_ramp})
+        micro_step_count = sum(1 for value in unique_sizes if _distance_to_numeric_tokens(value, configured_sizes) > 1.0)
+        kind = "typography-ramp-drift"
+        if micro_step_count < 2:
+            return None
+    else:
+        micro_step_count = sum(1 for left, right in zip(unique_sizes, unique_sizes[1:]) if 0 < right - left <= 2)
+        kind = "typography-ramp-fragmented"
+        if micro_step_count < 3:
+            return None
     selector = selector_by_size.get(unique_sizes[0])
-    return selector, unique_sizes[:10], micro_step_count, len(sizes)
+    return selector, unique_sizes[:10], micro_step_count, len(sizes), kind
+
+
+def _select_radius_shadow_drift(
+    snapshot: PageSnapshot,
+    checker: PropertyChecker,
+    *,
+    design_config: DesignConfig | None = None,
+) -> tuple[str | None, list[float], list[str]] | None:
+    if design_config is None or snapshot.root is None:
+        return None
+    root_document_index = snapshot.root.ref.document_index
+    radius_values: dict[float, str | None] = {}
+    shadow_values: dict[str, str | None] = {}
+
+    for node in snapshot.all_nodes:
+        if node.ref.document_index != root_document_index:
+            continue
+        if node.bounds is None or node.bounds.is_empty or checker.visible_rect(node) is None:
+            continue
+        top = (checker.visible_rect(node).y if checker.visible_rect(node) is not None else 0) - snapshot.viewport_rect.y
+        if top > snapshot.metadata.viewport_height * 0.8:
+            continue
+        radius = _style_px(checker._style(node, "border-top-left-radius"))
+        if radius is not None and radius > 0 and _distance_to_numeric_tokens(radius, design_config.radius_tokens) > 1.0:
+            radius_values.setdefault(round(radius, 2), checker.primary_selector(node))
+        shadow = str(checker._style(node, "box-shadow") or "").strip()
+        if shadow and shadow != "none" and design_config.shadow_tokens and shadow not in design_config.shadow_tokens:
+            shadow_values.setdefault(shadow, checker.primary_selector(node))
+
+    if not radius_values and not shadow_values:
+        return None
+    selector = next(iter(radius_values.values()), None) or next(iter(shadow_values.values()), None)
+    return selector, sorted(radius_values.keys())[:6], list(shadow_values.keys())[:4]
+
+
+def _select_hit_target_drift(
+    snapshot: PageSnapshot,
+    checker: PropertyChecker,
+    *,
+    design_config: DesignConfig | None = None,
+) -> tuple[str | None, float, float, float, float] | None:
+    if design_config is None or snapshot.root is None:
+        return None
+    root_document_index = snapshot.root.ref.document_index
+    candidates: list[tuple[float, float, str | None]] = []
+
+    for node in snapshot.all_nodes:
+        if node.ref.document_index != root_document_index:
+            continue
+        if not _is_interactive_control(node, checker, snapshot):
+            continue
+        bounds = node.bounds
+        if bounds is None or bounds.is_empty:
+            continue
+        if bounds.width >= design_config.min_hit_width and bounds.height >= design_config.min_hit_height:
+            continue
+        candidates.append((bounds.width, bounds.height, checker.primary_selector(node)))
+
+    if not candidates:
+        return None
+    actual_width, actual_height, selector = min(candidates, key=lambda item: (item[0] * item[1], item[0], item[1]))
+    return selector, design_config.min_hit_width, design_config.min_hit_height, actual_width, actual_height
+
+
+def _distance_to_numeric_tokens(value: float, tokens: tuple[float, ...] | list[int]) -> float:
+    if not tokens:
+        return value
+    return min(abs(float(token) - value) for token in tokens)
 
 
 def _select_underfilled_hero_band(
@@ -997,6 +1144,9 @@ def _headline_measure_for_band(
 
 
 def _find_hero_band(snapshot: PageSnapshot, checker: PropertyChecker) -> LayoutNode | None:
+    hinted = _hinted_node(snapshot, checker, "hero")
+    if hinted is not None and hinted.bounds is not None:
+        return hinted
     if snapshot.root is None:
         return None
     root_document_index = snapshot.root.ref.document_index
@@ -1064,3 +1214,20 @@ def _unused_regions_within(container: Rect | None, content: Rect | None) -> list
     if unused.is_empty:
         return []
     return [_rect_json(unused)] if _rect_json(unused) is not None else []
+
+
+def _hinted_node(snapshot: PageSnapshot, checker: PropertyChecker, key: str) -> LayoutNode | None:
+    instrumentation = snapshot.instrumentation
+    if instrumentation is None or not instrumentation.hints_available:
+        return None
+    selector = instrumentation.hints.get(key)
+    if not isinstance(selector, str) or not selector.strip():
+        return None
+    try:
+        matches = checker.select(CssQuery(selector.strip()))
+    except Exception:
+        return None
+    for node in matches:
+        if checker.visible_rect(node) is not None:
+            return node
+    return matches[0] if matches else None

@@ -39,6 +39,26 @@ type State = {
   selectedMilestoneId: string;
 };
 
+type CassiusBridgeState = {
+  filters: {
+    query: string;
+    owner: Owner | "all";
+    criticalOnly: boolean;
+  };
+  selected: {
+    id: string;
+    owner: Owner;
+    phaseId: PhaseId;
+    trackId: TrackId;
+    critical: boolean;
+  };
+  counts: {
+    visible: number;
+    critical: number;
+    tracks: number;
+  };
+};
+
 const phases: Array<{ id: PhaseId; label: string; cue: string }> = [
   { id: "prep", label: "Prep", cue: "Shape the narrative and dependencies." },
   { id: "review", label: "Review", cue: "Pressure test the plan with partners." },
@@ -51,13 +71,13 @@ const phases: Array<{ id: PhaseId; label: string; cue: string }> = [
 const tracks: Track[] = [
   {
     id: "narrative",
-    title: "Narrative Orbit and launch framing",
+    title: "Narrative orbit and launch framing",
     accent: "sun",
     objective: "Keep message, launch story, and customer framing aligned."
   },
   {
     id: "pipeline",
-    title: "Pipeline integrity and approvals chain",
+    title: "Pipeline integrity and approvals",
     accent: "sea",
     objective: "Hold the delivery chain together from data handoff through approvals."
   },
@@ -242,6 +262,10 @@ function ensureSelection(visible: Milestone[]): Milestone {
   return selected;
 }
 
+function selectedMilestoneForState(visible: Milestone[]): Milestone {
+  return visible.find((milestone) => milestone.id === state.selectedMilestoneId) ?? visible[0] ?? milestones[0];
+}
+
 function renderApp(options: RenderOptions = {}): void {
   const visibleMilestones = getVisibleMilestones();
   const selected = ensureSelection(visibleMilestones);
@@ -259,14 +283,14 @@ function renderApp(options: RenderOptions = {}): void {
       data-selected-phase="${selected.phaseId}"
       data-selected-owner="${selected.owner}"
     >
-      <header class="hero-panel">
+      <header class="hero-panel" data-cassius-slot="hero">
         <p class="eyebrow">Launch Room</p>
         <div class="hero-grid">
           <section class="hero-copy">
             <h1>Run the launch window like a live control room, not a loose checklist.</h1>
             <p class="lede">
-              Track message, approvals, and support readiness in one surface. The board keeps the
-              critical checkpoint selected and mirrors the state so cassius2 can verify the real flow.
+              Track message, approvals, and support readiness in one live surface. The board keeps
+              the critical checkpoint selected so cassius2 can verify the real flow.
             </p>
           </section>
           <aside class="hero-side">
@@ -304,12 +328,12 @@ function renderApp(options: RenderOptions = {}): void {
         </div>
       </header>
       <section class="workspace">
-        <section class="board-panel">
+        <section class="board-panel" data-cassius-surface="working">
           <div class="board-toolbar">
-            <div class="toolbar-copy">
+            <div class="toolbar-copy" data-cassius-slot="toolbar-copy">
               <p class="eyebrow">Control bar</p>
               <h2>Launch checkpoints</h2>
-              <p class="room-status" id="room-status">
+              <p class="room-status" id="room-status" data-cassius-slot="status">
                 ${visibleMilestones.length} checkpoints · ${activeTracks} tracks · ${selected.title}.
               </p>
             </div>
@@ -355,7 +379,7 @@ function renderApp(options: RenderOptions = {}): void {
             </div>
           </div>
         </section>
-        <aside class="detail-rail" id="detail-panel">
+        <aside class="detail-rail" id="detail-panel" data-cassius-surface="detail">
           <p class="eyebrow">Selected checkpoint</p>
           <h2 id="detail-title">${selected.title}</h2>
           <p class="detail-summary">${selected.summary}</p>
@@ -439,6 +463,7 @@ function renderMilestoneCard(milestone: Milestone, selectedId: string, accent: s
     <button
       class="milestone-card ${selectedId === milestone.id ? "is-selected" : ""}"
       id="milestone-${milestone.id}"
+      data-cassius-component="milestone-card"
       data-milestone-id="${milestone.id}"
       data-owner="${milestone.owner}"
       data-phase="${milestone.phaseId}"
@@ -522,6 +547,30 @@ function wireInteractions(): void {
   });
 }
 
+function currentBridgeState(): CassiusBridgeState {
+  const visibleMilestones = getVisibleMilestones();
+  const selected = selectedMilestoneForState(visibleMilestones);
+  return {
+    filters: {
+      query: state.query,
+      owner: state.owner,
+      criticalOnly: state.criticalOnly,
+    },
+    selected: {
+      id: selected.id,
+      owner: selected.owner,
+      phaseId: selected.phaseId,
+      trackId: selected.trackId,
+      critical: selected.critical,
+    },
+    counts: {
+      visible: visibleMilestones.length,
+      critical: visibleMilestones.filter((milestone) => milestone.critical).length,
+      tracks: new Set(visibleMilestones.map((milestone) => milestone.trackId)).size,
+    },
+  };
+}
+
 function phaseLabel(phaseId: PhaseId): string {
   return phases.find((phase) => phase.id === phaseId)?.label ?? phaseId;
 }
@@ -533,5 +582,23 @@ function escapeAttr(value: string): string {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 }
+
+(
+  window as Window & {
+    __cassius?: {
+      version: number;
+      getState: () => CassiusBridgeState;
+      getHints: () => Record<string, string>;
+    };
+  }
+).__cassius = {
+  version: 1,
+  getState: () => currentBridgeState(),
+  getHints: () => ({
+    workingSurface: '[data-cassius-surface="working"]',
+    hero: '[data-cassius-slot="hero"]',
+    primaryAction: "#new-launch-note",
+  }),
+};
 
 renderApp();

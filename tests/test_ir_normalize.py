@@ -112,3 +112,53 @@ def test_normalize_capture_uses_explicit_scroll_fallbacks() -> None:
 
     assert snapshot.metadata.scroll_x == 12
     assert snapshot.metadata.scroll_y == 180
+
+
+def test_normalize_capture_preserves_optional_instrumentation() -> None:
+    artifacts = CaptureArtifacts(
+        url="https://example.test",
+        title="Instrumented",
+        html="<html><body><div id='app'></div></body></html>",
+        viewport=ViewportConfig(width=320, height=200),
+        raw_snapshot={
+            "strings": ["HTML", "", "main-frame"],
+            "documents": [
+                {
+                    "frameId": 2,
+                    "nodes": {
+                        "parentIndex": [-1],
+                        "nodeType": [1],
+                        "nodeName": [0],
+                        "nodeValue": [1],
+                        "backendNodeId": [100],
+                        "attributes": [[]],
+                    },
+                    "layout": {
+                        "nodeIndex": [0],
+                        "bounds": [[0, 0, 320, 200]],
+                        "styles": [[]],
+                        "text": [-1],
+                        "paintOrders": [0],
+                    },
+                    "textBoxes": {},
+                }
+            ],
+        },
+        raw_ax_tree=None,
+        raw_instrumentation={
+            "version": 1,
+            "state": {"selected": {"id": "card-2"}},
+            "state_available": True,
+            "hints": {"workingSurface": "#app"},
+            "hints_available": True,
+            "errors": ["getHints: noop"],
+        },
+    )
+
+    snapshot = normalize_capture(artifacts)
+
+    assert snapshot.instrumentation is not None
+    assert snapshot.instrumentation.state_available is True
+    assert snapshot.instrumentation.state == {"selected": {"id": "card-2"}}
+    assert snapshot.instrumentation.hints["workingSurface"] == "#app"
+    assert snapshot.instrumentation.errors == ("getHints: noop",)

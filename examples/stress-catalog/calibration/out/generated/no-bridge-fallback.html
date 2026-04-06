@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>No Bridge Board</title>
+    <style>
+      :root { --paper: #f3efe7; --ink: #1e1915; --muted: #675e54; --line: rgba(30,25,21,0.1); }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f8f3ed 0%, #ece3d8 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+      main { width: min(1080px, calc(100vw - 28px)); margin: 0 auto; padding: 24px 0 40px; display: grid; gap: 18px; }
+      .band, .board { border: 1px solid var(--line); border-radius: 28px; background: rgba(255,250,244,0.9); box-shadow: 0 22px 50px rgba(30,25,21,0.08); }
+      .band { padding: 22px; display: grid; gap: 10px; }
+      .board { padding: 18px; display: grid; gap: 14px; }
+      .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+      h1, h2 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; line-height: 0.98; letter-spacing: -0.03em; }
+      h1 { max-width: 18ch; font-size: clamp(2rem, 4vw, 3.5rem); }
+      p { margin: 0; color: var(--muted); line-height: 1.5; max-width: 56ch; }
+      .stack { display: grid; gap: 10px; }
+      .card { padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,0.86); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="band">
+        <p class="eyebrow">Fallback</p>
+        <h1>A clean board without a verifier bridge should still pass ordinary rules.</h1>
+        <p>This case keeps the bridge absent on purpose so calibration can prove the heuristic fallback stays quiet.</p>
+      </section>
+      <section class="board" id="no-bridge-board">
+        <p class="eyebrow">Working surface</p>
+        <div class="stack">
+          <article class="card"><h2>Visible queue</h2><p>Two cards stay comfortably inside the first viewport.</p></article>
+          <article class="card"><h2>Quiet heuristics</h2><p>No explicit bridge is present here, so verifier fallback should remain stable.</p></article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

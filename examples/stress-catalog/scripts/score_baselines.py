@@ -113,7 +113,11 @@ def advisory_penalty(advisory: dict[str, Any]) -> float:
         "heading-stack-gap-too-tight": 7.0,
         "reading-measure-too-wide": 4.0,
         "spacing-scale-fragmented": 3.0,
+        "spacing-token-drift": 3.0,
         "typography-ramp-fragmented": 3.0,
+        "typography-ramp-drift": 3.0,
+        "radius-shadow-token-drift": 4.0,
+        "hit-target-below-system-minimum": 8.0,
         "heading-scale-too-flat": 4.0,
         "control-cluster-overcrowded": 5.0,
         "chart-label-gap-too-tight": 10.0,
@@ -141,6 +145,17 @@ def advisory_penalty(advisory: dict[str, Any]) -> float:
         penalty += max(0.0, (4.0 - float(metrics.get("gap_px", 4.0))) * 1.5)
     elif kind == "reading-measure-too-wide":
         penalty += max(0.0, (float(metrics.get("line_width_ratio", 0.65)) - 0.65) * 24.0)
+    elif kind == "spacing-token-drift":
+        penalty += max(0.0, (len(metrics.get("off_grid_values") or []) - 2) * 1.4)
+    elif kind == "typography-ramp-drift":
+        penalty += max(0.0, (float(metrics.get("micro_step_count", 2.0)) - 2.0) * 2.0)
+    elif kind == "radius-shadow-token-drift":
+        penalty += max(0.0, (len(metrics.get("off_token_radius_values") or []) + len(metrics.get("off_token_shadow_values") or []) - 1) * 2.0)
+    elif kind == "hit-target-below-system-minimum":
+        penalty += max(
+            0.0,
+            ((float(metrics.get("min_width", 44.0)) - float(metrics.get("actual_width", 44.0))) + (float(metrics.get("min_height", 44.0)) - float(metrics.get("actual_height", 44.0)))) * 0.75,
+        )
     elif kind == "chart-label-gap-too-tight":
         penalty += max(0.0, (3.0 - float(metrics.get("gap_px", 3.0))) * 2.0)
     elif kind == "chart-annotation-on-mark":

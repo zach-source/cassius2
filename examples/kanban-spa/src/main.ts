@@ -42,6 +42,27 @@ type RenderOptions = {
   selectionEnd?: number | null;
 };
 
+type CassiusBridgeState = {
+  filters: {
+    query: string;
+    owner: Owner | "all";
+    blockersOnly: boolean;
+    compact: boolean;
+  };
+  selected: {
+    id: string;
+    owner: Owner;
+    laneId: LaneId;
+    columnId: ColumnId;
+    blocked: boolean;
+  };
+  counts: {
+    visible: number;
+    blocked: number;
+    build: number;
+  };
+};
+
 const columns: Array<{ id: ColumnId; label: string; tone: string }> = [
   { id: "intake", label: "Intake", tone: "salt" },
   { id: "shape", label: "Shaping", tone: "sea" },
@@ -268,19 +289,15 @@ function filteredTasks(): Task[] {
   });
 }
 
-function taskById(taskId: string): Task {
-  const task = tasks.find((candidate) => candidate.id === taskId);
-  if (!task) {
-    throw new Error(`Unknown task ${taskId}`);
-  }
-  return task;
-}
-
 function ensureSelectedTask(visibleTasks: Task[]): void {
   if (visibleTasks.some((task) => task.id === state.selectedTaskId)) {
     return;
   }
   state.selectedTaskId = visibleTasks[0]?.id ?? tasks[0].id;
+}
+
+function selectedTaskForState(visibleTasks: Task[]): Task {
+  return visibleTasks.find((task) => task.id === state.selectedTaskId) ?? visibleTasks[0] ?? tasks[0];
 }
 
 function countInColumn(columnId: ColumnId, visibleTasks: Task[]): number {
@@ -311,7 +328,7 @@ function initials(owner: Owner): string {
 function render(options: RenderOptions = {}): void {
   const visibleTasks = filteredTasks();
   ensureSelectedTask(visibleTasks);
-  const currentTask = taskById(state.selectedTaskId);
+  const currentTask = selectedTaskForState(visibleTasks);
   const boardMetrics = metrics(visibleTasks);
   const buildCount = countInColumn("build", visibleTasks);
   const activeQuery = state.query.trim();
@@ -324,11 +341,11 @@ function render(options: RenderOptions = {}): void {
   appRoot.innerHTML = `
     <div class="app-shell" id="app-shell" data-density="${state.compact ? "compact" : "comfortable"}">
       <header class="masthead">
-        <div class="masthead-copy" id="masthead-copy">
+        <div class="masthead-copy" id="masthead-copy" data-cassius-slot="hero">
           <p class="eyebrow">Signal Board</p>
           <h1 class="headline">Program board for a multi-lane product team.</h1>
           <p class="lede">
-            A TypeScript SPA example verified with cassius2 so density, visibility, and keyboard order stay intact while the board gets faster to scan.
+            A TypeScript SPA verified with cassius2 so density, visibility, and keyboard order stay intact while release reviews stay quick to scan.
           </p>
         </div>
         <div class="summary-grid" aria-label="Board summary">
@@ -359,6 +376,7 @@ function render(options: RenderOptions = {}): void {
         <section
           class="board-frame"
           id="board-shell"
+          data-cassius-surface="working"
           aria-labelledby="board-title"
           data-visible-count="${boardMetrics.visible}"
           data-build-count="${buildCount}"
@@ -373,9 +391,9 @@ function render(options: RenderOptions = {}): void {
           data-selected-blocked="${currentTask.blocked ? "true" : "false"}"
         >
           <div class="board-toolbar">
-            <div class="board-toolbar-copy" id="board-toolbar-copy">
+            <div class="board-toolbar-copy" id="board-toolbar-copy" data-cassius-slot="toolbar-copy">
               <p class="eyebrow" id="board-title">Board Controls</p>
-              <h2 class="section-title">Multi-lane delivery board for release reviews</h2>
+              <h2 class="section-title">Release review board for multi-lane delivery</h2>
             </div>
             <div class="toolbar-actions" id="toolbar-actions">
               <button class="ghost-button" id="toggle-density" type="button">
@@ -412,6 +430,7 @@ function render(options: RenderOptions = {}): void {
             <div
               class="status-pill"
               id="board-status"
+              data-cassius-slot="status"
               aria-live="polite"
               data-visible-count="${boardMetrics.visible}"
               data-build-count="${buildCount}"
@@ -469,6 +488,7 @@ function render(options: RenderOptions = {}): void {
                                           (task) => `
                                             <button
                                               id="task-card-${task.id}"
+                                              data-cassius-component="task-card"
                                               data-selected="${task.id === state.selectedTaskId ? "true" : "false"}"
                                               class="kanban-card ${
                                               task.id === state.selectedTaskId ? "is-selected" : ""
@@ -519,6 +539,7 @@ function render(options: RenderOptions = {}): void {
         <aside
           class="detail-rail"
           id="detail-panel"
+          data-cassius-surface="detail"
           data-selected-task="${currentTask.id}"
           data-selected-owner="${currentTask.owner}"
           data-selected-lane="${currentTask.laneId}"
@@ -580,6 +601,31 @@ function render(options: RenderOptions = {}): void {
   if (options.focusSelector) {
     restoreFocus(options);
   }
+}
+
+function currentBridgeState(): CassiusBridgeState {
+  const visibleTasks = filteredTasks();
+  const selected = selectedTaskForState(visibleTasks);
+  return {
+    filters: {
+      query: state.query,
+      owner: state.owner,
+      blockersOnly: state.blockersOnly,
+      compact: state.compact,
+    },
+    selected: {
+      id: selected.id,
+      owner: selected.owner,
+      laneId: selected.laneId,
+      columnId: selected.columnId,
+      blocked: Boolean(selected.blocked),
+    },
+    counts: {
+      visible: visibleTasks.length,
+      blocked: visibleTasks.filter((task) => task.blocked).length,
+      build: countInColumn("build", visibleTasks),
+    },
+  };
 }
 
 function laneName(laneId: LaneId): string {
@@ -690,5 +736,23 @@ function escapeHtml(value: string): string {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 }
+
+(
+  window as Window & {
+    __cassius?: {
+      version: number;
+      getState: () => CassiusBridgeState;
+      getHints: () => Record<string, string>;
+    };
+  }
+).__cassius = {
+  version: 1,
+  getState: () => currentBridgeState(),
+  getHints: () => ({
+    workingSurface: '[data-cassius-surface="working"]',
+    hero: '[data-cassius-slot="hero"]',
+    primaryAction: "#new-work-item",
+  }),
+};
 
 render();

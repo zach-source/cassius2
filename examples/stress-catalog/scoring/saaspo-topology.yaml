@@ -119,9 +119,18 @@ advisory_penalties:
     reading_comfort: 14
   spacing-scale-fragmented:
     spacing_rhythm: 10
+  spacing-token-drift:
+    spacing_rhythm: 10
   typography-ramp-fragmented:
     spacing_rhythm: 8
     visual_balance: 4
+  typography-ramp-drift:
+    spacing_rhythm: 8
+    visual_balance: 4
+  radius-shadow-token-drift:
+    visual_balance: 8
+  hit-target-below-system-minimum:
+    interaction_readiness: 18
   heading-scale-too-flat:
     visual_balance: 12
     spacing_rhythm: 4

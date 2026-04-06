@@ -1,32 +1,32 @@
 # UI Scorecard
 
 - Topology: `saaspo-inspired-ui-loop-score`
-- UI quality score: `94.70` (excellent)
-- Baseline coverage score: `97.17` (excellent)
-- Composite score: `95.32` (excellent)
+- UI quality score: `94.37` (excellent)
+- Baseline coverage score: `100.00` (excellent)
+- Composite score: `95.78` (excellent)
 - Examples scored: `13`
 
 ## Dimension Averages
 
 - `commerce_density`: `100.00`
 - `data_legibility`: `100.00`
-- `hero_utilization`: `93.15`
+- `hero_utilization`: `87.38`
 - `interaction_readiness`: `100.00`
 - `media_legibility`: `100.00`
 - `reading_comfort`: `82.40`
-- `spacing_rhythm`: `87.82`
-- `visual_balance`: `95.61`
-- `working_surface`: `94.75`
+- `spacing_rhythm`: `90.08`
+- `visual_balance`: `93.08`
+- `working_surface`: `95.61`
 
 ## Example Scores
 
 | Example | Profile | Score | Grade | Blocking | Advisories |
 | --- | --- | ---: | --- | ---: | ---: |
 | Marketing Hero Stress Test | landing | 87.28 | excellent | 0 | 4 |
-| Launch Room SPA | product_workboard | 88.16 | excellent | 0 | 5 |
+| Kanban SPA | product_workboard | 87.99 | excellent | 0 | 4 |
+| Chart Lab SPA | analytics_dashboard | 89.41 | excellent | 0 | 4 |
 | Commerce PDP | commerce_pdp | 89.51 | excellent | 0 | 5 |
-| Chart Lab SPA | analytics_dashboard | 91.34 | excellent | 0 | 3 |
-| Kanban SPA | product_workboard | 92.74 | excellent | 0 | 4 |
+| Launch Room SPA | product_workboard | 90.63 | excellent | 0 | 4 |
 | Partial-Swap Workspace | product_workboard | 94.99 | excellent | 0 | 3 |
 | Utility-Class Kanban | product_workboard | 95.05 | excellent | 0 | 3 |
 | Dashboard With Chart Mix | analytics_dashboard | 97.88 | excellent | 0 | 1 |
@@ -42,6 +42,6 @@
 | --- | ---: | --- |
 | Chart label and annotation spacing | 30.00 | no |
 | Utility kanban heading fill and stack spacing | 16.00 | no |
-| Shadow DOM lab hero fill | 2.98 | no |
+| Shadow DOM lab hero fill | 10.16 | no |
 | Editorial hero balance and cover visibility | 30.44 | no |
-| Commerce PDP hero fill and buy-box slack | 11.06 | no |
+| Commerce PDP hero fill and buy-box slack | 8.87 | no |

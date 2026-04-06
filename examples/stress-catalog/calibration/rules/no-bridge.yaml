@@ -1,0 +1,8 @@
+version: 3
+rules:
+  - id: no-bridge-surface-visible
+    description: The fallback working surface should remain visible without explicit instrumentation.
+    query:
+      css: "#no-bridge-board"
+    expect:
+      - kind: in-viewport

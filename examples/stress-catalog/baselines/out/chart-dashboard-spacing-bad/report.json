@@ -4,6 +4,9 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
       ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
       "confidence": 0.9,
       "container_selector": "html > body > main > section:nth-of-type(2) > article:nth-of-type(2)",
       "critique": "A chart annotation sits on or too near the plotted line, which makes the data mark harder to read.",
@@ -29,8 +32,10 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
       "severity": "medium",
+      "signal_key": "advisory:chart-annotation-on-mark",
       "source": "live",
       "surface_selector": "main > section:nth-of-type(2) > article:nth-of-type(2) > div > svg",
+      "trust_level": "medium",
       "viewport_intervals": [
         {
           "from": 1180,
@@ -45,6 +50,9 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png"
       ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
       "confidence": 0.9,
       "container_selector": "html > body > main > section:nth-of-type(2) > article:nth-of-type(1)",
       "critique": "A chart label sits too close to its bar, which reduces legibility between the mark and its caption.",
@@ -78,8 +86,10 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
       "severity": "medium",
+      "signal_key": "advisory:chart-label-gap-too-tight",
       "source": "live",
       "surface_selector": "main > section:nth-of-type(2) > article:nth-of-type(1) > div > svg",
+      "trust_level": "medium",
       "viewport_intervals": [
         {
           "from": 1180,
@@ -101,10 +111,12 @@
         "line_count": 26,
         "line_width_ratio": 0.828,
         "max_line_width": 976.55,
+        "threshold_ratio": 0.72,
         "viewport_width": 1180
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad/artifacts/viewport-1180-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -117,48 +129,77 @@
       ]
     }
   ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad",
   "repair_targets": [],
   "report_version": 4,
   "rules": [
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The dashboard title should remain visible on first load.",
       "ok": true,
+      "origin": "page",
       "rule_id": "dashboard-title-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-bad.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Each SVG chart frame should stay readable as a chart surface.",
       "ok": true,
+      "origin": "page",
       "rule_id": "chart-frames-readable",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-bad.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "Every chart card should expose a visible legend.",
       "ok": true,
+      "origin": "page",
       "rule_id": "legends-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-bad.html"
     }
   ],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/chart-dashboard-spacing-bad/run-manifest.json",
+  "score_entry": null,
   "viewport_runs": [
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -172,6 +213,7 @@
                 "line_count": 26,
                 "line_width_ratio": 0.828,
                 "max_line_width": 976.55,
+                "threshold_ratio": 0.72,
                 "viewport_width": 1180
               },
               "severity": "low",
@@ -246,14 +288,25 @@
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The dashboard title should remain visible on first load.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -263,20 +316,25 @@
                 "#dashboard-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#dashboard-title"
               },
+              "root_query": null,
               "rule_id": "dashboard-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": {
                 "css": "[data-cassius-chart]"
               },
+              "contract_path": null,
               "description": "Each SVG chart frame should stay readable as a chart surface.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [
                 "d0:n34",
                 "d0:n65",
@@ -298,20 +356,25 @@
                 "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(3) > div"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".chart-frame"
               },
+              "root_query": null,
               "rule_id": "chart-frames-readable",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": {
                 "css": "[data-cassius-chart]"
               },
+              "contract_path": null,
               "description": "Every chart card should expose a visible legend.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [
                 "d0:n34",
                 "d0:n65",
@@ -333,9 +396,11 @@
                 "#document > html:nth-of-type(2) > body > main > section:nth-of-type(2) > article:nth-of-type(3) > p"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": ".legend"
               },
+              "root_query": null,
               "rule_id": "legends-visible",
               "scenario_id": "initial"
             }
@@ -367,6 +432,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-bad.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/chart-dashboard.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/chart-dashboard-spacing-bad.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,

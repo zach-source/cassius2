@@ -1,4 +1,6 @@
 version: 3
+imports:
+  - path: ./components/summary-card.cassius-component.yaml
 scenarios:
   - id: blocker-focus
     description: Narrow the board to one owner and blocker-only work.
@@ -126,17 +128,17 @@ rules:
     query:
       css: "#board-shell"
     expect:
-      - kind: attr-equals
-        name: data-owner-filter
+      - kind: app-state-equals
+        path: filters.owner
         value: Noah
-      - kind: attr-equals
-        name: data-blockers-only
-        value: "true"
-      - kind: attr-equals
-        name: data-selected-task
+      - kind: app-state-equals
+        path: filters.blockersOnly
+        value: true
+      - kind: app-state-equals
+        path: selected.id
         value: growth-build-1
-      - kind: attr-equals
-        name: data-selected-column
+      - kind: app-state-equals
+        path: selected.columnId
         value: build
   - id: blocker-visible-count
     description: Blocker filtering should leave exactly one visible card.
@@ -152,14 +154,14 @@ rules:
     query:
       css: "#board-shell"
     expect:
-      - kind: attr-equals
-        name: data-query
+      - kind: app-state-equals
+        path: filters.query
         value: palette
-      - kind: attr-equals
-        name: data-selected-task
+      - kind: app-state-equals
+        path: selected.id
         value: ds-shape-1
-      - kind: attr-equals
-        name: data-selected-column
+      - kind: app-state-equals
+        path: selected.columnId
         value: shape
   - id: search-palette-visible-count
     description: Search should leave exactly one visible card.
@@ -175,14 +177,14 @@ rules:
     query:
       css: "#board-shell"
     expect:
-      - kind: attr-equals
-        name: data-selected-task
+      - kind: app-state-equals
+        path: selected.id
         value: ds-validate-1
-      - kind: attr-equals
-        name: data-selected-owner
+      - kind: app-state-equals
+        path: selected.owner
         value: Noah
-      - kind: attr-equals
-        name: data-selected-column
+      - kind: app-state-equals
+        path: selected.columnId
         value: validate
   - id: late-column-card-reachable
     description: The selected later-column card should be browser-reachable after the reveal scenario.

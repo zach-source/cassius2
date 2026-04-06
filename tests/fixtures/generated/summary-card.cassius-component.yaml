@@ -1,0 +1,12 @@
+version: 3
+component_id: summary-card
+root:
+  css: ".summary-card"
+rules:
+  - id: summary-card-title-visible
+    query:
+      css: '[data-testid="summary-title"]'
+    expect:
+      - kind: visible
+    description: Each repeated component instance should expose a visible title.
+description: Generated contract seed for `summary-card`.

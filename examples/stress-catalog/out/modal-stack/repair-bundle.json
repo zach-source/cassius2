@@ -2,10 +2,22 @@
   "advisories": [],
   "advisory_count": 0,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/modal-stack",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/modal-stack/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "stress",
+    "id": "modal-stack",
+    "profile": "overlay_flow",
+    "title": "Command Palette And Modal Stack"
+  },
+  "score_pressure": {
+    "top_dimensions": []
+  },
   "target_count": 0
 }

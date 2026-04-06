@@ -1,0 +1,12 @@
+version: 3
+component_id: secondary-action
+root:
+  css: ".ghost-button"
+rules:
+  - id: action-visible
+    description: Secondary ghost actions should remain visible as reusable controls.
+    query:
+      css: ".ghost-button"
+    expect:
+      - kind: visible
+description: Reusable contract for secondary ghost actions in the kanban shell.

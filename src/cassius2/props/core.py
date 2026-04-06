@@ -76,6 +76,11 @@ _DEBUG_STYLE_KEYS = (
     "font-size",
     "line-height",
     "letter-spacing",
+    "box-shadow",
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
     "aspect-ratio",
     "object-fit",
     "object-position",
@@ -125,8 +130,13 @@ class RuleResult:
     scenario_id: str = "initial"
     evaluation_mode: str = "snapshot"
     description: str | None = None
+    origin: str = "page"
+    component_id: str | None = None
+    contract_path: str | None = None
+    host_id: str | None = None
     query: dict[str, Any] | None = None
     component_query: dict[str, Any] | None = None
+    root_query: dict[str, Any] | None = None
     matched_component_node_ids: tuple[str, ...] = ()
     matched_component_selectors: tuple[str, ...] = ()
     matched_node_ids: tuple[str, ...] = ()
@@ -210,6 +220,7 @@ class PropertyChecker:
         failures: list[PropertyFailure] = []
         components = self.select(rule.component) if rule.component is not None else []
         component_query = query_to_dict(rule.component) if rule.component is not None else None
+        root_query = query_to_dict(rule.root_query) if rule.root_query is not None else None
         matched: list[LayoutNode] = []
 
         if rule.component is not None:
@@ -231,8 +242,13 @@ class PropertyChecker:
                     scenario_id=rule.scenario,
                     evaluation_mode=rule.evaluation_mode,
                     description=rule.description,
+                    origin=rule.origin,
+                    component_id=rule.component_id,
+                    contract_path=rule.contract_path,
+                    host_id=rule.host_id,
                     query=query_to_dict(rule.query),
                     component_query=component_query,
+                    root_query=root_query,
                     matched_component_node_ids=(),
                     matched_component_selectors=(),
                     matched_node_ids=(),
@@ -279,8 +295,13 @@ class PropertyChecker:
                     scenario_id=rule.scenario,
                     evaluation_mode=rule.evaluation_mode,
                     description=rule.description,
+                    origin=rule.origin,
+                    component_id=rule.component_id,
+                    contract_path=rule.contract_path,
+                    host_id=rule.host_id,
                     query=query_to_dict(rule.query),
                     component_query=component_query,
+                    root_query=root_query,
                     matched_component_node_ids=tuple(node.id for node in components),
                     matched_component_selectors=tuple(
                         selector for selector in (self.primary_selector(node) for node in components) if selector is not None
@@ -311,8 +332,13 @@ class PropertyChecker:
                 scenario_id=rule.scenario,
                 evaluation_mode=rule.evaluation_mode,
                 description=rule.description,
+                origin=rule.origin,
+                component_id=rule.component_id,
+                contract_path=rule.contract_path,
+                host_id=rule.host_id,
                 query=query_to_dict(rule.query),
                 component_query=component_query,
+                root_query=root_query,
                 matched_component_node_ids=tuple(node.id for node in components),
                 matched_component_selectors=tuple(
                     selector for selector in (self.primary_selector(node) for node in components) if selector is not None
@@ -328,8 +354,13 @@ class PropertyChecker:
             scenario_id=rule.scenario,
             evaluation_mode=rule.evaluation_mode,
             description=rule.description,
+            origin=rule.origin,
+            component_id=rule.component_id,
+            contract_path=rule.contract_path,
+            host_id=rule.host_id,
             query=query_to_dict(rule.query),
             component_query=component_query,
+            root_query=root_query,
             matched_component_node_ids=tuple(node.id for node in components),
             matched_component_selectors=tuple(
                 selector for selector in (self.primary_selector(node) for node in components) if selector is not None
@@ -404,6 +435,8 @@ class PropertyChecker:
             failures = self._check_text_contains(rule, matched, expectation=expectation, expectation_kind=expectation.kind)
         elif expectation.kind == "value-equals":
             failures = self._check_value_equals(rule, matched, expectation=expectation, expectation_kind=expectation.kind)
+        elif expectation.kind == "app-state-equals":
+            failures = self._check_app_state_equals(rule, matched, expectation=expectation, expectation_kind=expectation.kind)
         elif expectation.kind == "text-wraps":
             failures = self._check_text_wraps(rule, matched, expectation_kind=expectation.kind)
         elif expectation.kind == "chart-readable":
@@ -1077,8 +1110,69 @@ class PropertyChecker:
             )
         return failures
 
+    def _check_app_state_equals(
+        self,
+        rule: Rule,
+        nodes: Iterable[LayoutNode],
+        *,
+        expectation: Expectation,
+        expectation_kind: str,
+    ) -> list[PropertyFailure]:
+        assert expectation.path is not None
+        instrumentation = self.snapshot.instrumentation
+        if instrumentation is None or not instrumentation.state_available:
+            return [
+                self._failure(
+                    code="app-state-unavailable",
+                    message="window.__cassius.getState() was not available during capture",
+                    rule=rule,
+                    expectation_kind=expectation_kind,
+                    nodes=tuple(nodes),
+                    critique="The rule depends on bridge state, but the page did not expose `window.__cassius.getState()` during capture.",
+                    observed_facts={
+                        "state_available": False,
+                        "instrumentation_errors": list(instrumentation.errors) if instrumentation is not None else [],
+                    },
+                    expected_facts={"state_available": True, "path": expectation.path},
+                    debug_scope=("selection-state",),
+                )
+            ]
+        found, actual = _lookup_state_path(instrumentation.state, expectation.path)
+        if not found:
+            return [
+                self._failure(
+                    code="app-state-path-missing",
+                    message="window.__cassius state does not include the requested path",
+                    rule=rule,
+                    expectation_kind=expectation_kind,
+                    nodes=tuple(nodes),
+                    critique="The bridge state is present, but the requested path is missing from the serialized state payload.",
+                    observed_facts={"path": expectation.path, "state_available": True},
+                    expected_facts={"path": expectation.path, "value": expectation.value},
+                    debug_scope=("selection-state",),
+                )
+            ]
+        if actual != expectation.value:
+            return [
+                self._failure(
+                    code="app-state-mismatch",
+                    message="window.__cassius state does not match the expected value",
+                    rule=rule,
+                    expectation_kind=expectation_kind,
+                    nodes=tuple(nodes),
+                    critique="The bridge state disagrees with the expected application state after the scenario completed.",
+                    observed_facts={"path": expectation.path, "value": actual},
+                    expected_facts={"path": expectation.path, "value": expectation.value},
+                    debug_scope=("selection-state",),
+                )
+            ]
+        return []
+
     def stable_selectors(self, node: LayoutNode) -> tuple[str, ...]:
         selectors: list[str] = []
+        cassius_selector = self._cassius_selector(node)
+        if cassius_selector:
+            selectors.append(cassius_selector)
         node_id = node.attributes.get("id")
         if node_id:
             selectors.append(f"#{_css_escape(node_id)}")
@@ -1095,6 +1189,9 @@ class PropertyChecker:
         return tuple(selectors)
 
     def primary_selector(self, node: LayoutNode) -> str | None:
+        cassius_selector = self._cassius_selector(node)
+        if cassius_selector:
+            return cassius_selector
         node_id = node.attributes.get("id")
         if node_id:
             return f"#{_css_escape(node_id)}"
@@ -1107,6 +1204,10 @@ class PropertyChecker:
         segments: list[str] = []
         current: LayoutNode | None = node
         while current is not None:
+            cassius_selector = self._cassius_selector(current)
+            if cassius_selector:
+                segments.insert(0, cassius_selector)
+                break
             node_id = current.attributes.get("id")
             if node_id:
                 segments.insert(0, f"#{_css_escape(node_id)}")
@@ -1129,6 +1230,13 @@ class PropertyChecker:
         if not segments:
             return None
         return " > ".join(segments)
+
+    def _cassius_selector(self, node: LayoutNode) -> str | None:
+        for attr_name in ("data-cassius-component", "data-cassius-slot", "data-cassius-surface"):
+            value = node.attributes.get(attr_name)
+            if value:
+                return f'[{attr_name}="{_css_attr_escape(value)}"]'
+        return None
 
     def _failure(
         self,
@@ -1813,6 +1921,24 @@ def _node_text(node: LayoutNode) -> str:
         node.ax.name if node.ax is not None else None,
     ]
     return " ".join(part for part in parts if part)
+
+
+def _lookup_state_path(payload: Any, path: str) -> tuple[bool, Any]:
+    current = payload
+    for segment in path.split("."):
+        if isinstance(current, dict):
+            if segment not in current:
+                return False, None
+            current = current[segment]
+            continue
+        if isinstance(current, list) and segment.isdigit():
+            index = int(segment)
+            if index < 0 or index >= len(current):
+                return False, None
+            current = current[index]
+            continue
+        return False, None
+    return True, current
 
 
 def _normalize_text(value: str | None) -> str:

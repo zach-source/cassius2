@@ -1,20 +1,20 @@
 version: 1
-revision: 1
+revision: 2
 summary: >
   Scoring changes must be explicit. Protected scoring files are hash-locked, the
   current topology cannot be silently softened, and the baseline bad-vs-corrected
   comparisons must continue to produce meaningful score deltas.
 protected_files:
   - path: examples/stress-catalog/scripts/score_ui_suite.py
-    sha256: 49bc9dd42d004727b286de1ad04f63b4f9c15b32651582ccdcd04d4ba39472d1
+    sha256: 0306ed55ada429bb1d88cb09fecae6f9e0a3b0e9d8faa14896160060db3bc666
   - path: examples/stress-catalog/scripts/score_baselines.py
-    sha256: fa97cca57e8d5e05cf7a8ad4f75e9fa8b6693aa82f8d40824727a13cd410fd93
+    sha256: 04c4abba3c89da7cacc09e536aa339141b4a87d5725e2d253afcc432c4ec7312
   - path: examples/stress-catalog/scoring/saaspo-topology.yaml
-    sha256: 3d3a6fb29c5544b6b0996657c03f92a1cc145d99a614239ca07e2d608667dcd3
+    sha256: 2a3188bdc79c96fcf99b781fb3be31c430d5dffd39e34788585d6b2ad6d0354c
   - path: examples/stress-catalog/scoring/suite.yaml
     sha256: bbbb905b5c5223a89cfd3c99e03c1d074d77910a5e667e08895a1f7175429966
   - path: examples/stress-catalog/baselines/manifest.yaml
-    sha256: eb538f704d801beceecf251210fb020a537de8640e0d724c8a7b1741e92dfc1d
+    sha256: 99de9275e6ead7065d33c0ecce79fe1b3abfe27b7b42e30b59405b94c955e114
 required_suite_example_ids:
   - kanban-spa
   - launch-room-spa
@@ -73,9 +73,18 @@ topology_invariants:
       reading_comfort: 14
     spacing-scale-fragmented:
       spacing_rhythm: 10
+    spacing-token-drift:
+      spacing_rhythm: 10
     typography-ramp-fragmented:
       spacing_rhythm: 8
       visual_balance: 4
+    typography-ramp-drift:
+      spacing_rhythm: 8
+      visual_balance: 4
+    radius-shadow-token-drift:
+      visual_balance: 8
+    hit-target-below-system-minimum:
+      interaction_readiness: 18
     heading-scale-too-flat:
       visual_balance: 12
       spacing_rhythm: 4

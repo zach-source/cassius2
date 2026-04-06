@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "actual_signals": [
+        "advisory:reading-measure-too-wide"
+      ],
+      "expected_absent": [
+        "advisory:chart-label-gap-too-tight",
+        "advisory:chart-annotation-on-mark"
+      ],
+      "expected_present": [],
+      "id": "chart-dashboard-spacing-clean",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-clean/report.json",
+      "title": "Chart spacing stays quiet on the corrected dashboard.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:chart-annotation-on-mark",
+        "advisory:chart-label-gap-too-tight",
+        "advisory:reading-measure-too-wide"
+      ],
+      "expected_absent": [],
+      "expected_present": [
+        "advisory:chart-label-gap-too-tight",
+        "advisory:chart-annotation-on-mark"
+      ],
+      "id": "chart-dashboard-spacing-bad",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/chart-dashboard-spacing-bad/report.json",
+      "title": "Chart spacing advisories fire on the compressed dashboard.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:spacing-scale-fragmented"
+      ],
+      "expected_absent": [
+        "advisory:heading-stack-gap-too-tight"
+      ],
+      "expected_present": [],
+      "id": "utility-kanban-clean",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/report.json",
+      "title": "Utility kanban keeps the eyebrow-to-heading stack quiet when corrected.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:heading-stack-gap-too-tight",
+        "advisory:spacing-scale-fragmented"
+      ],
+      "expected_absent": [],
+      "expected_present": [
+        "advisory:heading-stack-gap-too-tight"
+      ],
+      "id": "utility-kanban-bad",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-bad/report.json",
+      "title": "Utility kanban flags the eyebrow-to-heading stack when it collapses.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:spacing-scale-fragmented"
+      ],
+      "expected_absent": [
+        "advisory:hero-split-balance",
+        "advisory:media-cropped-in-opening-band"
+      ],
+      "expected_present": [],
+      "id": "editorial-hero-balance-clean",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/editorial-hero-balance-clean/report.json",
+      "title": "Editorial hero balance stays quiet on the corrected layout.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:heading-stack-gap-too-tight",
+        "advisory:hero-split-balance",
+        "advisory:media-cropped-in-opening-band"
+      ],
+      "expected_absent": [],
+      "expected_present": [
+        "advisory:hero-split-balance",
+        "advisory:media-cropped-in-opening-band"
+      ],
+      "id": "editorial-hero-balance-bad",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/editorial-hero-balance-bad/report.json",
+      "title": "Editorial hero balance and media visibility fire on the narrow split.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:heading-stack-gap-too-tight",
+        "advisory:headline-measure-too-narrow",
+        "advisory:hero-band-underfilled",
+        "advisory:spacing-scale-fragmented"
+      ],
+      "expected_absent": [
+        "blocking:app-state-equals:app-state-mismatch",
+        "blocking:app-state-equals:app-state-unavailable"
+      ],
+      "expected_present": [],
+      "id": "state-bridge-clean",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/report.json",
+      "title": "Explicit bridge state passes when the verifier state matches the UI.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:heading-stack-gap-too-tight",
+        "advisory:headline-measure-too-narrow",
+        "advisory:hero-band-underfilled",
+        "advisory:spacing-scale-fragmented",
+        "blocking:app-state-equals:app-state-mismatch"
+      ],
+      "expected_absent": [],
+      "expected_present": [
+        "blocking:app-state-equals:app-state-mismatch"
+      ],
+      "id": "state-bridge-bad",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-bad/report.json",
+      "title": "Explicit bridge state fails when the verifier state disagrees with the UI.",
+      "unexpected_present": []
+    },
+    {
+      "actual_signals": [
+        "advisory:headline-measure-too-narrow",
+        "advisory:hero-band-underfilled",
+        "advisory:spacing-scale-fragmented"
+      ],
+      "expected_absent": [
+        "blocking:app-state-equals:app-state-unavailable",
+        "advisory:working-surface-below-fold"
+      ],
+      "expected_present": [],
+      "id": "no-bridge-fallback",
+      "missing_expected": [],
+      "ok": true,
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/report.json",
+      "title": "Ordinary rules stay quiet when no bridge is present.",
+      "unexpected_present": []
+    }
+  ]
+}

@@ -12,10 +12,12 @@
         "line_count": 28,
         "line_width_ratio": 0.779,
         "max_line_width": 303.97,
+        "threshold_ratio": 0.72,
         "viewport_width": 390
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -58,6 +60,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#hero-root",
       "viewport_intervals": [
         {
@@ -122,6 +125,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-990-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:heading-block-underfilled",
       "source": "live",
       "surface_selector": "#hero-title",
       "viewport_intervals": [
@@ -164,6 +168,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/artifacts/viewport-1290-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#hero-cta",
       "viewport_intervals": [
         {
@@ -176,48 +181,82 @@
       ]
     }
   ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero",
   "repair_targets": [],
   "report_version": 4,
   "rules": [
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The campaign headline should stay in the opening viewport.",
       "ok": true,
+      "origin": "page",
       "rule_id": "hero-title-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The primary launch action should stay visible in the opening band.",
       "ok": true,
+      "origin": "page",
       "rule_id": "hero-cta-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "live",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The art-directed hero image should load without excessive scaling.",
       "ok": true,
+      "origin": "page",
       "rule_id": "hero-image-loaded",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html"
     }
   ],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/marketing-hero/run-manifest.json",
+  "score_entry": {
+    "group": "stress",
+    "id": "marketing-hero",
+    "profile": "landing",
+    "title": "Marketing Hero Stress Test"
+  },
   "viewport_runs": [
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -231,6 +270,7 @@
                 "line_count": 28,
                 "line_width_ratio": 0.779,
                 "max_line_width": 303.97,
+                "threshold_ratio": 0.72,
                 "viewport_width": 390
               },
               "severity": "low",
@@ -266,14 +306,25 @@
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The campaign headline should stay in the opening viewport.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -283,18 +334,23 @@
                 "#hero-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-title"
               },
+              "root_query": null,
               "rule_id": "hero-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary launch action should stay visible in the opening band.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -304,18 +360,23 @@
                 "#hero-cta"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-cta"
               },
+              "root_query": null,
               "rule_id": "hero-cta-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The art-directed hero image should load without excessive scaling.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -325,9 +386,11 @@
                 "#hero-image"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-image"
               },
+              "root_query": null,
               "rule_id": "hero-image-loaded",
               "scenario_id": "initial"
             }
@@ -367,6 +430,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -381,6 +447,9 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -394,6 +463,7 @@
                 "line_count": 21,
                 "line_width_ratio": 0.777,
                 "max_line_width": 535.95,
+                "threshold_ratio": 0.72,
                 "viewport_width": 690
               },
               "severity": "low",
@@ -429,14 +499,25 @@
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The campaign headline should stay in the opening viewport.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -446,18 +527,23 @@
                 "#hero-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-title"
               },
+              "root_query": null,
               "rule_id": "hero-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary launch action should stay visible in the opening band.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -467,18 +553,23 @@
                 "#hero-cta"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-cta"
               },
+              "root_query": null,
               "rule_id": "hero-cta-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The art-directed hero image should load without excessive scaling.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -488,9 +579,11 @@
                 "#hero-image"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-image"
               },
+              "root_query": null,
               "rule_id": "hero-image-loaded",
               "scenario_id": "initial"
             }
@@ -530,6 +623,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -544,6 +640,9 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -629,14 +728,25 @@
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The campaign headline should stay in the opening viewport.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -646,18 +756,23 @@
                 "#hero-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-title"
               },
+              "root_query": null,
               "rule_id": "hero-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary launch action should stay visible in the opening band.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -667,18 +782,23 @@
                 "#hero-cta"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-cta"
               },
+              "root_query": null,
               "rule_id": "hero-cta-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The art-directed hero image should load without excessive scaling.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -688,9 +808,11 @@
                 "#hero-image"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-image"
               },
+              "root_query": null,
               "rule_id": "hero-image-loaded",
               "scenario_id": "initial"
             }
@@ -730,6 +852,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -744,6 +869,9 @@
       }
     },
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
@@ -829,14 +957,25 @@
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The campaign headline should stay in the opening viewport.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -846,18 +985,23 @@
                 "#hero-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-title"
               },
+              "root_query": null,
               "rule_id": "hero-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The primary launch action should stay visible in the opening band.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -867,18 +1011,23 @@
                 "#hero-cta"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-cta"
               },
+              "root_query": null,
               "rule_id": "hero-cta-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The art-directed hero image should load without excessive scaling.",
               "evaluation_mode": "live",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -888,9 +1037,11 @@
                 "#hero-image"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#hero-image"
               },
+              "root_query": null,
               "rule_id": "hero-image-loaded",
               "scenario_id": "initial"
             }
@@ -930,6 +1081,9 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/marketing-hero.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/marketing-hero.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,

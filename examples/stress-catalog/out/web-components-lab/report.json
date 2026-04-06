@@ -2,7 +2,7 @@
   "advisories": [
     {
       "artifact_paths": [
-        "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png"
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png"
       ],
       "confidence": 0.76,
       "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
@@ -24,8 +24,9 @@
         ],
         "sample_count": 49
       },
-      "representative_artifact_path": "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#document > html:nth-of-type(2) > body > main",
       "viewport_intervals": [
         {
@@ -38,54 +39,88 @@
       ]
     }
   ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
   "ok": true,
-  "out_dir": "examples/stress-catalog/out/web-components-lab",
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab",
   "repair_targets": [],
   "report_version": 4,
   "rules": [
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The design-system lab title should stay visible on first load.",
       "ok": true,
+      "origin": "page",
       "rule_id": "wc-title-visible",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/web-components-lab.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The page should render two metric-card hosts for shadow rendering.",
       "ok": true,
+      "origin": "page",
       "rule_id": "metric-host-count",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/web-components-lab.html"
     },
     {
+      "component_id": null,
+      "contract_path": null,
       "evaluation_mode": "snapshot",
       "failing_intervals": [],
       "failing_widths": [],
       "failure_count": 0,
       "first_failure_width": null,
+      "host_id": null,
       "intent": "The page should render two pipeline-lane hosts for slotted task rendering.",
       "ok": true,
+      "origin": "page",
       "rule_id": "pipeline-host-count",
-      "scenario_id": "initial"
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/web-components-lab.html"
     }
   ],
-  "ruleset_path": "examples/stress-catalog/rules/web-components-lab.yaml",
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab/run-manifest.json",
+  "score_entry": {
+    "group": "stress",
+    "id": "web-components-lab",
+    "profile": "landing",
+    "title": "Web Components Design System Lab"
+  },
   "viewport_runs": [
     {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
       "ok": true,
       "scenario_runs": [
         {
           "advisories": [
             {
-              "artifact_path": "examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/web-components-lab/artifacts/viewport-1080-initial-advisory-snapshot.png",
               "confidence": 0.76,
               "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
               "kind": "spacing-scale-fragmented",
@@ -112,14 +147,25 @@
           ],
           "description": null,
           "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
           "ok": true,
           "rule_results": [
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The design-system lab title should stay visible on first load.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -129,18 +175,23 @@
                 "#wc-title"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "#wc-title"
               },
+              "root_query": null,
               "rule_id": "wc-title-visible",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The page should render two metric-card hosts for shadow rendering.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -152,18 +203,23 @@
                 "#metric-coverage"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "metric-card"
               },
+              "root_query": null,
               "rule_id": "metric-host-count",
               "scenario_id": "initial"
             },
             {
               "artifact_path": null,
+              "component_id": null,
               "component_query": null,
+              "contract_path": null,
               "description": "The page should render two pipeline-lane hosts for slotted task rendering.",
               "evaluation_mode": "snapshot",
               "failures": [],
+              "host_id": null,
               "matched_component_node_ids": [],
               "matched_component_selectors": [],
               "matched_node_ids": [
@@ -175,9 +231,11 @@
                 "#lane-release"
               ],
               "ok": true,
+              "origin": "page",
               "query": {
                 "css": "pipeline-lane"
               },
+              "root_query": null,
               "rule_id": "pipeline-host-count",
               "scenario_id": "initial"
             }
@@ -209,11 +267,14 @@
           "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/web-components-lab.html"
         }
       ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/web-components-lab.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/web-components-lab.html",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
         "has_touch": false,
-        "height": 900,
+        "height": 860,
         "is_mobile": false,
         "locale": null,
         "reduced_motion": null,

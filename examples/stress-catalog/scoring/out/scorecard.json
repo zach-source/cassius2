@@ -33,7 +33,7 @@
         "chart-annotation-on-mark"
       ],
       "id": "chart-dashboard-spacing",
-      "note": "Current cassius2 does not model chart text-to-mark spacing yet, so a flat score delta is an expected blind spot.",
+      "note": "cassius2 now models explicit chart text-to-mark spacing, so the bad variant should lose score from label and annotation clearance advisories.",
       "score_delta": 30.0,
       "title": "Chart label and annotation spacing"
     },
@@ -71,7 +71,7 @@
         "heading-stack-gap-too-tight"
       ],
       "id": "utility-kanban-density",
-      "note": "The current tool should catch the heading underfill but not the eyebrow-to-heading gap complaint yet.",
+      "note": "cassius2 now distinguishes the tighter eyebrow-to-heading stack in the bad variant from the corrected layout.",
       "score_delta": 16.0,
       "title": "Utility kanban heading fill and stack spacing"
     },
@@ -79,8 +79,8 @@
       "bad": {
         "advisory_count": 3,
         "advisory_counts": {
-          "headline-measure-too-narrow": 1,
-          "hero-band-underfilled": 1,
+          "chrome-overweight": 1,
+          "reading-measure-too-wide": 1,
           "spacing-scale-fragmented": 1
         },
         "failed_rule_count": 0,
@@ -88,13 +88,12 @@
         "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-bad.html",
         "repair_target_count": 0,
         "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-bad/report.json",
-        "score": 52.74
+        "score": 77.06
       },
       "corrected": {
-        "advisory_count": 3,
+        "advisory_count": 2,
         "advisory_counts": {
-          "headline-measure-too-narrow": 1,
-          "hero-band-underfilled": 1,
+          "chrome-overweight": 1,
           "spacing-scale-fragmented": 1
         },
         "failed_rule_count": 0,
@@ -102,7 +101,7 @@
         "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/web-components-hero-fill-corrected.html",
         "repair_target_count": 0,
         "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/web-components-hero-fill-corrected/report.json",
-        "score": 55.72
+        "score": 87.22
       },
       "coverage_gap": false,
       "expected_signals": [
@@ -111,7 +110,7 @@
       ],
       "id": "web-components-hero-fill",
       "note": "This pair measures how much current first-band heuristics respond to a narrow hero in a shadow-DOM page.",
-      "score_delta": 2.98,
+      "score_delta": 10.16,
       "title": "Shadow DOM lab hero fill"
     },
     {
@@ -147,17 +146,15 @@
         "media-cropped-in-opening-band"
       ],
       "id": "editorial-hero-balance",
-      "note": "This intentionally creates the reported 30/70 hero split. Current cassius2 is expected to miss part or all of this.",
+      "note": "This intentionally creates the reported 30/70 hero split, and cassius2 should now surface both split imbalance and cropped opening media.",
       "score_delta": 30.44,
       "title": "Editorial hero balance and cover visibility"
     },
     {
       "bad": {
-        "advisory_count": 4,
+        "advisory_count": 2,
         "advisory_counts": {
-          "heading-stack-gap-too-tight": 1,
-          "headline-measure-too-narrow": 1,
-          "hero-band-underfilled": 1,
+          "heading-block-underfilled": 1,
           "spacing-scale-fragmented": 1
         },
         "failed_rule_count": 0,
@@ -165,13 +162,11 @@
         "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/commerce-pdp-slack-bad.html",
         "repair_target_count": 0,
         "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-bad/report.json",
-        "score": 52.02
+        "score": 88.13
       },
       "corrected": {
-        "advisory_count": 3,
+        "advisory_count": 1,
         "advisory_counts": {
-          "headline-measure-too-narrow": 1,
-          "hero-band-underfilled": 1,
           "spacing-scale-fragmented": 1
         },
         "failed_rule_count": 0,
@@ -179,7 +174,7 @@
         "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/commerce-pdp-slack-corrected.html",
         "repair_target_count": 0,
         "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/commerce-pdp-slack-corrected/report.json",
-        "score": 63.08
+        "score": 97.0
       },
       "coverage_gap": false,
       "expected_signals": [
@@ -189,15 +184,15 @@
       ],
       "id": "commerce-pdp-slack",
       "note": "The current tool should react to hero underfill, but buy-box slack is still mostly a blind spot.",
-      "score_delta": 11.06,
+      "score_delta": 8.87,
       "title": "Commerce PDP hero fill and buy-box slack"
     }
   ],
   "coverage": {
     "case_count": 5,
     "coverage_gap_count": 0,
-    "coverage_score": 97.17,
-    "delta_score": 91.92,
+    "coverage_score": 100.0,
+    "delta_score": 100.0,
     "gap_score": 100.0,
     "grade": "excellent"
   },
@@ -231,33 +226,61 @@
       "title": "Marketing Hero Stress Test"
     },
     {
-      "advisory_count": 5,
+      "advisory_count": 4,
       "advisory_counts": {
-        "heading-block-underfilled": 2,
-        "reading-measure-too-wide": 1,
-        "spacing-scale-fragmented": 1,
-        "typography-ramp-fragmented": 1
+        "heading-block-underfilled": 1,
+        "hero-band-underfilled": 1,
+        "radius-shadow-token-drift": 1,
+        "reading-measure-too-wide": 1
       },
       "blocking_target_count": 0,
       "dimension_scores": {
         "commerce_density": 100.0,
         "data_legibility": 100.0,
-        "hero_utilization": 48.73,
+        "hero_utilization": 39.11,
         "interaction_readiness": 100.0,
         "media_legibility": 100.0,
         "reading_comfort": 73.47,
-        "spacing_rhythm": 83.14,
-        "visual_balance": 74.3,
+        "spacing_rhythm": 100.0,
+        "visual_balance": 62.05,
         "working_surface": 100.0
       },
       "grade": "excellent",
       "group": "showcase",
-      "id": "launch-room-spa",
+      "id": "kanban-spa",
       "ok": true,
       "profile": "product_workboard",
-      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/report.json",
-      "score": 88.16,
-      "title": "Launch Room SPA"
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/report.json",
+      "score": 87.99,
+      "title": "Kanban SPA"
+    },
+    {
+      "advisory_count": 4,
+      "advisory_counts": {
+        "chrome-overweight": 1,
+        "heading-block-underfilled": 2,
+        "reading-measure-too-wide": 1
+      },
+      "blocking_target_count": 0,
+      "dimension_scores": {
+        "commerce_density": 100.0,
+        "data_legibility": 100.0,
+        "hero_utilization": 56.24,
+        "interaction_readiness": 100.0,
+        "media_legibility": 100.0,
+        "reading_comfort": 73.47,
+        "spacing_rhythm": 100.0,
+        "visual_balance": 81.25,
+        "working_surface": 80.75
+      },
+      "grade": "excellent",
+      "group": "showcase",
+      "id": "chart-lab-spa",
+      "ok": true,
+      "profile": "analytics_dashboard",
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/report.json",
+      "score": 89.41,
+      "title": "Chart Lab SPA"
     },
     {
       "advisory_count": 5,
@@ -288,61 +311,32 @@
       "title": "Commerce PDP"
     },
     {
-      "advisory_count": 3,
-      "advisory_counts": {
-        "chrome-overweight": 1,
-        "reading-measure-too-wide": 1,
-        "typography-ramp-fragmented": 1
-      },
-      "blocking_target_count": 0,
-      "dimension_scores": {
-        "commerce_density": 100.0,
-        "data_legibility": 100.0,
-        "hero_utilization": 100.0,
-        "interaction_readiness": 100.0,
-        "media_legibility": 100.0,
-        "reading_comfort": 73.47,
-        "spacing_rhythm": 92.54,
-        "visual_balance": 96.27,
-        "working_surface": 69.51
-      },
-      "grade": "excellent",
-      "group": "showcase",
-      "id": "chart-lab-spa",
-      "ok": true,
-      "profile": "analytics_dashboard",
-      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/out/cassius2/report.json",
-      "score": 91.34,
-      "title": "Chart Lab SPA"
-    },
-    {
       "advisory_count": 4,
       "advisory_counts": {
-        "heading-block-underfilled": 1,
+        "heading-block-underfilled": 2,
         "reading-measure-too-wide": 1,
-        "spacing-scale-fragmented": 1,
-        "typography-ramp-fragmented": 1
+        "spacing-token-drift": 1
       },
       "blocking_target_count": 0,
       "dimension_scores": {
         "commerce_density": 100.0,
         "data_legibility": 100.0,
-        "hero_utilization": 80.78,
+        "hero_utilization": 59.1,
         "interaction_readiness": 100.0,
         "media_legibility": 100.0,
         "reading_comfort": 73.47,
-        "spacing_rhythm": 83.14,
-        "visual_balance": 88.03,
+        "spacing_rhythm": 88.25,
+        "visual_balance": 82.47,
         "working_surface": 100.0
       },
       "grade": "excellent",
       "group": "showcase",
-      "id": "kanban-spa",
+      "id": "launch-room-spa",
       "ok": true,
       "profile": "product_workboard",
-      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/report.json",
-      "score": 92.74,
-      "title": "Kanban SPA"
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/report.json",
+      "score": 90.63,
+      "title": "Launch Room SPA"
     },
     {
       "advisory_count": 3,
@@ -568,35 +562,35 @@
   },
   "summary": {
     "composite_grade": "excellent",
-    "composite_score": 95.32,
+    "composite_score": 95.78,
     "coverage_grade": "excellent",
-    "coverage_score": 97.17,
+    "coverage_score": 100.0,
     "dimension_averages": {
       "commerce_density": 100.0,
       "data_legibility": 100.0,
-      "hero_utilization": 93.15,
+      "hero_utilization": 87.38,
       "interaction_readiness": 100.0,
       "media_legibility": 100.0,
       "reading_comfort": 82.4,
-      "spacing_rhythm": 87.82,
-      "visual_balance": 95.61,
-      "working_surface": 94.75
+      "spacing_rhythm": 90.08,
+      "visual_balance": 93.08,
+      "working_surface": 95.61
     },
     "example_count": 13,
     "group_averages": {
-      "showcase": 90.75,
+      "showcase": 89.34,
       "stress": 95.88
     },
     "profile_averages": {
-      "analytics_dashboard": 94.61,
+      "analytics_dashboard": 93.64,
       "commerce_pdp": 89.51,
       "editorial_story": 98.68,
       "landing": 92.98,
       "overlay_flow": 100.0,
-      "product_workboard": 94.61
+      "product_workboard": 94.23
     },
     "ui_quality_grade": "excellent",
-    "ui_quality_score": 94.7
+    "ui_quality_score": 94.37
   },
   "topology_name": "saaspo-inspired-ui-loop-score"
 }

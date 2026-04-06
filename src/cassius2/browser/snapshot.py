@@ -61,6 +61,11 @@ DEFAULT_COMPUTED_STYLES: tuple[str, ...] = (
     "text-align",
     "color",
     "background-color",
+    "box-shadow",
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
     "pointer-events",
     "aspect-ratio",
     "object-fit",
@@ -78,9 +83,79 @@ class CaptureArtifacts:
     viewport: ViewportConfig
     raw_snapshot: dict[str, Any]
     raw_ax_tree: dict[str, Any] | None
+    raw_instrumentation: dict[str, Any] | None = None
     screenshot_png: bytes | None = None
     scroll_x: float | None = None
     scroll_y: float | None = None
+
+
+_INSTRUMENTATION_CAPTURE_JS = r"""
+() => {
+  const payload = {
+    version: null,
+    state: null,
+    state_available: false,
+    hints: null,
+    hints_available: false,
+    errors: [],
+  };
+
+  const pushError = (label, error) => {
+    const message =
+      error && typeof error === "object" && "message" in error
+        ? String(error.message)
+        : String(error);
+    payload.errors.push(`${label}: ${message}`);
+  };
+
+  const cloneJson = (value, label) => {
+    try {
+      return JSON.parse(JSON.stringify(value));
+    } catch (error) {
+      pushError(label, error);
+      return null;
+    }
+  };
+
+  try {
+    const bridge = globalThis.window && globalThis.window.__cassius;
+    if (!bridge || typeof bridge !== "object") {
+      return payload;
+    }
+    if (typeof bridge.version === "number") {
+      payload.version = Math.trunc(bridge.version);
+    }
+    if (typeof bridge.getState === "function") {
+      try {
+        payload.state = cloneJson(bridge.getState(), "getState");
+        payload.state_available = true;
+      } catch (error) {
+        pushError("getState", error);
+      }
+    }
+    if (typeof bridge.getHints === "function") {
+      try {
+        const rawHints = cloneJson(bridge.getHints(), "getHints");
+        if (rawHints && typeof rawHints === "object" && !Array.isArray(rawHints)) {
+          payload.hints = Object.fromEntries(
+            Object.entries(rawHints).filter(
+              ([key, value]) => typeof key === "string" && typeof value === "string" && value.trim().length > 0
+            )
+          );
+        } else if (rawHints !== null) {
+          payload.errors.push("getHints: expected a plain object");
+        }
+        payload.hints_available = true;
+      } catch (error) {
+        pushError("getHints", error);
+      }
+    }
+  } catch (error) {
+    pushError("bridge", error);
+  }
+  return payload;
+}
+"""
 
 
 async def _enable_domains(cdp: Any, *, include_ax_tree: bool) -> None:
@@ -134,6 +209,7 @@ async def capture_page(
         raw_ax_tree = (
             await cdp.send("Accessibility.getFullAXTree") if include_ax_tree else None
         )
+        raw_instrumentation = await page.evaluate(_INSTRUMENTATION_CAPTURE_JS)
         scroll_state = await page.evaluate(
             "() => ({scrollX: window.scrollX || 0, scrollY: window.scrollY || 0})"
         )
@@ -151,6 +227,7 @@ async def capture_page(
             viewport=viewport,
             raw_snapshot=raw_snapshot,
             raw_ax_tree=raw_ax_tree,
+            raw_instrumentation=raw_instrumentation if isinstance(raw_instrumentation, dict) else None,
             screenshot_png=screenshot_png,
             scroll_x=float(scroll_state.get("scrollX", 0.0)),
             scroll_y=float(scroll_state.get("scrollY", 0.0)),

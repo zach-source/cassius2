@@ -1,0 +1,16 @@
+version: 3
+rules:
+  - id: bridge-surface-visible
+    description: The working surface should stay visible in the first viewport.
+    query:
+      css: "#state-board"
+    expect:
+      - kind: in-viewport
+  - id: bridge-selected-state
+    description: The explicit bridge state should expose the selected work item.
+    query:
+      css: "#state-board"
+    expect:
+      - kind: app-state-equals
+        path: selected.id
+        value: narrative-prep-framing

@@ -1,0 +1,17 @@
+version: 3
+rules:
+  - id: working-surface-visible
+    query:
+      css: "#board"
+    expect:
+      - kind: in-viewport
+    description: The likely working surface should intersect the first viewport.
+  - id: primary-cta-ready
+    query:
+      css: "#primary-cta"
+    expect:
+      - kind: fully-in-viewport
+      - kind: min-size
+        width: 44.0
+        height: 44.0
+    description: The primary call to action should be fully visible and adequately sized.

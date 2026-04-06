@@ -1,0 +1,80 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/artifacts/viewport-1290-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          4,
+          6,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          32
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          6,
+          14,
+          18,
+          22
+        ],
+        "sample_count": 108
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/artifacts/viewport-1290-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
+      "surface_selector": "#utility-title",
+      "viewport_intervals": [
+        {
+          "from": 1290,
+          "to": 1290
+        }
+      ],
+      "viewport_widths": [
+        1290
+      ]
+    }
+  ],
+  "advisory_count": 1,
+  "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean",
+  "repair_targets": [],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/utility-kanban-clean/run-manifest.json",
+  "scenario_ids": [],
+  "score_entry": null,
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#utility-title"
+        ],
+        "metric_targets": [
+          "Replace off-grid spacing values [6, 14, 18, 22] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 1.76
+      }
+    ]
+  },
+  "target_count": 0
+}

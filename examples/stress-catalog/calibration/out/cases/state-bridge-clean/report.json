@@ -1,0 +1,756 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
+      "confidence": 0.86,
+      "container_selector": "#state-board",
+      "critique": "The eyebrow label sits too far from its heading, which weakens the title stack rhythm.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 508.55,
+          "height": 184.78,
+          "right": 946,
+          "width": 932,
+          "x": 14,
+          "y": 323.77
+        },
+        "eyebrow_bounds": {
+          "bottom": 360.03,
+          "height": 17.27,
+          "right": 464.63,
+          "width": 431.63,
+          "x": 33,
+          "y": 342.77
+        },
+        "gap_px": 14,
+        "heading_bounds": {
+          "bottom": 397.55,
+          "height": 23.52,
+          "right": 927,
+          "width": 894,
+          "x": 33,
+          "y": 374.03
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "signal_key": "advisory:heading-stack-gap-too-tight",
+      "source": "live",
+      "surface_selector": "#selected-title",
+      "trust_level": "medium",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.77,
+      "container_selector": "[data-cassius-slot=\"hero\"]",
+      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+      "kind": "headline-measure-too-narrow",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 305.765625,
+          "height": 281.765625,
+          "right": 946.0,
+          "width": 932.0,
+          "x": 14.0,
+          "y": 24.0
+        },
+        "heading_bounds": {
+          "bottom": 224.765625,
+          "height": 150.5,
+          "right": 402.09375,
+          "width": 365.09375,
+          "x": 37.0,
+          "y": 74.265625
+        },
+        "heading_line_bounds": {
+          "bottom": 232.140625,
+          "height": 165.875,
+          "right": 396.953125,
+          "width": 359.953125,
+          "x": 37.0,
+          "y": 66.265625
+        },
+        "line_count": 4,
+        "max_line_width": 359.95,
+        "max_line_width_ratio": 0.375,
+        "unused_regions": [
+          {
+            "bottom": 232.140625,
+            "height": 165.875,
+            "right": 946.0,
+            "width": 549.046875,
+            "x": 396.953125,
+            "y": 66.265625
+          }
+        ],
+        "viewport_width": 960
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:headline-measure-too-narrow",
+      "source": "snapshot",
+      "surface_selector": "[data-cassius-slot=\"hero\"] > h1",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+      "kind": "headline-measure-too-narrow",
+      "observed_metrics": {
+        "band_width": 932,
+        "container_bounds": {
+          "bottom": 305.77,
+          "height": 281.77,
+          "right": 946,
+          "width": 932,
+          "x": 14,
+          "y": 24
+        },
+        "heading_bounds": {
+          "bottom": 224.77,
+          "height": 150.5,
+          "right": 402.09,
+          "width": 365.09,
+          "x": 37,
+          "y": 74.27
+        },
+        "heading_line_bounds": {
+          "bottom": 232.14,
+          "height": 165.88,
+          "right": 396.95,
+          "width": 359.95,
+          "x": 37,
+          "y": 66.27
+        },
+        "line_count": 4,
+        "max_line_width": 359.95,
+        "max_line_width_ratio": 0.375,
+        "unused_regions": [
+          {
+            "bottom": 232.14,
+            "height": 165.88,
+            "right": 946,
+            "width": 549.05,
+            "x": 396.95,
+            "y": 66.27
+          }
+        ],
+        "viewport_width": 960
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:headline-measure-too-narrow",
+      "source": "live",
+      "surface_selector": "html > body > main > section:nth-of-type(1) > h1",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "container_selector": "[data-cassius-slot=\"hero\"]",
+      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+      "kind": "hero-band-underfilled",
+      "observed_metrics": {
+        "band_bounds": {
+          "bottom": 305.765625,
+          "height": 281.765625,
+          "right": 946.0,
+          "width": 932.0,
+          "x": 14.0,
+          "y": 24.0
+        },
+        "band_width": 932.0,
+        "content_bounds": {
+          "bottom": 282.765625,
+          "height": 235.765625,
+          "right": 575.234375,
+          "width": 538.234375,
+          "x": 37.0,
+          "y": 47.0
+        },
+        "content_node_count": 6,
+        "content_width": 538.23,
+        "content_width_ratio": 0.578,
+        "unused_regions": [
+          {
+            "bottom": 282.765625,
+            "height": 235.765625,
+            "right": 946.0,
+            "width": 370.765625,
+            "x": 575.234375,
+            "y": 47.0
+          }
+        ],
+        "unused_right_ratio": 0.398
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:hero-band-underfilled",
+      "source": "snapshot",
+      "surface_selector": "[data-cassius-slot=\"hero\"]",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.81,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+      "kind": "hero-band-underfilled",
+      "observed_metrics": {
+        "band_bounds": {
+          "bottom": 305.77,
+          "height": 281.77,
+          "right": 946,
+          "width": 932,
+          "x": 14,
+          "y": 24
+        },
+        "band_width": 932,
+        "content_bounds": {
+          "bottom": 281.77,
+          "height": 234.77,
+          "right": 521.11,
+          "width": 484.11,
+          "x": 37,
+          "y": 47
+        },
+        "content_node_count": 3,
+        "content_width": 484.11,
+        "content_width_ratio": 0.519,
+        "unused_regions": [
+          {
+            "bottom": 305.77,
+            "height": 281.77,
+            "right": 946,
+            "width": 424.89,
+            "x": 521.11,
+            "y": 24
+          }
+        ],
+        "unused_right_ratio": 0.456
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:hero-band-underfilled",
+      "source": "live",
+      "surface_selector": "html > body > main > section:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          4,
+          14,
+          16,
+          18,
+          22,
+          24,
+          40
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 30
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    }
+  ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "host_id": null,
+      "intent": "The working surface should stay visible in the first viewport.",
+      "ok": true,
+      "origin": "page",
+      "rule_id": "bridge-surface-visible",
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/rules/state-bridge.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/state-bridge-clean.html"
+    },
+    {
+      "component_id": null,
+      "contract_path": null,
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "host_id": null,
+      "intent": "The explicit bridge state should expose the selected work item.",
+      "ok": true,
+      "origin": "page",
+      "rule_id": "bridge-selected-state",
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/rules/state-bridge.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/state-bridge-clean.html"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/rules/state-bridge.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/run-manifest.json",
+  "score_entry": null,
+  "viewport_runs": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  4,
+                  14,
+                  16,
+                  18,
+                  22,
+                  24,
+                  40
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 30
+              },
+              "severity": "low",
+              "surface_selector": "#document > html:nth-of-type(2) > body > main"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "container_selector": "[data-cassius-slot=\"hero\"]",
+              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+              "kind": "hero-band-underfilled",
+              "observed_metrics": {
+                "band_bounds": {
+                  "bottom": 305.765625,
+                  "height": 281.765625,
+                  "right": 946.0,
+                  "width": 932.0,
+                  "x": 14.0,
+                  "y": 24.0
+                },
+                "band_width": 932.0,
+                "content_bounds": {
+                  "bottom": 282.765625,
+                  "height": 235.765625,
+                  "right": 575.234375,
+                  "width": 538.234375,
+                  "x": 37.0,
+                  "y": 47.0
+                },
+                "content_node_count": 6,
+                "content_width": 538.23,
+                "content_width_ratio": 0.578,
+                "unused_regions": [
+                  {
+                    "bottom": 282.765625,
+                    "height": 235.765625,
+                    "right": 946.0,
+                    "width": 370.765625,
+                    "x": 575.234375,
+                    "y": 47.0
+                  }
+                ],
+                "unused_right_ratio": 0.398
+              },
+              "severity": "low",
+              "source": "snapshot",
+              "surface_selector": "[data-cassius-slot=\"hero\"]"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.77,
+              "container_selector": "[data-cassius-slot=\"hero\"]",
+              "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+              "kind": "headline-measure-too-narrow",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 305.765625,
+                  "height": 281.765625,
+                  "right": 946.0,
+                  "width": 932.0,
+                  "x": 14.0,
+                  "y": 24.0
+                },
+                "heading_bounds": {
+                  "bottom": 224.765625,
+                  "height": 150.5,
+                  "right": 402.09375,
+                  "width": 365.09375,
+                  "x": 37.0,
+                  "y": 74.265625
+                },
+                "heading_line_bounds": {
+                  "bottom": 232.140625,
+                  "height": 165.875,
+                  "right": 396.953125,
+                  "width": 359.953125,
+                  "x": 37.0,
+                  "y": 66.265625
+                },
+                "line_count": 4,
+                "max_line_width": 359.95,
+                "max_line_width_ratio": 0.375,
+                "unused_regions": [
+                  {
+                    "bottom": 232.140625,
+                    "height": 165.875,
+                    "right": 946.0,
+                    "width": 549.046875,
+                    "x": 396.953125,
+                    "y": 66.265625
+                  }
+                ],
+                "viewport_width": 960
+              },
+              "severity": "low",
+              "source": "snapshot",
+              "surface_selector": "[data-cassius-slot=\"hero\"] > h1"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.81,
+              "container_selector": "html > body > main > section:nth-of-type(1)",
+              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+              "kind": "hero-band-underfilled",
+              "observed_metrics": {
+                "band_bounds": {
+                  "bottom": 305.77,
+                  "height": 281.77,
+                  "right": 946,
+                  "width": 932,
+                  "x": 14,
+                  "y": 24
+                },
+                "band_width": 932,
+                "content_bounds": {
+                  "bottom": 281.77,
+                  "height": 234.77,
+                  "right": 521.11,
+                  "width": 484.11,
+                  "x": 37,
+                  "y": 47
+                },
+                "content_node_count": 3,
+                "content_width": 484.11,
+                "content_width_ratio": 0.519,
+                "unused_regions": [
+                  {
+                    "bottom": 305.77,
+                    "height": 281.77,
+                    "right": 946,
+                    "width": 424.89,
+                    "x": 521.11,
+                    "y": 24
+                  }
+                ],
+                "unused_right_ratio": 0.456
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "html > body > main > section:nth-of-type(1)"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "container_selector": "html > body > main > section:nth-of-type(1)",
+              "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+              "kind": "headline-measure-too-narrow",
+              "observed_metrics": {
+                "band_width": 932,
+                "container_bounds": {
+                  "bottom": 305.77,
+                  "height": 281.77,
+                  "right": 946,
+                  "width": 932,
+                  "x": 14,
+                  "y": 24
+                },
+                "heading_bounds": {
+                  "bottom": 224.77,
+                  "height": 150.5,
+                  "right": 402.09,
+                  "width": 365.09,
+                  "x": 37,
+                  "y": 74.27
+                },
+                "heading_line_bounds": {
+                  "bottom": 232.14,
+                  "height": 165.88,
+                  "right": 396.95,
+                  "width": 359.95,
+                  "x": 37,
+                  "y": 66.27
+                },
+                "line_count": 4,
+                "max_line_width": 359.95,
+                "max_line_width_ratio": 0.375,
+                "unused_regions": [
+                  {
+                    "bottom": 232.14,
+                    "height": 165.88,
+                    "right": 946,
+                    "width": 549.05,
+                    "x": 396.95,
+                    "y": 66.27
+                  }
+                ],
+                "viewport_width": 960
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "html > body > main > section:nth-of-type(1) > h1"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/state-bridge-clean/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.86,
+              "container_selector": "#state-board",
+              "critique": "The eyebrow label sits too far from its heading, which weakens the title stack rhythm.",
+              "kind": "heading-stack-gap-too-tight",
+              "observed_metrics": {
+                "container_bounds": {
+                  "bottom": 508.55,
+                  "height": 184.78,
+                  "right": 946,
+                  "width": 932,
+                  "x": 14,
+                  "y": 323.77
+                },
+                "eyebrow_bounds": {
+                  "bottom": 360.03,
+                  "height": 17.27,
+                  "right": 464.63,
+                  "width": 431.63,
+                  "x": 33,
+                  "y": 342.77
+                },
+                "gap_px": 14,
+                "heading_bounds": {
+                  "bottom": 397.55,
+                  "height": 23.52,
+                  "right": 927,
+                  "width": 894,
+                  "x": 33,
+                  "y": 374.03
+                }
+              },
+              "severity": "medium",
+              "source": "live",
+              "surface_selector": "#selected-title"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [
+              "hero",
+              "workingSurface"
+            ],
+            "hints_available": true,
+            "state_available": true,
+            "version": 1
+          },
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_id": null,
+              "component_query": null,
+              "contract_path": null,
+              "description": "The working surface should stay visible in the first viewport.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n32"
+              ],
+              "matched_selectors": [
+                "[data-cassius-surface=\"working\"]"
+              ],
+              "ok": true,
+              "origin": "page",
+              "query": {
+                "css": "#state-board"
+              },
+              "root_query": null,
+              "rule_id": "bridge-surface-visible",
+              "scenario_id": "initial"
+            },
+            {
+              "artifact_path": null,
+              "component_id": null,
+              "component_query": null,
+              "contract_path": null,
+              "description": "The explicit bridge state should expose the selected work item.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n32"
+              ],
+              "matched_selectors": [
+                "[data-cassius-surface=\"working\"]"
+              ],
+              "ok": true,
+              "origin": "page",
+              "query": {
+                "css": "#state-board"
+              },
+              "root_query": null,
+              "rule_id": "bridge-selected-state",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "State Bridge Board",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/state-bridge-clean.html"
+        }
+      ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/rules/state-bridge.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/state-bridge-clean.html",
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 820,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 960
+      }
+    }
+  ]
+}

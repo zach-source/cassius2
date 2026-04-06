@@ -1,0 +1,37 @@
+{
+  "check_targets": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/pages/modal-stack.html"
+    }
+  ],
+  "design_config": null,
+  "design_config_path": null,
+  "manifest_version": 1,
+  "navigation": {
+    "delay_ms": 250,
+    "full_page_screenshot": false,
+    "wait_until": "load"
+  },
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/modal-stack",
+  "scenario": null,
+  "score_entry": {
+    "group": "stress",
+    "id": "modal-stack",
+    "profile": "overlay_flow",
+    "title": "Command Palette And Modal Stack"
+  },
+  "screenshot": false,
+  "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/modal-stack.yaml",
+  "viewport": {
+    "from_width": null,
+    "height": 820,
+    "step": 16,
+    "to_width": null,
+    "width": 1024
+  }
+}

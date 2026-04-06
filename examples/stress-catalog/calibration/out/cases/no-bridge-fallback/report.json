@@ -1,0 +1,404 @@
+{
+  "advisories": [
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.79,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+      "kind": "headline-measure-too-narrow",
+      "observed_metrics": {
+        "band_width": 932,
+        "container_bounds": {
+          "bottom": 305.77,
+          "height": 281.77,
+          "right": 946,
+          "width": 932,
+          "x": 14,
+          "y": 24
+        },
+        "heading_bounds": {
+          "bottom": 224.77,
+          "height": 150.5,
+          "right": 447.73,
+          "width": 410.73,
+          "x": 37,
+          "y": 74.27
+        },
+        "heading_line_bounds": {
+          "bottom": 232.14,
+          "height": 165.88,
+          "right": 436.78,
+          "width": 399.78,
+          "x": 37,
+          "y": 66.27
+        },
+        "line_count": 4,
+        "max_line_width": 399.78,
+        "max_line_width_ratio": 0.416,
+        "unused_regions": [
+          {
+            "bottom": 232.14,
+            "height": 165.88,
+            "right": 946,
+            "width": 509.22,
+            "x": 436.78,
+            "y": 66.27
+          }
+        ],
+        "viewport_width": 960
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:headline-measure-too-narrow",
+      "source": "live",
+      "surface_selector": "html > body > main > section:nth-of-type(1) > h1",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.81,
+      "container_selector": "html > body > main > section:nth-of-type(1)",
+      "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+      "kind": "hero-band-underfilled",
+      "observed_metrics": {
+        "band_bounds": {
+          "bottom": 305.77,
+          "height": 281.77,
+          "right": 946,
+          "width": 932,
+          "x": 14,
+          "y": 24
+        },
+        "band_width": 932,
+        "content_bounds": {
+          "bottom": 281.77,
+          "height": 234.77,
+          "right": 551.27,
+          "width": 514.27,
+          "x": 37,
+          "y": 47
+        },
+        "content_node_count": 3,
+        "content_width": 514.27,
+        "content_width_ratio": 0.552,
+        "unused_regions": [
+          {
+            "bottom": 305.77,
+            "height": 281.77,
+            "right": 946,
+            "width": 394.73,
+            "x": 551.27,
+            "y": 24
+          }
+        ],
+        "unused_right_ratio": 0.424
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:hero-band-underfilled",
+      "source": "live",
+      "surface_selector": "html > body > main > section:nth-of-type(1)",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.76,
+      "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+      "kind": "spacing-scale-fragmented",
+      "observed_metrics": {
+        "distinct_spacing_values": [
+          14,
+          16,
+          18,
+          22,
+          24,
+          40
+        ],
+        "grid_base": 4,
+        "off_grid_values": [
+          14,
+          18,
+          22
+        ],
+        "sample_count": 20
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
+      "surface_selector": "#document > html:nth-of-type(2) > body > main",
+      "viewport_intervals": [
+        {
+          "from": 960,
+          "to": 960
+        }
+      ],
+      "viewport_widths": [
+        960
+      ]
+    }
+  ],
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config": null,
+  "design_config_path": null,
+  "ok": true,
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback",
+  "repair_targets": [],
+  "report_version": 4,
+  "rules": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "evaluation_mode": "snapshot",
+      "failing_intervals": [],
+      "failing_widths": [],
+      "failure_count": 0,
+      "first_failure_width": null,
+      "host_id": null,
+      "intent": "The fallback working surface should remain visible without explicit instrumentation.",
+      "ok": true,
+      "origin": "page",
+      "rule_id": "no-bridge-surface-visible",
+      "scenario_id": "initial",
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/rules/no-bridge.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/no-bridge-fallback.html"
+    }
+  ],
+  "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/rules/no-bridge.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/run-manifest.json",
+  "score_entry": null,
+  "viewport_runs": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "ok": true,
+      "scenario_runs": [
+        {
+          "advisories": [
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.76,
+              "critique": "The first view uses several spacing values that drift off a consistent spacing scale, which can make the layout feel uneven.",
+              "kind": "spacing-scale-fragmented",
+              "observed_metrics": {
+                "distinct_spacing_values": [
+                  14,
+                  16,
+                  18,
+                  22,
+                  24,
+                  40
+                ],
+                "grid_base": 4,
+                "off_grid_values": [
+                  14,
+                  18,
+                  22
+                ],
+                "sample_count": 20
+              },
+              "severity": "low",
+              "surface_selector": "#document > html:nth-of-type(2) > body > main"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.81,
+              "container_selector": "html > body > main > section:nth-of-type(1)",
+              "critique": "The first band leaves a large unused region to the right of its visible content, so the opening layout underuses available width.",
+              "kind": "hero-band-underfilled",
+              "observed_metrics": {
+                "band_bounds": {
+                  "bottom": 305.77,
+                  "height": 281.77,
+                  "right": 946,
+                  "width": 932,
+                  "x": 14,
+                  "y": 24
+                },
+                "band_width": 932,
+                "content_bounds": {
+                  "bottom": 281.77,
+                  "height": 234.77,
+                  "right": 551.27,
+                  "width": 514.27,
+                  "x": 37,
+                  "y": 47
+                },
+                "content_node_count": 3,
+                "content_width": 514.27,
+                "content_width_ratio": 0.552,
+                "unused_regions": [
+                  {
+                    "bottom": 305.77,
+                    "height": 281.77,
+                    "right": 946,
+                    "width": 394.73,
+                    "x": 551.27,
+                    "y": 24
+                  }
+                ],
+                "unused_right_ratio": 0.424
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "html > body > main > section:nth-of-type(1)"
+            },
+            {
+              "artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/cases/no-bridge-fallback/artifacts/viewport-960-initial-advisory-snapshot.png",
+              "confidence": 0.79,
+              "container_selector": "html > body > main > section:nth-of-type(1)",
+              "critique": "The primary heading wraps into a narrow column even though the opening band has unused width, which makes the headline feel cramped.",
+              "kind": "headline-measure-too-narrow",
+              "observed_metrics": {
+                "band_width": 932,
+                "container_bounds": {
+                  "bottom": 305.77,
+                  "height": 281.77,
+                  "right": 946,
+                  "width": 932,
+                  "x": 14,
+                  "y": 24
+                },
+                "heading_bounds": {
+                  "bottom": 224.77,
+                  "height": 150.5,
+                  "right": 447.73,
+                  "width": 410.73,
+                  "x": 37,
+                  "y": 74.27
+                },
+                "heading_line_bounds": {
+                  "bottom": 232.14,
+                  "height": 165.88,
+                  "right": 436.78,
+                  "width": 399.78,
+                  "x": 37,
+                  "y": 66.27
+                },
+                "line_count": 4,
+                "max_line_width": 399.78,
+                "max_line_width_ratio": 0.416,
+                "unused_regions": [
+                  {
+                    "bottom": 232.14,
+                    "height": 165.88,
+                    "right": 946,
+                    "width": 509.22,
+                    "x": 436.78,
+                    "y": 66.27
+                  }
+                ],
+                "viewport_width": 960
+              },
+              "severity": "low",
+              "source": "live",
+              "surface_selector": "html > body > main > section:nth-of-type(1) > h1"
+            }
+          ],
+          "description": null,
+          "first_failed_step": null,
+          "instrumentation": {
+            "error_count": 0,
+            "errors": [],
+            "hint_keys": [],
+            "hints_available": false,
+            "state_available": false,
+            "version": null
+          },
+          "ok": true,
+          "rule_results": [
+            {
+              "artifact_path": null,
+              "component_id": null,
+              "component_query": null,
+              "contract_path": null,
+              "description": "The fallback working surface should remain visible without explicit instrumentation.",
+              "evaluation_mode": "snapshot",
+              "failures": [],
+              "host_id": null,
+              "matched_component_node_ids": [],
+              "matched_component_selectors": [],
+              "matched_node_ids": [
+                "d0:n32"
+              ],
+              "matched_selectors": [
+                "#no-bridge-board"
+              ],
+              "ok": true,
+              "origin": "page",
+              "query": {
+                "css": "#no-bridge-board"
+              },
+              "root_query": null,
+              "rule_id": "no-bridge-surface-visible",
+              "scenario_id": "initial"
+            }
+          ],
+          "scenario_error": null,
+          "scenario_id": "initial",
+          "scenario_trace": {
+            "completed": true,
+            "description": null,
+            "failed_step_index": null,
+            "failed_step_kind": null,
+            "failure_message": null,
+            "scenario_id": "initial",
+            "steps": []
+          },
+          "scenario_traces": {
+            "live": null,
+            "snapshot": {
+              "completed": true,
+              "description": null,
+              "failed_step_index": null,
+              "failed_step_kind": null,
+              "failure_message": null,
+              "scenario_id": "initial",
+              "steps": []
+            }
+          },
+          "title": "No Bridge Board",
+          "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/no-bridge-fallback.html"
+        }
+      ],
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/rules/no-bridge.yaml",
+      "url": "file:///Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/generated/no-bridge-fallback.html",
+      "viewport": {
+        "color_scheme": null,
+        "device_scale_factor": 1.0,
+        "has_touch": false,
+        "height": 820,
+        "is_mobile": false,
+        "locale": null,
+        "reduced_motion": null,
+        "timezone_id": null,
+        "user_agent": null,
+        "width": 960
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "check_targets": [
+    {
+      "component_id": null,
+      "contract_path": null,
+      "host_id": null,
+      "source_kind": "ruleset",
+      "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+      "url": "http://127.0.0.1:61929"
+    }
+  ],
+  "design_config": {
+    "component_overrides": {
+      "summary-card": {
+        "min_hit_height": null,
+        "min_hit_width": null,
+        "radius_tokens": null,
+        "reading_measure_max_ratio": null,
+        "shadow_tokens": null,
+        "spacing_scale": [
+          8.0,
+          12.0,
+          16.0,
+          20.0,
+          24.0,
+          32.0
+        ],
+        "typography_ramp": [
+          12.0,
+          14.0,
+          16.0,
+          20.0,
+          24.0,
+          32.0
+        ]
+      }
+    },
+    "min_hit_height": 44.0,
+    "min_hit_width": 44.0,
+    "path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/cassius.design.yaml",
+    "radius_tokens": [
+      0.0,
+      8.0,
+      12.0,
+      18.0,
+      24.0,
+      999.0
+    ],
+    "reading_measure_max_ratio": 0.68,
+    "shadow_tokens": [],
+    "spacing_scale": [
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      40.0,
+      48.0,
+      56.0,
+      64.0
+    ],
+    "typography_ramp": [
+      12.0,
+      13.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      40.0,
+      48.0
+    ]
+  },
+  "design_config_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/cassius.design.yaml",
+  "manifest_version": 1,
+  "navigation": {
+    "delay_ms": 250,
+    "full_page_screenshot": false,
+    "wait_until": "load"
+  },
+  "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2",
+  "scenario": null,
+  "score_entry": {
+    "group": "showcase",
+    "id": "kanban-spa",
+    "profile": "product_workboard",
+    "title": "Kanban SPA"
+  },
+  "screenshot": false,
+  "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
+  "viewport": {
+    "from_width": 390,
+    "height": 900,
+    "step": 150,
+    "to_width": 1440,
+    "width": 1280
+  }
+}

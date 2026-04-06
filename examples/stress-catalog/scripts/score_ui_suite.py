@@ -35,6 +35,22 @@ def advisory_scalar(advisory: dict[str, Any]) -> float:
         scale += max(0.0, (0.64 - float(metrics.get("max_line_width_ratio", 0.64))) / 0.20)
     elif kind == "reading-measure-too-wide":
         scale += max(0.0, (float(metrics.get("line_width_ratio", 0.65)) - 0.65) / 0.16)
+    elif kind == "spacing-token-drift":
+        off_grid_count = len(metrics.get("off_grid_values") or [])
+        scale += max(0.0, (off_grid_count - 2) / 4.0)
+    elif kind == "typography-ramp-drift":
+        micro_steps = float(metrics.get("micro_step_count", 2.0))
+        scale += max(0.0, (micro_steps - 2.0) / 3.0)
+    elif kind == "radius-shadow-token-drift":
+        radius_count = len(metrics.get("off_token_radius_values") or [])
+        shadow_count = len(metrics.get("off_token_shadow_values") or [])
+        scale += max(0.0, (radius_count + shadow_count - 1) / 3.0)
+    elif kind == "hit-target-below-system-minimum":
+        min_width = float(metrics.get("min_width", 44.0))
+        min_height = float(metrics.get("min_height", 44.0))
+        actual_width = float(metrics.get("actual_width", min_width))
+        actual_height = float(metrics.get("actual_height", min_height))
+        scale += max(0.0, ((min_width - actual_width) + (min_height - actual_height)) / 24.0)
     return max(0.75, min(scale, 2.0))
 
 

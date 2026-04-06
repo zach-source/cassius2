@@ -8,25 +8,47 @@
       :root { --paper: #f5f1e9; --ink: #1b2327; --muted: #68737a; --line: rgba(27,35,39,0.1); --sea: #236c7d; --sun: #c97844; }
       * { box-sizing: border-box; }
       body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #f7f3ee 0%, #ebe4da 100%); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
-      .shell { width: min(1180px, calc(100vw - 28px)); margin: 0 auto; padding: 20px 0 32px; display: grid; gap: 16px; }
+      .shell { width: min(1180px, calc(100vw - 28px)); margin: 0 auto; padding: 16px 0 24px; display: grid; gap: 16px; }
       .hero, .grid { border: 1px solid var(--line); background: rgba(255,255,255,0.82); box-shadow: 0 20px 48px rgba(27,35,39,0.08); backdrop-filter: blur(10px); }
-      .hero { border-radius: 28px; padding: 22px 24px; display: grid; gap: 10px; }
-      .grid { border-radius: 30px; padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .hero { border-radius: 28px; padding: 22px 24px; display: grid; gap: 12px; }
+      .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.82fr); gap: 16px; align-items: start; }
+      .hero-copy { display: grid; gap: 8px; min-width: 0; }
+      .hero-copy p { margin: 0; max-width: 46ch; color: var(--muted); line-height: 1.42; }
+      .hero-side { border: 1px solid rgba(27,35,39,0.08); border-radius: 24px; padding: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.76), rgba(239,232,222,0.96)); display: grid; gap: 8px; }
+      .hero-side strong { font-family: "Iowan Old Style", Georgia, serif; font-size: 1.35rem; line-height: 1.04; letter-spacing: -0.03em; }
+      .hero-side ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); line-height: 1.35; }
+      .grid { border-radius: 30px; padding: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-      h1 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 0.96; letter-spacing: -0.03em; max-width: 14ch; }
+      h1 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 0.96; letter-spacing: -0.03em; max-width: 17ch; text-wrap: balance; }
       metric-card, pipeline-lane { display: block; min-width: 0; }
       .host-copy { display: none; }
       .slot-title, .slot-task { display: inline-block; }
-      @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+      @media (max-width: 920px) { .hero-grid, .grid { grid-template-columns: 1fr; } .hero-side { padding: 12px 14px; } }
     
-h1 { max-width: 10ch; }
+.hero-grid { grid-template-columns: minmax(0, 0.28fr) minmax(0, 1.72fr); }
+.hero-copy { max-width: 18ch; }
+.hero-copy p { max-width: 24ch; }
+h1 { max-width: 7ch; }
 </style>
   </head>
   <body>
     <main class="shell">
       <section class="hero">
-        <p class="eyebrow">Shadow DOM lab</p>
-        <h1 id="wc-title">Slot-driven design-system hosts with shadow shells.</h1>
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <p class="eyebrow">Shadow DOM lab</p>
+            <h1 id="wc-title">Slot-driven design-system hosts with shadow shells.</h1>
+            <p>Use the opening band to explain how slot content, light-DOM mirrors, and shadow hosts all stay legible when an agent reshapes the page.</p>
+          </section>
+          <aside class="hero-side" aria-label="Hero summary">
+            <p class="eyebrow">What to verify</p>
+            <strong>Shadow hosts still need a clear first-view explanation, not just passing component counts.</strong>
+            <ul>
+              <li>Explain why the host grid matters before the cards start.</li>
+              <li>Keep the hero wide enough to feel intentional instead of hollow.</li>
+            </ul>
+          </aside>
+        </div>
       </section>
       <section class="grid">
         <metric-card id="metric-health">
@@ -43,13 +65,13 @@ h1 { max-width: 10ch; }
         </metric-card>
         <pipeline-lane id="lane-proof">
           <span slot="title" class="slot-title">Proof lane</span>
-          <span slot="task" class="slot-task">Verify responsive chart tiles</span>
-          <span slot="task" class="slot-task">Review underfill advisories</span>
+          <span slot="task-a" class="slot-task">Verify responsive chart tiles</span>
+          <span slot="task-b" class="slot-task">Review underfill advisories</span>
         </pipeline-lane>
         <pipeline-lane id="lane-release">
           <span slot="title" class="slot-title">Release lane</span>
-          <span slot="task" class="slot-task">Finalize fix pack</span>
-          <span slot="task" class="slot-task">Ship docs update</span>
+          <span slot="task-a" class="slot-task">Finalize fix pack</span>
+          <span slot="task-b" class="slot-task">Ship docs update</span>
         </pipeline-lane>
       </section>
     </main>
@@ -90,8 +112,8 @@ h1 { max-width: 10ch; }
             <section>
               <h2><slot name="title"></slot></h2>
               <div class="tasks">
-                <div class="task"><slot name="task"></slot></div>
-                <div class="task"><slot name="task"></slot></div>
+                <div class="task"><slot name="task-a"></slot></div>
+                <div class="task"><slot name="task-b"></slot></div>
               </div>
             </section>
           `;

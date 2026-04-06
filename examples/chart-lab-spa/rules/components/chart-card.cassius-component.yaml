@@ -1,0 +1,12 @@
+version: 3
+component_id: region-segment
+root:
+  css: ".segment-button"
+rules:
+  - id: segment-visible
+    description: Region segments should stay visible as a reusable control component.
+    query:
+      css: ".segment-button"
+    expect:
+      - kind: visible
+description: Reusable contract for the segmented region controls.

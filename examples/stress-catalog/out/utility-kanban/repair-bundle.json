@@ -3,10 +3,44 @@
     {
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png"
+      ],
+      "confidence": 0.95,
+      "critique": "The page chrome above the likely working surface consumes a large share of the first viewport.",
+      "kind": "chrome-overweight",
+      "observed_metrics": {
+        "chrome_height": 613.0,
+        "surface_height": 1238.89,
+        "surface_top": 613.0,
+        "surface_top_ratio": 0.681,
+        "threshold": 405.0,
+        "viewport_height": 900
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "signal_key": "advisory:chrome-overweight",
+      "surface_selector": "[data-cassius-surface=\"working\"]",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 690
+        }
+      ],
+      "viewport_widths": [
+        390,
+        690
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-990-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-1290-initial-advisory-snapshot.png"
       ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
       "confidence": 0.86,
       "container_selector": "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
       "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
@@ -40,8 +74,10 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:heading-stack-gap-too-tight",
       "source": "live",
       "surface_selector": "#utility-title",
+      "trust_level": "medium",
       "viewport_intervals": [
         {
           "from": 390,
@@ -67,10 +103,12 @@
         "line_count": 50,
         "line_width_ratio": 0.798,
         "max_line_width": 311.28,
+        "threshold_ratio": 0.72,
         "viewport_width": 390
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-390-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:reading-measure-too-wide",
       "surface_selector": "#document",
       "viewport_intervals": [
         {
@@ -112,6 +150,7 @@
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/artifacts/viewport-690-initial-advisory-snapshot.png",
       "severity": "low",
+      "signal_key": "advisory:spacing-scale-fragmented",
       "surface_selector": "#utility-root",
       "viewport_intervals": [
         {
@@ -126,12 +165,101 @@
       ]
     }
   ],
-  "advisory_count": 3,
+  "advisory_count": 4,
   "bundle_version": 2,
+  "calibration_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/calibration/out/calibration.json",
+  "design_config_path": null,
   "ok": true,
   "out_dir": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban",
   "repair_targets": [],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/rules/utility-kanban.yaml",
+  "run_manifest_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/run-manifest.json",
   "scenario_ids": [],
+  "score_entry": {
+    "group": "stress",
+    "id": "utility-kanban",
+    "profile": "product_workboard",
+    "title": "Utility-Class Kanban"
+  },
+  "score_pressure": {
+    "top_dimensions": [
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "html > body > main > section:nth-of-type(1) > div:nth-of-type(1)",
+          "#utility-root"
+        ],
+        "metric_targets": [
+          "Normalize eyebrow-to-heading gap toward 6-12px; current observed gap is 0.00px.",
+          "Replace off-grid spacing values [14, 18, 22] with a cleaner 4px-derived scale."
+        ],
+        "repair_moves": [
+          "Tighten the eyebrow/title stack instead of increasing overall header height.",
+          "Swap 6/10/14px values for 8/12/16px equivalents in the first view.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:heading-stack-gap-too-tight",
+          "advisory:spacing-scale-fragmented"
+        ],
+        "weight": 3.62
+      },
+      {
+        "dimension": "visual_balance",
+        "focus_selectors": [
+          "[data-cassius-surface=\"working\"]"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 208px at widths [390, 690] so the working surface starts above the first 45% of the viewport."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
+        "triggers": [
+          "advisory:chrome-overweight"
+        ],
+        "weight": 1.95
+      },
+      {
+        "dimension": "working_surface",
+        "focus_selectors": [
+          "[data-cassius-surface=\"working\"]"
+        ],
+        "metric_targets": [
+          "Reduce opening chrome by about 208px at widths [390, 690] so the working surface starts above the first 45% of the viewport."
+        ],
+        "repair_moves": [
+          "Merge top controls into denser rows before shrinking any interactive targets.",
+          "Remove or merge opening rows before the main surface instead of shrinking hit targets.",
+          "Compress filters, status chips, and secondary chrome until the first working block arrives earlier."
+        ],
+        "triggers": [
+          "advisory:chrome-overweight"
+        ],
+        "weight": 1.95
+      },
+      {
+        "dimension": "reading_comfort",
+        "focus_selectors": [
+          "#document"
+        ],
+        "metric_targets": [
+          "Bring the longest first-view line ratio from 0.80 down to 0.75 or less at width 390px."
+        ],
+        "repair_moves": [
+          "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",
+          "Shorten or split long first-view copy instead of reducing the whole layout scale.",
+          "Constrain opening copy blocks so their longest lines stay closer to a readable measure."
+        ],
+        "triggers": [
+          "advisory:reading-measure-too-wide"
+        ],
+        "weight": 1.79
+      }
+    ]
+  },
   "target_count": 0
 }

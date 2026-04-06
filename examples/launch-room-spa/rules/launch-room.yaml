@@ -1,4 +1,6 @@
 version: 3
+imports:
+  - path: ./components/signal-chip.cassius-component.yaml
 scenarios:
   - id: critical-drill
     description: Narrow the board to Noah's critical checkpoint.
@@ -122,20 +124,20 @@ rules:
     query:
       css: "#launch-room-shell"
     expect:
-      - kind: attr-equals
-        name: data-query
+      - kind: app-state-equals
+        path: filters.query
         value: compliance
-      - kind: attr-equals
-        name: data-owner-filter
+      - kind: app-state-equals
+        path: filters.owner
         value: Noah
-      - kind: attr-equals
-        name: data-critical-only
-        value: "true"
-      - kind: attr-equals
-        name: data-selected-item
+      - kind: app-state-equals
+        path: filters.criticalOnly
+        value: true
+      - kind: app-state-equals
+        path: selected.id
         value: pipeline-approvals-contracts
-      - kind: attr-equals
-        name: data-selected-phase
+      - kind: app-state-equals
+        path: selected.phaseId
         value: approvals
   - id: critical-drill-count
     description: The critical drill should leave exactly one visible milestone.
@@ -175,14 +177,14 @@ rules:
     query:
       css: "#launch-room-shell"
     expect:
-      - kind: attr-equals
-        name: data-selected-item
+      - kind: app-state-equals
+        path: selected.id
         value: support-go-live-rehearsal
-      - kind: attr-equals
-        name: data-selected-phase
+      - kind: app-state-equals
+        path: selected.phaseId
         value: go-live
-      - kind: attr-equals
-        name: data-selected-owner
+      - kind: app-state-equals
+        path: selected.owner
         value: Noah
   - id: reveal-go-live-detail
     description: Selecting the far-right go-live checkpoint should update the detail title.
