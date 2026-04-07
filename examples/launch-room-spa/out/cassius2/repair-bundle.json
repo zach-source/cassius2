@@ -5,13 +5,81 @@
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
+      ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
+      "confidence": 0.86,
+      "container_selector": "div:nth-of-type(4) > div > section:nth-of-type(1) > div:nth-of-type(1) > div",
+      "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 478.98,
+          "height": 78.64,
+          "right": 184,
+          "width": 146,
+          "x": 38,
+          "y": 400.34
+        },
+        "eyebrow_bounds": {
+          "bottom": 427.86,
+          "height": 16,
+          "right": 184,
+          "width": 146,
+          "x": 38,
+          "y": 411.86
+        },
+        "gap_px": -10,
+        "heading_bounds": {
+          "bottom": 478.98,
+          "height": 61.13,
+          "right": 184,
+          "width": 146,
+          "x": 38,
+          "y": 417.86
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+      "severity": "low",
+      "signal_key": "advisory:heading-stack-gap-too-tight",
+      "source": "live",
+      "surface_selector": "#track-narrative-title",
+      "trust_level": "medium",
+      "viewport_intervals": [
+        {
+          "from": 390,
+          "to": 1440
+        }
+      ],
+      "viewport_widths": [
+        390,
+        540,
+        690,
+        840,
+        990,
+        1140,
+        1290,
+        1440
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-390-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png"
       ],
       "confidence": 0.79,
       "critique": "A long first-view copy block uses a wide reading measure that can reduce scanability.",
       "kind": "reading-measure-too-wide",
       "observed_metrics": {
-        "line_count": 201,
+        "line_count": 202,
         "line_width_ratio": 0.881,
         "max_line_width": 343.64,
         "threshold_ratio": 0.66,
@@ -38,49 +106,65 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-690-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.76,
-      "critique": "The first view uses several spacing values that drift off the configured spacing scale.",
-      "kind": "spacing-token-drift",
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
+      "confidence": 0.86,
+      "container_selector": "div:nth-of-type(4) > div > section:nth-of-type(2) > div:nth-of-type(1) > div",
+      "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+      "kind": "heading-stack-gap-too-tight",
       "observed_metrics": {
-        "distinct_spacing_values": [
-          2,
-          8,
-          10,
-          11,
-          12,
-          14,
-          16,
-          28
-        ],
-        "grid_base": 4,
-        "off_grid_values": [
-          2,
-          10,
-          14
-        ],
-        "sample_count": 126
+        "container_bounds": {
+          "bottom": 762.47,
+          "height": 78.64,
+          "right": 184,
+          "width": 146,
+          "x": 38,
+          "y": 683.83
+        },
+        "eyebrow_bounds": {
+          "bottom": 711.34,
+          "height": 16,
+          "right": 184,
+          "width": 146,
+          "x": 38,
+          "y": 695.34
+        },
+        "gap_px": -10,
+        "heading_bounds": {
+          "bottom": 762.47,
+          "height": 61.13,
+          "right": 184,
+          "width": 146,
+          "x": 38,
+          "y": 701.34
+        }
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-540-initial-advisory-snapshot.png",
       "severity": "low",
-      "signal_key": "advisory:spacing-token-drift",
-      "surface_selector": "[data-cassius-slot=\"toolbar-copy\"] > p:nth-of-type(1)",
+      "signal_key": "advisory:heading-stack-gap-too-tight",
+      "source": "live",
+      "surface_selector": "#track-pipeline-title",
+      "trust_level": "medium",
       "viewport_intervals": [
         {
           "from": 540,
-          "to": 690
-        },
-        {
-          "from": 990,
           "to": 1440
         }
       ],
       "viewport_widths": [
         540,
         690,
+        840,
         990,
+        1140,
+        1290,
         1440
       ]
     },
@@ -88,136 +172,60 @@
       "artifact_paths": [
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
         "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
       ],
-      "confidence": 0.8,
-      "container_selector": "section > div:nth-of-type(4) > div > section:nth-of-type(1) > div:nth-of-type(1)",
-      "critique": "This heading wraps into a narrower measure than its own container requires, leaving usable horizontal space inside the heading block.",
-      "kind": "heading-block-underfilled",
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
+      "confidence": 0.86,
+      "container_selector": "div:nth-of-type(4) > div > section:nth-of-type(3) > div:nth-of-type(1) > div",
+      "critique": "The eyebrow label and heading are stacked with too little vertical separation, so the title cluster reads as cramped.",
+      "kind": "heading-stack-gap-too-tight",
       "observed_metrics": {
         "container_bounds": {
-          "bottom": 398.27,
-          "height": 193.78,
-          "right": 317,
-          "width": 288,
-          "x": 29,
-          "y": 204.48
+          "bottom": 685.2,
+          "height": 58.27,
+          "right": 300,
+          "width": 254,
+          "x": 46,
+          "y": 626.94
         },
-        "container_width": 288,
+        "eyebrow_bounds": {
+          "bottom": 654.45,
+          "height": 16,
+          "right": 300,
+          "width": 254,
+          "x": 46,
+          "y": 638.45
+        },
+        "gap_px": -10,
         "heading_bounds": {
-          "bottom": 301.27,
+          "bottom": 685.2,
           "height": 40.75,
-          "right": 256.11,
-          "width": 210.11,
+          "right": 300,
+          "width": 254,
           "x": 46,
-          "y": 260.52
-        },
-        "heading_line_bounds": {
-          "bottom": 304.89,
-          "height": 49.38,
-          "right": 225.88,
-          "width": 179.88,
-          "x": 46,
-          "y": 255.52
-        },
-        "line_count": 2,
-        "max_line_width": 179.88,
-        "max_line_width_ratio": 0.625,
-        "unused_regions": [
-          {
-            "bottom": 304.89,
-            "height": 49.38,
-            "right": 317,
-            "width": 91.13,
-            "x": 225.88,
-            "y": 255.52
-          }
-        ]
+          "y": 644.45
+        }
       },
       "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-840-initial-advisory-snapshot.png",
       "severity": "low",
-      "signal_key": "advisory:heading-block-underfilled",
+      "signal_key": "advisory:heading-stack-gap-too-tight",
       "source": "live",
-      "surface_selector": "#track-narrative-title",
+      "surface_selector": "#track-support-title",
+      "trust_level": "medium",
       "viewport_intervals": [
         {
           "from": 840,
-          "to": 990
-        },
-        {
-          "from": 1290,
           "to": 1440
         }
       ],
       "viewport_widths": [
         840,
         990,
-        1290,
-        1440
-      ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.8,
-      "container_selector": "#timeline-scroll",
-      "critique": "This heading wraps into a narrower measure than its own container requires, leaving usable horizontal space inside the heading block.",
-      "kind": "heading-block-underfilled",
-      "observed_metrics": {
-        "container_bounds": {
-          "bottom": 876.42,
-          "height": 666.69,
-          "right": 854.59,
-          "width": 825.59,
-          "x": 29,
-          "y": 209.73
-        },
-        "container_width": 825.59,
-        "heading_bounds": {
-          "bottom": 531.86,
-          "height": 50.53,
-          "right": 300,
-          "width": 254,
-          "x": 46,
-          "y": 481.33
-        },
-        "heading_line_bounds": {
-          "bottom": 536.59,
-          "height": 60.27,
-          "right": 295.64,
-          "width": 249.64,
-          "x": 46,
-          "y": 476.33
-        },
-        "line_count": 2,
-        "max_line_width": 249.64,
-        "max_line_width_ratio": 0.302,
-        "unused_regions": [
-          {
-            "bottom": 536.59,
-            "height": 60.27,
-            "right": 854.59,
-            "width": 558.95,
-            "x": 295.64,
-            "y": 476.33
-          }
-        ]
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
-      "severity": "low",
-      "signal_key": "advisory:heading-block-underfilled",
-      "source": "live",
-      "surface_selector": "#track-pipeline-title",
-      "viewport_intervals": [
-        {
-          "from": 1290,
-          "to": 1440
-        }
-      ],
-      "viewport_widths": [
+        1140,
         1290,
         1440
       ]
@@ -242,44 +250,24 @@
   "score_pressure": {
     "top_dimensions": [
       {
-        "dimension": "hero_utilization",
+        "dimension": "spacing_rhythm",
         "focus_selectors": [
-          "section > div:nth-of-type(4) > div > section:nth-of-type(1) > div:nth-of-type(1)",
-          "#timeline-scroll"
+          "div:nth-of-type(4) > div > section:nth-of-type(1) > div:nth-of-type(1) > div",
+          "div:nth-of-type(4) > div > section:nth-of-type(2) > div:nth-of-type(1) > div",
+          "div:nth-of-type(4) > div > section:nth-of-type(3) > div:nth-of-type(1) > div"
         ],
         "metric_targets": [
-          "Raise heading fill from 0.62 to at least 0.45 and reclaim the 91px unused band.",
-          "Raise heading fill from 0.30 to at least 0.45 and reclaim the 559px unused band."
+          "Normalize eyebrow-to-heading gap toward 6-12px; current observed gap is -10.00px."
         ],
         "repair_moves": [
-          "Either narrow the title band or widen the heading line with a longer, less broken title.",
-          "Broaden the opening copy or add a short support line when the heading leaves a large unused region.",
-          "Keep hero copy and media balanced rather than leaving one side hollow."
+          "Tighten the eyebrow/title stack instead of increasing overall header height.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
         ],
         "triggers": [
-          "advisory:heading-block-underfilled"
+          "advisory:heading-stack-gap-too-tight"
         ],
-        "weight": 3.6
-      },
-      {
-        "dimension": "visual_balance",
-        "focus_selectors": [
-          "section > div:nth-of-type(4) > div > section:nth-of-type(1) > div:nth-of-type(1)",
-          "#timeline-scroll"
-        ],
-        "metric_targets": [
-          "Raise heading fill from 0.62 to at least 0.45 and reclaim the 91px unused band.",
-          "Raise heading fill from 0.30 to at least 0.45 and reclaim the 559px unused band."
-        ],
-        "repair_moves": [
-          "Either narrow the title band or widen the heading line with a longer, less broken title.",
-          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
-          "Prefer one intentional hero band over multiple shallow rows competing for height."
-        ],
-        "triggers": [
-          "advisory:heading-block-underfilled"
-        ],
-        "weight": 3.6
+        "weight": 5.58
       },
       {
         "dimension": "reading_comfort",
@@ -298,21 +286,6 @@
           "advisory:reading-measure-too-wide"
         ],
         "weight": 1.79
-      },
-      {
-        "dimension": "spacing_rhythm",
-        "focus_selectors": [
-          "[data-cassius-slot=\"toolbar-copy\"] > p:nth-of-type(1)"
-        ],
-        "metric_targets": [],
-        "repair_moves": [
-          "Snap first-view gaps and paddings to a single 4px-derived scale.",
-          "Normalize eyebrow-to-heading stacks before changing component sizes."
-        ],
-        "triggers": [
-          "advisory:spacing-token-drift"
-        ],
-        "weight": 1.76
       }
     ]
   },

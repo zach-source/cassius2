@@ -86,6 +86,7 @@ The current implementation includes:
 - replay/compare tooling for iterative UI repair loops
 - calibration harness with governed precision, recall, and false-positive budgets
 - a score topology and governance layer for continuous UI grading
+- first-party MCP server with stdio and local HTTP/SSE transports
 
 ## Design Goal
 
@@ -122,6 +123,7 @@ Important verifier modules:
 - [`/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/debug/live_visual.py`](/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/debug/live_visual.py)
 - [`/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/debug/repair.py`](/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/debug/repair.py)
 - [`/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/cli/main.py`](/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/cli/main.py)
+- [`/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/mcp/server.py`](/Users/ztaylor/repos/workspaces/cassius2/src/cassius2/mcp/server.py)
 
 ## Installation
 
@@ -207,6 +209,39 @@ cassius2 calibrate \
   --manifest examples/stress-catalog/calibration/manifest.yaml \
   --out examples/stress-catalog/calibration/out
 ```
+
+## MCP Server
+
+`cassius2` also ships a first-party MCP server so agents can use the verifier without shelling out to the CLI.
+
+Start a stdio server:
+
+```bash
+cassius2-mcp stdio
+```
+
+Start a local HTTP/SSE server:
+
+```bash
+cassius2-mcp http --host 127.0.0.1 --port 8765
+```
+
+The MCP surface mirrors the CLI command set with tools for:
+
+- `capture`
+- `inspect`
+- `check`
+- `synthesize`
+- `compare`
+- `calibrate`
+
+It also publishes read-only resources for:
+
+- run-scoped artifacts like `cassius2://runs/{run_id}/check/report.json`
+- latest-session aliases like `cassius2://latest/check/report.json`
+- current project score/calibration outputs like `cassius2://project/scoring/scorecard.json`
+
+The server reads directly from the real artifact files written by `cassius2`; it does not maintain a second report store.
 
 ## Ruleset Shape
 

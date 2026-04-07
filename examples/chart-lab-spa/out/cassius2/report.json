@@ -226,7 +226,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -244,7 +244,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -262,7 +262,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -280,7 +280,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -298,7 +298,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -316,7 +316,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -334,7 +334,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -352,7 +352,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -370,7 +370,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -388,7 +388,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -406,7 +406,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -424,7 +424,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -442,7 +442,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": "region-segment",
@@ -460,7 +460,7 @@
       "scenario_id": "initial",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -478,7 +478,7 @@
       "scenario_id": "switch-emea",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     },
     {
       "component_id": null,
@@ -496,7 +496,7 @@
       "scenario_id": "switch-emea",
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586"
+      "url": "http://127.0.0.1:58351"
     }
   ],
   "ruleset_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
@@ -995,7 +995,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -1190,12 +1190,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -1696,7 +1696,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -1891,12 +1891,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -2447,7 +2447,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -2642,12 +2642,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -3133,7 +3133,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -3328,12 +3328,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -3819,7 +3819,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -4014,12 +4014,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -4539,7 +4539,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -4734,12 +4734,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -5208,7 +5208,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -5403,12 +5403,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,
@@ -5894,7 +5894,7 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         },
         {
           "advisories": [],
@@ -6089,12 +6089,12 @@
             }
           },
           "title": "Signal Atlas",
-          "url": "http://127.0.0.1:63586/"
+          "url": "http://127.0.0.1:58351/"
         }
       ],
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/chart-lab-spa/rules/chart-lab.yaml",
-      "url": "http://127.0.0.1:63586",
+      "url": "http://127.0.0.1:58351",
       "viewport": {
         "color_scheme": null,
         "device_scale_factor": 1.0,

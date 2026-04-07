@@ -6,7 +6,7 @@
       "host_id": null,
       "source_kind": "ruleset",
       "source_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/rules/kanban-board.yaml",
-      "url": "http://127.0.0.1:61929"
+      "url": "http://127.0.0.1:58354"
     }
   ],
   "design_config": {

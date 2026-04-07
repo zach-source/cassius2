@@ -11,8 +11,8 @@
       "kind": "reading-measure-too-wide",
       "observed_metrics": {
         "line_count": 214,
-        "line_width_ratio": 0.826,
-        "max_line_width": 322.27,
+        "line_width_ratio": 0.87,
+        "max_line_width": 339.38,
         "threshold_ratio": 0.68,
         "viewport_width": 390
       },
@@ -45,41 +45,41 @@
       "kind": "heading-block-underfilled",
       "observed_metrics": {
         "container_bounds": {
-          "bottom": 529,
+          "bottom": 536.25,
           "height": 154,
           "right": 620.98,
           "width": 587.98,
           "x": 33,
-          "y": 375
+          "y": 382.25
         },
         "container_width": 587.98,
         "heading_bounds": {
-          "bottom": 529,
+          "bottom": 536.25,
           "height": 94.08,
-          "right": 322.98,
-          "width": 289.98,
+          "right": 323,
+          "width": 290,
           "x": 33,
-          "y": 434.92
+          "y": 442.17
         },
         "heading_line_bounds": {
-          "bottom": 534.64,
+          "bottom": 541.89,
           "height": 106.72,
-          "right": 262.34,
-          "width": 229.34,
+          "right": 322.34,
+          "width": 289.34,
           "x": 33,
-          "y": 427.92
+          "y": 435.17
         },
         "line_count": 3,
-        "max_line_width": 229.34,
-        "max_line_width_ratio": 0.39,
+        "max_line_width": 289.34,
+        "max_line_width_ratio": 0.492,
         "unused_regions": [
           {
-            "bottom": 534.64,
+            "bottom": 541.89,
             "height": 106.72,
             "right": 620.98,
-            "width": 358.64,
-            "x": 262.34,
-            "y": 427.92
+            "width": 298.64,
+            "x": 322.34,
+            "y": 435.17
           }
         ]
       },
@@ -88,6 +88,66 @@
       "signal_key": "advisory:heading-block-underfilled",
       "source": "live",
       "surface_selector": "main > section > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+      "viewport_intervals": [
+        {
+          "from": 990,
+          "to": 1440
+        }
+      ],
+      "viewport_widths": [
+        990,
+        1140,
+        1290,
+        1440
+      ]
+    },
+    {
+      "artifact_paths": [
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
+        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
+      ],
+      "calibration_precision": 1.0,
+      "calibration_recall": 1.0,
+      "calibration_sample_count": 2,
+      "confidence": 0.86,
+      "container_selector": "#masthead-copy",
+      "critique": "The eyebrow label sits too far from its heading, which weakens the title stack rhythm.",
+      "kind": "heading-stack-gap-too-tight",
+      "observed_metrics": {
+        "container_bounds": {
+          "bottom": 351.25,
+          "height": 335.25,
+          "right": 568.78,
+          "width": 552.78,
+          "x": 16,
+          "y": 16
+        },
+        "eyebrow_bounds": {
+          "bottom": 68.52,
+          "height": 16,
+          "right": 543.78,
+          "width": 502.78,
+          "x": 41,
+          "y": 52.52
+        },
+        "gap_px": 21.52,
+        "heading_bounds": {
+          "bottom": 231.13,
+          "height": 141.09,
+          "right": 543.78,
+          "width": 502.78,
+          "x": 41,
+          "y": 90.03
+        }
+      },
+      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-990-initial-advisory-snapshot.png",
+      "severity": "medium",
+      "signal_key": "advisory:heading-stack-gap-too-tight",
+      "source": "live",
+      "surface_selector": "div > div > header > div:nth-of-type(1) > h1",
+      "trust_level": "medium",
       "viewport_intervals": [
         {
           "from": 990,
@@ -113,8 +173,8 @@
       "kind": "hero-band-underfilled",
       "observed_metrics": {
         "band_bounds": {
-          "bottom": 344,
-          "height": 328,
+          "bottom": 351.25,
+          "height": 335.25,
           "right": 568.78,
           "width": 552.78,
           "x": 16,
@@ -122,8 +182,8 @@
         },
         "band_width": 552.78,
         "content_bounds": {
-          "bottom": 317.97,
-          "height": 265.45,
+          "bottom": 325.97,
+          "height": 273.45,
           "right": 374.64,
           "width": 333.64,
           "x": 41,
@@ -134,8 +194,8 @@
         "content_width_ratio": 0.604,
         "unused_regions": [
           {
-            "bottom": 344,
-            "height": 328,
+            "bottom": 351.25,
+            "height": 335.25,
             "right": 568.78,
             "width": 194.14,
             "x": 374.64,
@@ -164,37 +224,6 @@
         1290,
         1440
       ]
-    },
-    {
-      "artifact_paths": [
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1290-initial-advisory-snapshot.png",
-        "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1440-initial-advisory-snapshot.png"
-      ],
-      "confidence": 0.75,
-      "critique": "Visible cards or bands use radius or shadow values that drift off the configured design tokens.",
-      "kind": "radius-shadow-token-drift",
-      "observed_metrics": {
-        "off_token_radius_values": [
-          16.0
-        ],
-        "off_token_shadow_values": []
-      },
-      "representative_artifact_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/artifacts/viewport-1140-initial-advisory-snapshot.png",
-      "severity": "low",
-      "signal_key": "advisory:radius-shadow-token-drift",
-      "surface_selector": "#lane-design > div > div:nth-of-type(5) > div > div",
-      "viewport_intervals": [
-        {
-          "from": 1140,
-          "to": 1440
-        }
-      ],
-      "viewport_widths": [
-        1140,
-        1290,
-        1440
-      ]
     }
   ],
   "advisory_count": 4,
@@ -216,37 +245,13 @@
   "score_pressure": {
     "top_dimensions": [
       {
-        "dimension": "visual_balance",
-        "focus_selectors": [
-          "div > div > main > section > div:nth-of-type(1)",
-          "#masthead-copy",
-          "#lane-design > div > div:nth-of-type(5) > div > div"
-        ],
-        "metric_targets": [
-          "Raise heading fill from 0.39 to at least 0.45 and reclaim the 359px unused band.",
-          "Reclaim the 194px unused hero region on the opening band."
-        ],
-        "repair_moves": [
-          "Either narrow the title band or widen the heading line with a longer, less broken title.",
-          "Use the opening band for either stronger copy or denser supporting content rather than leaving it hollow.",
-          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
-          "Prefer one intentional hero band over multiple shallow rows competing for height."
-        ],
-        "triggers": [
-          "advisory:heading-block-underfilled",
-          "advisory:hero-band-underfilled",
-          "advisory:radius-shadow-token-drift"
-        ],
-        "weight": 5.36
-      },
-      {
         "dimension": "hero_utilization",
         "focus_selectors": [
           "div > div > main > section > div:nth-of-type(1)",
           "#masthead-copy"
         ],
         "metric_targets": [
-          "Raise heading fill from 0.39 to at least 0.45 and reclaim the 359px unused band.",
+          "Raise heading fill from 0.49 to at least 0.45 and reclaim the 299px unused band.",
           "Reclaim the 194px unused hero region on the opening band."
         ],
         "repair_moves": [
@@ -262,12 +267,52 @@
         "weight": 3.61
       },
       {
+        "dimension": "visual_balance",
+        "focus_selectors": [
+          "div > div > main > section > div:nth-of-type(1)",
+          "#masthead-copy"
+        ],
+        "metric_targets": [
+          "Raise heading fill from 0.49 to at least 0.45 and reclaim the 299px unused band.",
+          "Reclaim the 194px unused hero region on the opening band."
+        ],
+        "repair_moves": [
+          "Either narrow the title band or widen the heading line with a longer, less broken title.",
+          "Use the opening band for either stronger copy or denser supporting content rather than leaving it hollow.",
+          "Narrow oversized title bands or make the heading line do more horizontal work inside them.",
+          "Prefer one intentional hero band over multiple shallow rows competing for height."
+        ],
+        "triggers": [
+          "advisory:heading-block-underfilled",
+          "advisory:hero-band-underfilled"
+        ],
+        "weight": 3.61
+      },
+      {
+        "dimension": "spacing_rhythm",
+        "focus_selectors": [
+          "#masthead-copy"
+        ],
+        "metric_targets": [
+          "Normalize eyebrow-to-heading gap toward 6-12px; current observed gap is 21.52px."
+        ],
+        "repair_moves": [
+          "Tighten the eyebrow/title stack instead of increasing overall header height.",
+          "Snap first-view gaps and paddings to a single 4px-derived scale.",
+          "Normalize eyebrow-to-heading stacks before changing component sizes."
+        ],
+        "triggers": [
+          "advisory:heading-stack-gap-too-tight"
+        ],
+        "weight": 1.86
+      },
+      {
         "dimension": "reading_comfort",
         "focus_selectors": [
           "#document"
         ],
         "metric_targets": [
-          "Bring the longest first-view line ratio from 0.83 down to 0.75 or less at width 390px."
+          "Bring the longest first-view line ratio from 0.87 down to 0.75 or less at width 390px."
         ],
         "repair_moves": [
           "Shorten opening ledes or constrain their max width instead of shrinking the whole layout.",

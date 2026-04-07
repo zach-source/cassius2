@@ -10,12 +10,14 @@ readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "OpenAI" }]
 dependencies = [
+  "mcp>=1.27.0",
   "playwright>=1.54",
   "PyYAML>=6.0",
 ]
 
 [project.scripts]
 cassius2 = "cassius2.cli.main:main"
+cassius2-mcp = "cassius2.mcp.server:main"
 
 [project.optional-dependencies]
 solver = ["z3-solver>=4.13"]

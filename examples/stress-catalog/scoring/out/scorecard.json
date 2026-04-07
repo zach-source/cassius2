@@ -39,8 +39,9 @@
     },
     {
       "bad": {
-        "advisory_count": 3,
+        "advisory_count": 4,
         "advisory_counts": {
+          "chrome-overweight": 1,
           "heading-stack-gap-too-tight": 2,
           "spacing-scale-fragmented": 1
         },
@@ -49,7 +50,7 @@
         "page_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/generated/utility-kanban-density-bad.html",
         "repair_target_count": 0,
         "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/baselines/out/utility-kanban-density-bad/report.json",
-        "score": 68.0
+        "score": 57.1
       },
       "corrected": {
         "advisory_count": 2,
@@ -72,7 +73,7 @@
       ],
       "id": "utility-kanban-density",
       "note": "cassius2 now distinguishes the tighter eyebrow-to-heading stack in the bad variant from the corrected layout.",
-      "score_delta": 16.0,
+      "score_delta": 26.9,
       "title": "Utility kanban heading fill and stack spacing"
     },
     {
@@ -200,6 +201,35 @@
     {
       "advisory_count": 4,
       "advisory_counts": {
+        "chrome-overweight": 1,
+        "heading-stack-gap-too-tight": 1,
+        "reading-measure-too-wide": 1,
+        "spacing-scale-fragmented": 1
+      },
+      "blocking_target_count": 0,
+      "dimension_scores": {
+        "commerce_density": 100.0,
+        "data_legibility": 100.0,
+        "hero_utilization": 100.0,
+        "interaction_readiness": 100.0,
+        "media_legibility": 100.0,
+        "reading_comfort": 74.46,
+        "spacing_rhythm": 79.02,
+        "visual_balance": 96.14,
+        "working_surface": 62.0
+      },
+      "grade": "excellent",
+      "group": "stress",
+      "id": "utility-kanban",
+      "ok": true,
+      "profile": "product_workboard",
+      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/report.json",
+      "score": 85.93,
+      "title": "Utility-Class Kanban"
+    },
+    {
+      "advisory_count": 4,
+      "advisory_counts": {
         "heading-block-underfilled": 1,
         "reading-measure-too-wide": 1,
         "spacing-scale-fragmented": 2
@@ -229,20 +259,20 @@
       "advisory_count": 4,
       "advisory_counts": {
         "heading-block-underfilled": 1,
+        "heading-stack-gap-too-tight": 1,
         "hero-band-underfilled": 1,
-        "radius-shadow-token-drift": 1,
         "reading-measure-too-wide": 1
       },
       "blocking_target_count": 0,
       "dimension_scores": {
         "commerce_density": 100.0,
         "data_legibility": 100.0,
-        "hero_utilization": 39.11,
+        "hero_utilization": 42.57,
         "interaction_readiness": 100.0,
         "media_legibility": 100.0,
         "reading_comfort": 73.47,
-        "spacing_rhythm": 100.0,
-        "visual_balance": 62.05,
+        "spacing_rhythm": 88.42,
+        "visual_balance": 67.17,
         "working_surface": 100.0
       },
       "grade": "excellent",
@@ -251,7 +281,7 @@
       "ok": true,
       "profile": "product_workboard",
       "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/kanban-spa/out/cassius2/report.json",
-      "score": 87.99,
+      "score": 87.46,
       "title": "Kanban SPA"
     },
     {
@@ -313,20 +343,19 @@
     {
       "advisory_count": 4,
       "advisory_counts": {
-        "heading-block-underfilled": 2,
-        "reading-measure-too-wide": 1,
-        "spacing-token-drift": 1
+        "heading-stack-gap-too-tight": 3,
+        "reading-measure-too-wide": 1
       },
       "blocking_target_count": 0,
       "dimension_scores": {
         "commerce_density": 100.0,
         "data_legibility": 100.0,
-        "hero_utilization": 59.1,
+        "hero_utilization": 100.0,
         "interaction_readiness": 100.0,
         "media_legibility": 100.0,
         "reading_comfort": 73.47,
-        "spacing_rhythm": 88.25,
-        "visual_balance": 82.47,
+        "spacing_rhythm": 65.26,
+        "visual_balance": 88.42,
         "working_surface": 100.0
       },
       "grade": "excellent",
@@ -335,7 +364,7 @@
       "ok": true,
       "profile": "product_workboard",
       "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/launch-room-spa/out/cassius2/report.json",
-      "score": 90.63,
+      "score": 92.55,
       "title": "Launch Room SPA"
     },
     {
@@ -365,34 +394,6 @@
       "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/partial-swap-workspace/report.json",
       "score": 94.99,
       "title": "Partial-Swap Workspace"
-    },
-    {
-      "advisory_count": 3,
-      "advisory_counts": {
-        "heading-stack-gap-too-tight": 1,
-        "reading-measure-too-wide": 1,
-        "spacing-scale-fragmented": 1
-      },
-      "blocking_target_count": 0,
-      "dimension_scores": {
-        "commerce_density": 100.0,
-        "data_legibility": 100.0,
-        "hero_utilization": 100.0,
-        "interaction_readiness": 100.0,
-        "media_legibility": 100.0,
-        "reading_comfort": 74.46,
-        "spacing_rhythm": 79.02,
-        "visual_balance": 96.14,
-        "working_surface": 100.0
-      },
-      "grade": "excellent",
-      "group": "stress",
-      "id": "utility-kanban",
-      "ok": true,
-      "profile": "product_workboard",
-      "report_path": "/Users/ztaylor/repos/workspaces/cassius2/examples/stress-catalog/out/utility-kanban/report.json",
-      "score": 95.05,
-      "title": "Utility-Class Kanban"
     },
     {
       "advisory_count": 1,
@@ -562,24 +563,24 @@
   },
   "summary": {
     "composite_grade": "excellent",
-    "composite_score": 95.78,
+    "composite_score": 95.34,
     "coverage_grade": "excellent",
     "coverage_score": 100.0,
     "dimension_averages": {
       "commerce_density": 100.0,
       "data_legibility": 100.0,
-      "hero_utilization": 87.38,
+      "hero_utilization": 90.79,
       "interaction_readiness": 100.0,
       "media_legibility": 100.0,
       "reading_comfort": 82.4,
-      "spacing_rhythm": 90.08,
-      "visual_balance": 93.08,
-      "working_surface": 95.61
+      "spacing_rhythm": 87.42,
+      "visual_balance": 93.94,
+      "working_surface": 92.69
     },
     "example_count": 13,
     "group_averages": {
-      "showcase": 89.34,
-      "stress": 95.88
+      "showcase": 89.81,
+      "stress": 94.97
     },
     "profile_averages": {
       "analytics_dashboard": 93.64,
@@ -587,10 +588,10 @@
       "editorial_story": 98.68,
       "landing": 92.98,
       "overlay_flow": 100.0,
-      "product_workboard": 94.23
+      "product_workboard": 92.95
     },
     "ui_quality_grade": "excellent",
-    "ui_quality_score": 94.37
+    "ui_quality_score": 93.78
   },
   "topology_name": "saaspo-inspired-ui-loop-score"
 }
