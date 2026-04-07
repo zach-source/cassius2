@@ -429,8 +429,10 @@ function renderTrack(track: Track, visibleMilestones: Milestone[], selectedId: s
   return `
     <section class="track-row" id="track-${track.id}">
       <div class="track-meta">
-        <p class="eyebrow">Track</p>
-        <h3 id="track-${track.id}-title">${track.title}</h3>
+        <div class="track-heading">
+          <p class="eyebrow">Track</p>
+          <h3 id="track-${track.id}-title">${track.title}</h3>
+        </div>
         <p class="track-objective">${track.objective}</p>
       </div>
       <div class="track-strip">
